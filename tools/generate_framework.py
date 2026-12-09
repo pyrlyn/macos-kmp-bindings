@@ -30,6 +30,12 @@ def generate(module, natigen, target, output, check=False):
     output.parent.mkdir(parents=True, exist_ok=True)
     args = [natigen, str(header), "--language=c", f"--target={TARGETS[target]}", "--compiler-opt=-isysroot", f"--compiler-opt={sdk}", f"--compiler-opt=-F{frameworks}", f"--package=dev.pyrlyn.macos.{module}"]
     args.extend(f"--compiler-opt={flag}" for flag in selected.get("compiler_opts", []))
+    include_root = sdk / "usr" / "include"
+    for relative in selected.get("sdk_include_dirs", []):
+        directory = include_root / relative
+        if not directory.is_dir() or not directory.resolve().is_relative_to(include_root.resolve()):
+            raise RuntimeError(f"Reviewed SDK include directory missing: {module}")
+        args.append(f"--compiler-opt=-I{directory}")
     args.extend(f"--linker-opt={flag}" for flag in selected.get("linker_opts", ["-framework", framework]))
     args.extend(["-o", str(output)])
     if check:

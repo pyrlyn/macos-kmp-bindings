@@ -5,6 +5,7 @@
   "xcode_build": "27B52",
   "natigen": "0.1.0",
   "default_kotlin_native": "2.5.0",
+  "manifest_snapshot": "Historical schema-3 inventory at a3b57f34709eac1572a25218ee76dbbcf12c7e22, superseded by schema 4",
   "manifest_sha256": "afa89c31d397b84ef479c1e691adedadb7f8fa63442b9b752875c55deb58474f",
   "frameworks": [
     {"name": "LDAP", "header": "usr/include/ldap.h", "binding": "Natigen cinterop, standalone -lldap", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "ldap_err2string(0) nonempty; no network", "macos_x64": "unsupported-by-2.5.0"},

@@ -37,7 +37,7 @@ python3 tools/inventory_sdk.py \
 cmp inventory/sdk-27.2.json .build/inventory.json
 ```
 
-The checked-in snapshot applies specifically to Xcode 27.2 (27B52), SDK 27.2, Kotlin/Native 2.5.0 and Natigen 0.1.0; different SDK/tool versions can legitimately change inventory output. It lists relative header names, module-map names, coarse language hints and framework target status, not header contents or local SDK paths. The 379 framework rows include nested frameworks, of which eight are physical aliases of another SDK framework. After deduplication, 267 candidate frameworks and 6,109 framework header candidates require review. Candidate status does not establish public API documentation, availability, ABI or usable symbols. The standalone `usr/include` root additionally contains 1,424 header candidates and 61 public-layout module maps; their library grouping and availability remain unreviewed. `PrivateFrameworks`, private-named headers, underscore implementation modules and symlinks outside scope are excluded. Swift-only modules without C-family headers are not claimed as bindable.
+The checked-in snapshot applies specifically to Xcode 27.2 (27B52), SDK 27.2, Kotlin/Native 2.5.0 and Natigen 0.1.0; different SDK/tool versions can legitimately change inventory output. It lists relative header names, module-map names, coarse language hints and framework target status, not header contents or local SDK paths. The 379 framework rows include nested frameworks, of which eight are physical aliases of another SDK framework. After deduplication, 267 candidate frameworks and 6,109 framework header candidates require review. Candidate status does not establish public API documentation, availability, ABI or usable symbols. The standalone `usr/include` root additionally contains 1,414 header candidates, ten header aliases and 61 public-layout module maps; their library grouping and availability remain unreviewed. `PrivateFrameworks`, private-named headers, underscore implementation modules and symlinks outside scope are excluded. Swift-only modules without C-family headers are not claimed as bindable.
 
 ### Optional legacy x64 check
 
@@ -78,7 +78,7 @@ Since schema 2, the inventory reads installed Kotlin/Native KLIB manifests for f
 
 No network, credentials, service connection, device or interpreter execution was used by these tests. They are narrow representative calls, not full library coverage. The shared Gradle entry point now builds all nine generated cinterop modules and preserves the earlier DiscRecording BLOCKED report. A separate cached Kotlin/Native 2.4.21 x64 catalog builds and links the complete sample, but no x64 runtime was exercised. Default Kotlin/Native 2.5.0 still only supports macOS arm64.
 
-Inventory schema 3 additionally canonicalizes physical framework aliases and records installed providers of standalone headers. Eight alias rows are retained explicitly but not counted twice. Of the standalone rows, 635 contain existing platform provider evidence; this does not establish complete declaration coverage. The LDAP candidate used the reviewed standalone header directly because the framework header simply forwards to it. `tools/frameworks.json` now supports `header_root: sdk_include` and explicit `linker_opts` for such cases, while retaining existing framework generation semantics.
+Since schema 3, inventory canonicalizes physical framework aliases and records installed providers of standalone headers. Eight alias rows are retained explicitly but not counted twice. Schema 4 also canonicalizes ten standalone header aliases (e.g. ncurses.h → curses.h); 642 standalone rows contain existing platform provider evidence; this does not establish complete declaration coverage. The LDAP candidate used the reviewed standalone header directly because the framework header simply forwards to it. `tools/frameworks.json` now supports `header_root: sdk_include` and explicit `linker_opts` for such cases, while retaining existing framework generation semantics.
 
 ## Fourth batch: nested C scopes and Objective-C platform reuse
 
@@ -95,4 +95,20 @@ Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsuppo
 
 ### Cumulative measured scope
 
-`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 19 partial scopes, 13 generated and 6 existing platform reuse. 17 representative runtime passes (11 generated, 6 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 24 partial scopes, 17 generated and 7 existing platform reuse. 22 representative runtime passes (15 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+
+## Fifth batch: standalone public C libraries
+
+| Module | Reviewed header / existing provider | macOS arm64 evidence |
+| --- | --- | --- |
+| SQLite | `usr/include/sqlite3.h`, `-lsqlite3` | PASS, 3.54.0 and in-memory open/close without filesystem DB or SQL |
+| libxslt | `libxslt/xslt.h`, `-lxslt`, local SDK `libxml2` include root | PASS, library version 10135; no transformation |
+| libedit | `editline/readline.h`, `-ledit` | PASS, read-only version `EditLine wrapper`; no terminal input |
+| libmenu | `menu.h`, `-lmenu` | PASS, local item allocation/name/description/free; no terminal initialization |
+| Expat | `platform.osx` already contains `XML_ExpatVersion` | PASS, `expat_2.7.4`; no duplicate binding |
+
+The generator catalog only specifies reviewed SDK-relative include directories; machine-specific paths remain local to generated definitions. The sample uses no network, credentials, device operations, raw SQL or document parsing. The libmenu fixture retains input cstrings until the native item is freed. The expanded cached Kotlin/Native 2.4.21 x64 catalog and final sample cross-link passed; runtime not run.
+
+### Candidate selection for subsequent batches
+
+Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers, aliases and non-C hints. Current discovery shortlist has 354 framework and 929 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.

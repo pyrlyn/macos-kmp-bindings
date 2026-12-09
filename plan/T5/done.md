@@ -1,0 +1,5 @@
+# T5 result
+
+Four standalone C scopes generated and compiled/linked with Natigen 0.1.0 and official Kotlin/Native cinterop: SQLite, libxslt, libedit/readline and libmenu. Expat reused existing platform.osx declarations. Actual offline ARM64 sample passed local version, memory-only SQLite open/close and menu item allocation/identity/free; no filesystem data, network, credentials, raw SQL, terminal setup or device actions. Previous DiscRecording BLOCKED and NetFS declaration-only remain explicit.
+
+All 17 generated definitions `--check` PASS; separate cached Kotlin/Native 2.4.21 legacy x64 generation and link PASS (runtime not run); 6 inventory/coverage/candidate unit tests PASS. Schema-4 inventory deduplicates 10 standalone header aliases, 1414 candidate standalone headers and 642 standalone provider rows; two byte-identical regenerations. Deterministic candidate shortlist has 354 framework and 929 standalone C-hint rows requiring review, not support. Cumulative 24 measured partial scopes, 22 representative runtime passes, one blocked and one declaration-only. No SDK material, hosted CI, paid service or publication.

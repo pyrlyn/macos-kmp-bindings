@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "Four reviewed standalone C header scopes and Expat platform reuse, not whole-library support",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "frameworks": [
+    {"name": "SQLite", "header": "sqlite3.h", "header_root": "sdk_include", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "version 3054000, :memory: open and close; no filesystem or SQL", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "libxslt", "header": "libxslt/xslt.h", "header_root": "sdk_include", "included_headers": ["libxslt/xslt.h", "libxslt/xsltexports.h"], "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "library version 10135, no transformation", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "libedit", "header": "editline/readline.h", "header_root": "sdk_include", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "read-only version global EditLine wrapper, no terminal/input", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "libmenu", "header": "menu.h", "header_root": "sdk_include", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "local item allocation, name/description/read/free; no terminal initialization", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "Expat", "header": "expat.h", "header_root": "sdk_include", "binding": "platform.osx", "macos_arm64": "representative-runtime-pass", "runtime_check": "XML_ExpatVersion=expat_2.7.4, no XML parsing", "macos_x64": "unsupported-by-2.5.0"}
+  ],
+  "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
+  "inventory_reproducibility": "two byte-identical schema-4 runs; 380 framework rows including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1414 standalone header candidates plus 10 aliases, 642 standalone rows with installed provider evidence",
+  "candidate_shortlist": {"framework": 354, "standalone": 929, "meaning": "discovery-only C-hint candidates requiring review"},
+  "regression": "T1-T4 runtime checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
+  "distribution": "Not published; no Apple SDK contents committed"
+}

@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from inventory_sdk import framework_rows, platform_providers
+from inventory_sdk import framework_rows, platform_providers, header_rows
 
 
 class InventoryTests(unittest.TestCase):
@@ -84,6 +84,17 @@ class InventoryTests(unittest.TestCase):
             manifest.parent.mkdir(parents=True)
             manifest.write_text('includedHeaders=usr/include/stdlib.h System/Library/Frameworks/Foo.framework/Headers/Foo.h\n')
             self.assertEqual(platform_providers(home)[1]['macos_arm64'], {'stdlib.h': {'posix'}})
+
+
+    def test_standalone_header_aliases_are_not_candidates(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'curses.h').write_text('int test(void);')
+            (root / 'ncurses.h').symlink_to(root / 'curses.h')
+            rows = {h['name']: h for h in header_rows(root, deduplicate_aliases=True)}
+            self.assertEqual(rows['curses.h']['status'], 'candidate-not-validated')
+            self.assertEqual(rows['ncurses.h']['status'], 'alias')
+            self.assertEqual(rows['ncurses.h']['alias_of'], 'curses.h')
 
 
 if __name__ == '__main__':
