@@ -198,3 +198,88 @@ fun syntheticCanonicalXmlMatches(): Boolean = memScoped {
         xmlFreeDoc(doc)
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticXsdMatches(): Boolean = memScoped {
+    val specification = """<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="sample" type="xs:integer"/></xs:schema>"""
+    val parser = xmlSchemaNewMemParserCtxt(specification.cstr.getPointer(this), specification.length)
+        ?: return@memScoped false
+    val schema = try { xmlSchemaParse(parser) } finally { xmlSchemaFreeParserCtxt(parser) }
+        ?: return@memScoped false
+    try {
+        val context = xmlSchemaNewValidCtxt(schema) ?: return@memScoped false
+        try {
+            val good = "<sample>42</sample>"
+            val bad = "<sample>invalid</sample>"
+            val valid = xmlReadMemory(good, good.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val accepted = try { xmlSchemaValidateDoc(context, valid) == 0 } finally { xmlFreeDoc(valid) }
+            val invalid = xmlReadMemory(bad, bad.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val rejected = try { xmlSchemaValidateDoc(context, invalid) > 0 } finally { xmlFreeDoc(invalid) }
+            accepted && rejected
+        } finally {
+            xmlSchemaFreeValidCtxt(context)
+        }
+    } finally {
+        xmlSchemaFree(schema)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticRelaxNgMatches(): Boolean = memScoped {
+    val specification = """<element xmlns="http://relaxng.org/ns/structure/1.0" name="sample"><empty/></element>"""
+    val parser = xmlRelaxNGNewMemParserCtxt(specification.cstr.getPointer(this), specification.length)
+        ?: return@memScoped false
+    val schema = try { xmlRelaxNGParse(parser) } finally { xmlRelaxNGFreeParserCtxt(parser) }
+        ?: return@memScoped false
+    try {
+        val context = xmlRelaxNGNewValidCtxt(schema) ?: return@memScoped false
+        try {
+            val good = "<sample/>"
+            val bad = "<other/>"
+            val valid = xmlReadMemory(good, good.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val accepted = try { xmlRelaxNGValidateDoc(context, valid) == 0 } finally { xmlFreeDoc(valid) }
+            val invalid = xmlReadMemory(bad, bad.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val rejected = try { xmlRelaxNGValidateDoc(context, invalid) > 0 } finally { xmlFreeDoc(invalid) }
+            accepted && rejected
+        } finally {
+            xmlRelaxNGFreeValidCtxt(context)
+        }
+    } finally {
+        xmlRelaxNGFree(schema)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticSchemaTypeMatches(): Boolean = memScoped {
+    val type = xmlSchemaGetBuiltInType(xmlSchemaValType.XML_SCHEMAS_INTEGER)
+        ?: return@memScoped false
+    xmlSchemaValidatePredefinedType(type, xmlChars("42"), null) == 0 &&
+        xmlSchemaValidatePredefinedType(type, xmlChars("not-a-number"), null) != 0
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticHtmlDumpMatches(): Boolean = memScoped {
+    val release = xmlFree ?: return@memScoped false
+    val source = "<html><body><p>hello</p></body></html>"
+    val doc = htmlReadMemory(source, source.length, null, "UTF-8", HTML_PARSE_NONET.toInt())
+        ?: return@memScoped false
+    try {
+        val output = alloc<CPointerVar<UByteVar>>()
+        val size = alloc<IntVar>()
+        output.value = null
+        htmlDocDumpMemory(doc, output.ptr, size.ptr)
+        val data = output.value ?: return@memScoped false
+        try {
+            val text = data.reinterpret<ByteVar>().toKString()
+            size.value == text.encodeToByteArray().size && text.contains("<p>hello</p>")
+        } finally {
+            release(data)
+        }
+    } finally {
+        xmlFreeDoc(doc)
+    }
+}

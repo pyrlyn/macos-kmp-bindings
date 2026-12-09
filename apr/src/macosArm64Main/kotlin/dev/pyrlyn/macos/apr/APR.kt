@@ -133,3 +133,56 @@ fun syntheticAtomicMatches(): Boolean = memScoped {
         apr_terminate()
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticEncodingMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            val converter = alloc<CPointerVar<cnames.structs.apr_xlate_t>>()
+            if (apr_xlate_open(converter.ptr, "ISO-8859-1", "UTF-8", pool.value) != APR_SUCCESS)
+                return@memScoped false
+            val input = "é".cstr.getPointer(this)
+            val output = allocArray<ByteVar>(4)
+            val inputLeft = alloc<ULongVar>()
+            val outputLeft = alloc<ULongVar>()
+            inputLeft.value = 2uL
+            outputLeft.value = 4uL
+            val converted = apr_xlate_conv_buffer(converter.value, input, inputLeft.ptr, output, outputLeft.ptr)
+            val closed = apr_xlate_close(converter.value)
+            converted == APR_SUCCESS && closed == APR_SUCCESS && inputLeft.value == 0uL &&
+                outputLeft.value == 3uL && output[0].toUByte() == 0xe9u.toUByte()
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticAprXmlMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            val parser = apr_xml_parser_create(pool.value) ?: return@memScoped false
+            val text = "<sample><item/></sample>"
+            val input = text.cstr.getPointer(this)
+            if (apr_xml_parser_feed(parser, input, text.length.toULong()) != APR_SUCCESS)
+                return@memScoped false
+            val doc = alloc<CPointerVar<apr_xml_doc>>()
+            if (apr_xml_parser_done(parser, doc.ptr) != APR_SUCCESS) return@memScoped false
+            val root = doc.value?.pointed?.root ?: return@memScoped false
+            root.pointed.name?.toKString() == "sample" &&
+                root.pointed.first_child?.pointed?.name?.toKString() == "item"
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}
