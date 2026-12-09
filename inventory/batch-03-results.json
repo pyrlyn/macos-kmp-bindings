@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "Four reviewed partial C API scopes, not whole-library coverage",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "afa89c31d397b84ef479c1e691adedadb7f8fa63442b9b752875c55deb58474f",
+  "frameworks": [
+    {"name": "LDAP", "header": "usr/include/ldap.h", "binding": "Natigen cinterop, standalone -lldap", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "ldap_err2string(0) nonempty; no network", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "Kerberos", "header": "krb5.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "pure duration parser 2h=7200, invalid input rejected; no authentication", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "Tcl", "header": "tcl.h", "included_headers": ["tcl.h", "tclDecls.h", "tclPlatDecls.h"], "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "Tcl_GetVersion reports 8.5.9; no interpreter execution", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "DirectoryService", "header": "DirServicesUtils.h", "binding": "Natigen cinterop", "deprecated": true, "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "dsCopyDirStatusName(0)=eDSNoErr; free returned string; no service connection", "macos_x64": "unsupported-by-2.5.0"}
+  ],
+  "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
+  "inventory_reproducibility": "three byte-identical runs; 380 framework rows including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1424 standalone header candidates, 61 standalone module maps, 635 standalone rows with installed provider evidence, 29 transitive framework rows",
+  "regression": "T1/T2 representative checks pass; DiscRecording remains BLOCKED; nine Natigen generated definitions --check pass",
+  "distribution": "Not published; no Apple SDK contents committed"
+}

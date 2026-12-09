@@ -5,6 +5,7 @@
   "xcode_build": "27B52",
   "natigen": "0.1.0",
   "default_kotlin_native": "2.5.0",
+  "manifest_snapshot": "T2 historical inventory at 7529b2e4d9d30bf05a69f45d0f31a81d93b3fad5, superseded by schema 3",
   "manifest_sha256": "96b90a950c6314c78e1d3a6e99b024aa91a9647bac86465cb8417a240a1e1f70",
   "frameworks": [
     {"name": "ColorSync", "binding": "platform.ApplicationServices", "reason": "transitive installed platform header and exact declaration evidence; no duplicate cinterop", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},

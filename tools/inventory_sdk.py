@@ -43,12 +43,14 @@ def platform_libraries(home):
     return result
 
 
-def platform_header_providers(home):
-    """A platform library can already include headers from another framework, not just its own name."""
-    result = {}
+def platform_providers(home):
+    """Collect public framework and standalone ownership from installed KLIB manifests once."""
+    framework_result = {}
+    standalone_result = {}
     prefix = "org.jetbrains.kotlin.native.platform."
     for target in TARGETS:
-        providers = {}
+        frameworks = {}
+        standalone = {}
         folder = home / "klib" / "platform" / target
         for manifest in sorted(folder.glob(f"{prefix}*/default/manifest")):
             provider = manifest.parent.parent.name.removeprefix(prefix)
@@ -56,13 +58,15 @@ def platform_header_providers(home):
                 if not line.startswith("includedHeaders="):
                     continue
                 for header in line.removeprefix("includedHeaders=").split():
-                    if not header.startswith("System/Library/Frameworks/") or "/PrivateFrameworks/" in header:
-                        continue
-                    frameworks = re.findall(r"(?:^|/)([^/]+)\.framework/", header)
-                    if frameworks:
-                        providers.setdefault("/".join(frameworks), set()).add(provider)
-        result[target] = providers
-    return result
+                    if header.startswith("usr/include/"):
+                        standalone.setdefault(header.removeprefix("usr/include/"), set()).add(provider)
+                    elif header.startswith("System/Library/Frameworks/") and "/PrivateFrameworks/" not in header:
+                        paths = re.findall(r"(?:^|/)([^/]+)\.framework/", header)
+                        if paths:
+                            frameworks.setdefault("/".join(paths), set()).add(provider)
+        framework_result[target] = frameworks
+        standalone_result[target] = standalone
+    return framework_result, standalone_result
 
 
 def header_rows(headers):
@@ -98,7 +102,13 @@ def framework_rows(root, builtins, providers=None):
                 row["targets"] = {target: "excluded" for target in TARGETS}
                 yield row
                 continue
-            if not any(p.is_file() for p in framework.rglob("*")):
+            canonical = "/".join(part.removesuffix(".framework") for part in framework.resolve().relative_to(root.resolve()).parts if part.endswith(".framework"))
+            if canonical != identity:
+                row.update(status="alias", alias_of=canonical, reason="framework path resolves to another SDK framework; avoid duplicate generation")
+                row["targets"] = {target: "unsupported-by-toolchain" if builtins[target] is None else "alias-of-canonical" for target in TARGETS}
+                yield row
+                continue
+            if not any(p.is_file() or p.is_symlink() for p in framework.rglob("*")):
                 # Empty installer leftovers (e.g. CLLogEntry.framework/Versions on some Xcode 27B52
                 # installs) differ between hosts and carry no API: omit them so the snapshot is host-independent.
                 continue
@@ -125,16 +135,18 @@ def inventory(sdk, native_home, natigen):
     if f"Kotlin/Native: {KOTLIN_VERSION}" not in version_output:
         raise RuntimeError(f"Expected Kotlin/Native {KOTLIN_VERSION}")
     libs = platform_libraries(native_home)
-    providers = platform_header_providers(native_home)
+    providers, standalone_providers = platform_providers(native_home)
     rows = framework_rows(root, libs, providers)
     standalone = sdk / "usr" / "include"
     standalone_headers = header_rows(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
     standalone_maps = module_map_names(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
+    for header in standalone_headers:
+        header["builtin_header_providers"] = {t: sorted(standalone_providers[t].get(header["name"], set())) for t in TARGETS}
     return {
-        "schema": 2,
+        "schema": 3,
         "scope": "Public framework and usr/include layout candidates; no private frameworks or SDK contents",
         "versions": {"xcode": command("xcodebuild", "-version").splitlines(), "sdk": command("xcrun", "--sdk", "macosx", "--show-sdk-version"), "kotlin_native": KOTLIN_VERSION, "natigen": command(natigen, "--version")},
-        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}, "transitive_framework_rows": {t: sum(r["targets"][t] == "builtin-transitive-header-present" for r in rows) if libs[t] is not None else None for t in TARGETS}},
+        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "framework_aliases": sum(r["status"] == "alias" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "standalone_builtin_header_rows": {t: sum(bool(h["builtin_header_providers"][t]) for h in standalone_headers) if libs[t] is not None else None for t in TARGETS}, "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}, "transitive_framework_rows": {t: sum(r["targets"][t] == "builtin-transitive-header-present" for r in rows) if libs[t] is not None else None for t in TARGETS}},
         "frameworks": rows,
         "standalone": {"root": "usr/include", "headers": standalone_headers, "module_maps": standalone_maps, "targets": {t: "unsupported-by-toolchain" if libs[t] is None else "not-tested" for t in TARGETS}},
     }

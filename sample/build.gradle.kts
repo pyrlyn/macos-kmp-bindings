@@ -11,5 +11,9 @@ kotlin {
         implementation(project(":openal"))
         implementation(project(":opencl"))
         implementation(project(":discrecording"))
+        implementation(project(":ldap"))
+        implementation(project(":kerberos"))
+        implementation(project(":tcl"))
+        implementation(project(":directoryservice"))
     }
 }

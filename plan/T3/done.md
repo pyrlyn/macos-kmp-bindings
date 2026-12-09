@@ -1,0 +1,5 @@
+# T3 result
+
+Four reviewed C scopes generated via Natigen 0.1.0 and official Kotlin/Native cinterop: LDAP `usr/include/ldap.h` with `-lldap`, Kerberos `krb5.h`, Tcl `tcl.h`, DirectoryService `DirServicesUtils.h`. Actual Gradle offline ARM64 sample passes representative local status lookup, pure duration parsing, version lookup and status-name allocation/free. No network/service requests, credentials, device interactions or interpreter execution.
+
+Nine generated definitions `--check` PASS; T1/T2 sample regressions pass with DiscRecording explicitly remaining BLOCKED; 3 inventory tests PASS. Inventory schema 3 deduplicates 8 physical SDK framework alias rows and adds standalone platform provider metadata to 635 header rows. Three regenerations are byte-identical, SHA-256 in `inventory/batch-03-results.json`. Separate cached Kotlin/Native 2.4.21 x64 catalog generated/compiled/linked Mach-O x86_64, runtime unverified. No hosted CI, paid services, SDK redistribution or public publication. Broad symbol coverage, availability and later Objective-C/C++ and packaging work remain open.

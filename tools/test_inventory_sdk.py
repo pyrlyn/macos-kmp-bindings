@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from inventory_sdk import framework_rows, platform_header_providers
+from inventory_sdk import framework_rows, platform_providers
 
 
 class InventoryTests(unittest.TestCase):
@@ -52,7 +52,7 @@ class InventoryTests(unittest.TestCase):
             manifest = home / 'klib/platform/macos_arm64/org.jetbrains.kotlin.native.platform.App/default/manifest'
             manifest.parent.mkdir(parents=True)
             manifest.write_text('includedHeaders=System/Library/Frameworks/Colors.framework/Versions/A/Headers/Colors.h System/Library/PrivateFrameworks/Secret.framework/Headers/Secret.h\n')
-            providers = platform_header_providers(home)
+            providers, _ = platform_providers(home)
             self.assertEqual(providers['macos_arm64'], {'Colors': {'App'}})
             root = home / 'SDK/Frameworks'
             header = root / 'Colors.framework/Headers/Colors.h'
@@ -62,6 +62,28 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(row['targets']['macos_arm64'], 'builtin-transitive-header-present')
             self.assertEqual(row['builtin_header_providers']['macos_arm64'], ['App'])
             self.assertEqual(row['targets']['macos_x64'], 'unsupported-by-toolchain')
+
+
+    def test_framework_alias_and_standalone_providers(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            root = home / 'SDK/Frameworks'
+            header = root / 'Colors.framework/Headers/Colors.h'
+            header.parent.mkdir(parents=True)
+            header.write_text('int color(void);')
+            nested = root / 'App.framework/Frameworks'
+            nested.mkdir(parents=True)
+            (nested / 'Colors.framework').symlink_to(root / 'Colors.framework')
+            rows = {r['framework']: r for r in framework_rows(root, {'macos_arm64': {'Colors'}, 'macos_x64': None})}
+            alias = rows['App/Colors']
+            self.assertEqual(alias['status'], 'alias')
+            self.assertEqual(alias['alias_of'], 'Colors')
+            self.assertEqual(alias['headers'], [])
+            self.assertEqual(alias['targets']['macos_arm64'], 'alias-of-canonical')
+            manifest = home / 'klib/platform/macos_arm64/org.jetbrains.kotlin.native.platform.posix/default/manifest'
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('includedHeaders=usr/include/stdlib.h System/Library/Frameworks/Foo.framework/Headers/Foo.h\n')
+            self.assertEqual(platform_providers(home)[1]['macos_arm64'], {'stdlib.h': {'posix'}})
 
 
 if __name__ == '__main__':
