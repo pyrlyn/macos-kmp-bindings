@@ -1,8 +1,8 @@
 {
   "defined_bridge_symbols": 5,
-  "generated_scopes": 33,
+  "generated_scopes": 34,
   "layout_fixture_symbols": 1,
-  "native_imports": 146,
+  "native_imports": 173,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -84,7 +84,9 @@
         "usr/include/apr-1/apr_file_io.h",
         "usr/include/apr-1/apr_file_info.h",
         "usr/include/apr-1/apr_user.h",
-        "usr/include/apr-1/apr_inherit.h"
+        "usr/include/apr-1/apr_inherit.h",
+        "usr/include/apr-1/apr_queue.h",
+        "usr/include/apr-1/apr_getopt.h"
       ],
       "mode": "native-import",
       "module": "apr",
@@ -124,7 +126,13 @@
         "apr_xlate_close",
         "apr_xml_parser_create",
         "apr_xml_parser_feed",
-        "apr_xml_parser_done"
+        "apr_xml_parser_done",
+        "apr_queue_create",
+        "apr_queue_trypush",
+        "apr_queue_trypop",
+        "apr_queue_size",
+        "apr_getopt_init",
+        "apr_getopt"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -571,6 +579,20 @@
     {
       "defined_symbols": [],
       "included_headers": [
+        "usr/include/xar/xar.h"
+      ],
+      "mode": "native-import",
+      "module": "xar",
+      "native_imports": [
+        "xar_iter_new",
+        "xar_iter_free"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "defined_symbols": [],
+      "included_headers": [
         "usr/include/libxml/tree.h",
         "usr/include/libxml/xmlversion.h",
         "usr/include/libxml/xmlexports.h",
@@ -605,7 +627,8 @@
         "usr/include/libxml/c14n.h",
         "usr/include/libxml/xmlschemastypes.h",
         "usr/include/libxml/schemasInternals.h",
-        "usr/include/libxml/HTMLtree.h"
+        "usr/include/libxml/HTMLtree.h",
+        "usr/include/libxml/schematron.h"
       ],
       "mode": "native-import",
       "module": "xmltree",
@@ -666,7 +689,26 @@
         "xmlRelaxNGFreeValidCtxt",
         "xmlSchemaGetBuiltInType",
         "xmlSchemaValidatePredefinedType",
-        "htmlDocDumpMemory"
+        "htmlDocDumpMemory",
+        "xmlRegexpCompile",
+        "xmlRegexpExec",
+        "xmlRegFreeRegexp",
+        "xmlNewAutomata",
+        "xmlFreeAutomata",
+        "xmlAutomataGetInitState",
+        "xmlAutomataNewTransition",
+        "xmlAutomataSetFinalState",
+        "xmlAutomataCompile",
+        "xmlRegNewExecCtxt",
+        "xmlRegExecPushString",
+        "xmlRegFreeExecCtxt",
+        "xmlSchematronNewMemParserCtxt",
+        "xmlSchematronParse",
+        "xmlSchematronFreeParserCtxt",
+        "xmlSchematronFree",
+        "xmlSchematronNewValidCtxt",
+        "xmlSchematronValidateDoc",
+        "xmlSchematronFreeValidCtxt"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"

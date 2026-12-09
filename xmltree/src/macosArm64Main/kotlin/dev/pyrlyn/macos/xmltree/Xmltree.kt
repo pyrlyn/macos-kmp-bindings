@@ -283,3 +283,74 @@ fun syntheticHtmlDumpMatches(): Boolean = memScoped {
         xmlFreeDoc(doc)
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticXmlRegexpMatches(): Boolean = memScoped {
+    val regexp = xmlRegexpCompile(xmlChars("a[0-9]+")) ?: return@memScoped false
+    try {
+        xmlRegexpExec(regexp, xmlChars("a42")) == 1 &&
+            xmlRegexpExec(regexp, xmlChars("abc")) == 0
+    } finally {
+        xmlRegFreeRegexp(regexp)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticAutomataMatches(): Boolean = memScoped {
+    val automata = xmlNewAutomata() ?: return@memScoped false
+    val regexp = try {
+        val initial = xmlAutomataGetInitState(automata) ?: return@memScoped false
+        val final = xmlAutomataNewTransition(automata, initial, null, xmlChars("sample"), null)
+            ?: return@memScoped false
+        if (xmlAutomataSetFinalState(automata, final) != 0) return@memScoped false
+        xmlAutomataCompile(automata)
+    } finally {
+        xmlFreeAutomata(automata)
+    } ?: return@memScoped false
+    try {
+        val accepted = xmlRegNewExecCtxt(regexp, null, null) ?: return@memScoped false
+        val matches = try {
+            xmlRegExecPushString(accepted, xmlChars("sample"), null) == 1 &&
+                xmlRegExecPushString(accepted, null, null) == 1
+        } finally {
+            xmlRegFreeExecCtxt(accepted)
+        }
+        val rejected = xmlRegNewExecCtxt(regexp, null, null) ?: return@memScoped false
+        val misses = try {
+            xmlRegExecPushString(rejected, xmlChars("other"), null) < 0
+        } finally {
+            xmlRegFreeExecCtxt(rejected)
+        }
+        matches && misses
+    } finally {
+        xmlRegFreeRegexp(regexp)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticSchematronMatches(): Boolean = memScoped {
+    val specification = """<schema xmlns="http://purl.oclc.org/dsdl/schematron"><pattern id="sample"><rule context="sample"><assert test="@count = '1'">Expected count</assert></rule></pattern></schema>"""
+    val parser = xmlSchematronNewMemParserCtxt(specification.cstr.getPointer(this), specification.length)
+        ?: return@memScoped false
+    val schema = try { xmlSchematronParse(parser) } finally { xmlSchematronFreeParserCtxt(parser) }
+        ?: return@memScoped false
+    try {
+        val context = xmlSchematronNewValidCtxt(schema, XML_SCHEMATRON_OUT_QUIET.toInt())
+            ?: return@memScoped false
+        try {
+            val good = """<sample count="1"/>"""
+            val bad = """<sample count="2"/>"""
+            val valid = xmlReadMemory(good, good.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val accepted = try { xmlSchematronValidateDoc(context, valid) == 0 } finally { xmlFreeDoc(valid) }
+            val invalid = xmlReadMemory(bad, bad.length, null, "UTF-8", XML_PARSE_NONET.toInt())
+                ?: return@memScoped false
+            val rejected = try { xmlSchematronValidateDoc(context, invalid) > 0 } finally { xmlFreeDoc(invalid) }
+            accepted && rejected
+        } finally {
+            xmlSchematronFreeValidCtxt(context)
+        }
+    } finally {
+        xmlSchematronFree(schema)
+    }
+}

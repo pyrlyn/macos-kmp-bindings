@@ -186,3 +186,59 @@ fun syntheticAprXmlMatches(): Boolean = memScoped {
         apr_terminate()
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticQueueMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            val queue = alloc<CPointerVar<cnames.structs.apr_queue_t>>()
+            if (apr_queue_create(queue.ptr, 1u, pool.value) != APR_SUCCESS) return@memScoped false
+            val text = "local".cstr.getPointer(this)
+            val output = alloc<COpaquePointerVar>()
+            apr_queue_size(queue.value) == 0u &&
+                apr_queue_trypush(queue.value, text) == APR_SUCCESS &&
+                apr_queue_size(queue.value) == 1u &&
+                apr_queue_trypush(queue.value, text) == APR_EAGAIN &&
+                apr_queue_trypop(queue.value, output.ptr) == APR_SUCCESS &&
+                output.value?.reinterpret<ByteVar>()?.toKString() == "local" &&
+                apr_queue_size(queue.value) == 0u &&
+                apr_queue_trypop(queue.value, output.ptr) == APR_EAGAIN
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticArgvMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            val args = listOf("sample", "-a", "-b", "local")
+            val argv = allocArray<CPointerVar<ByteVar>>(args.size + 1)
+            args.forEachIndexed { index, text -> argv[index] = text.cstr.getPointer(this) }
+            argv[args.size] = null
+            val options = alloc<CPointerVar<apr_getopt_t>>()
+            if (apr_getopt_init(options.ptr, pool.value, args.size, argv) != APR_SUCCESS)
+                return@memScoped false
+            val option = alloc<ByteVar>()
+            val argument = alloc<CPointerVar<ByteVar>>()
+            apr_getopt(options.value, "ab:", option.ptr, argument.ptr) == APR_SUCCESS &&
+                option.value.toInt() == 'a'.code &&
+                apr_getopt(options.value, "ab:", option.ptr, argument.ptr) == APR_SUCCESS &&
+                option.value.toInt() == 'b'.code && argument.value?.toKString() == "local" &&
+                apr_getopt(options.value, "ab:", option.ptr, argument.ptr) == APR_EOF
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}

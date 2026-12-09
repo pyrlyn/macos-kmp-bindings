@@ -260,7 +260,9 @@
       "apr-1/apr_uuid.h",
       "apr-1/apr_atomic.h",
       "apr-1/apr_xlate.h",
-      "apr-1/apr_xml.h"
+      "apr-1/apr_xml.h",
+      "apr-1/apr_queue.h",
+      "apr-1/apr_getopt.h"
     ],
     "header_root": "sdk_include",
     "linker_opts": [
@@ -303,7 +305,13 @@
       "apr_xlate_close",
       "apr_xml_parser_create",
       "apr_xml_parser_feed",
-      "apr_xml_parser_done"
+      "apr_xml_parser_done",
+      "apr_queue_create",
+      "apr_queue_trypush",
+      "apr_queue_trypop",
+      "apr_queue_size",
+      "apr_getopt_init",
+      "apr_getopt"
     ]
   },
   "macho": {
@@ -442,7 +450,26 @@
       "xmlRelaxNGFreeValidCtxt",
       "xmlSchemaGetBuiltInType",
       "xmlSchemaValidatePredefinedType",
-      "htmlDocDumpMemory"
+      "htmlDocDumpMemory",
+      "xmlRegexpCompile",
+      "xmlRegexpExec",
+      "xmlRegFreeRegexp",
+      "xmlNewAutomata",
+      "xmlFreeAutomata",
+      "xmlAutomataGetInitState",
+      "xmlAutomataNewTransition",
+      "xmlAutomataSetFinalState",
+      "xmlAutomataCompile",
+      "xmlRegNewExecCtxt",
+      "xmlRegExecPushString",
+      "xmlRegFreeExecCtxt",
+      "xmlSchematronNewMemParserCtxt",
+      "xmlSchematronParse",
+      "xmlSchematronFreeParserCtxt",
+      "xmlSchematronFree",
+      "xmlSchematronNewValidCtxt",
+      "xmlSchematronValidateDoc",
+      "xmlSchematronFreeValidCtxt"
     ],
     "headers": [
       "libxml/tree.h",
@@ -457,7 +484,8 @@
       "libxml/HTMLparser.h",
       "libxml/c14n.h",
       "libxml/xmlschemastypes.h",
-      "libxml/HTMLtree.h"
+      "libxml/HTMLtree.h",
+      "libxml/schematron.h"
     ]
   },
   "ldaputf8": {
@@ -493,6 +521,18 @@
     "link_symbols": [
       "ldap_str2attributetype",
       "ldap_attributetype_free"
+    ]
+  },
+  "xar": {
+    "framework": "XAR deprecated iterator metadata",
+    "header": "xar/xar.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lxar"
+    ],
+    "link_symbols": [
+      "xar_iter_new",
+      "xar_iter_free"
     ]
   }
 }

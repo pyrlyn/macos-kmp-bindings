@@ -30,6 +30,12 @@ import dev.pyrlyn.macos.xmltree.syntheticXsdMatches
 import dev.pyrlyn.macos.xmltree.syntheticRelaxNgMatches
 import dev.pyrlyn.macos.xmltree.syntheticSchemaTypeMatches
 import dev.pyrlyn.macos.xmltree.syntheticHtmlDumpMatches
+import dev.pyrlyn.macos.apr.syntheticQueueMatches
+import dev.pyrlyn.macos.apr.syntheticArgvMatches
+import dev.pyrlyn.macos.xmltree.syntheticXmlRegexpMatches
+import dev.pyrlyn.macos.xmltree.syntheticAutomataMatches
+import dev.pyrlyn.macos.xmltree.syntheticSchematronMatches
+import dev.pyrlyn.macos.xar.syntheticIteratorMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -205,4 +211,11 @@ fun main() {
     check(syntheticSchemaTypeMatches()) { "syntheticSchemaTypeMatches failed" }
     check(syntheticHtmlDumpMatches()) { "syntheticHtmlDumpMatches failed" }
     println("PASS: APR local encoding/XML; XSD, RELAX NG, schema type and HTML memory dump")
+    check(syntheticQueueMatches()) { "syntheticQueueMatches failed" }
+    check(syntheticArgvMatches()) { "syntheticArgvMatches failed" }
+    check(syntheticXmlRegexpMatches()) { "syntheticXmlRegexpMatches failed" }
+    check(syntheticAutomataMatches()) { "syntheticAutomataMatches failed" }
+    check(syntheticSchematronMatches()) { "syntheticSchematronMatches failed" }
+    check(syntheticIteratorMatches()) { "syntheticIteratorMatches failed" }
+    println("PASS: local APR queue/argv, XML regexp/automata/Schematron, XAR iterator metadata")
 }

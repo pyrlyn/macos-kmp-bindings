@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "scope": "Six safe local semantic scopes including two prior transitive XML headers and the new deprecated XAR iterator-only module",
+  "frameworks": [
+    {
+      "module": "apr",
+      "name": "APR local nonblocking queue",
+      "header": "apr-1/apr_queue.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_queue.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "one-item process-local queue empty/full, push/pop returned text and EAGAIN checked, no worker threads"
+    },
+    {
+      "module": "apr",
+      "name": "APR synthetic argv",
+      "header": "apr-1/apr_getopt.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_getopt.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed synthetic argv parses -a, -b local and EOF; no actual invocation or user command line"
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 regular expression",
+      "header": "libxml/xmlregexp.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlregexp.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed pattern a[0-9]+ accepts a42 and rejects abc; release regex",
+      "previous_included_metadata_semantically_validated": true
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 finite automata",
+      "header": "libxml/xmlautomata.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlautomata.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "one local token transition accepts sample, rejects other; free automaton/regex/execution contexts",
+      "previous_included_metadata_semantically_validated": true
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 Schematron validation",
+      "header": "libxml/schematron.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/schematron.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed local schema verifies count=1 accepts and count=2 rejects, no external resources"
+    },
+    {
+      "module": "xar",
+      "name": "Deprecated XAR iterator metadata",
+      "header": "xar/xar.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "xar/xar.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "local iterator alloc/free and expected header magic/version metadata only; no archive or file operations",
+      "scope_limit": "Deprecated system archive format; allocation and header metadata only, not a recommendation for new archive implementation."
+    }
+  ],
+  "resolved_prior_included_metadata": [
+    "libxml/xmlautomata.h",
+    "libxml/xmlregexp.h"
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass-scoped-three-changed-modules",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64",
+    "unchanged_reused_klibs": 31,
+    "reused_exact_base": "52546e5a34c6976e4ce3894f33f889c298ad14a4"
+  },
+  "regression": "T1-T13 representative checks pass except DiscRecording runtime BLOCKED and NetFS/Spatial double declaration-only; Spatial exact negative compiler fixture rechecked",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 34,
+      "native_imports": 173,
+      "defined_bridge_symbols": 5,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 34,
+      "native_imports": 173,
+      "defined_bridge_symbols": 5,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests; no double Cartesian runtime claim"
+  },
+  "deterministic_checks": {
+    "arm64": "3 changed module definitions --check PASS; Gradle regenerated and compiled all current modules",
+    "x64": "3 changed module definitions --check PASS; exact prior 31 unchanged KLIBs reused read-only for aggregate link"
+  },
+  "module_groups": {
+    "new": [
+      "xar"
+    ],
+    "expanded": [
+      "apr",
+      "xmltree"
+    ]
+  },
+  "granularity": {
+    "generated_unique_included_header_paths": 168,
+    "framework_header_candidates_matched": 14,
+    "framework_owners": 12,
+    "standalone_header_candidates_matched": 154,
+    "meaning": "input metadata, not whole-symbol coverage"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 782,
+    "meaning": "discovery-only hints requiring review"
+  },
+  "provider_overlap": {
+    "new_included_headers": 4,
+    "existing_other_generated_overlap": 0,
+    "installed_platform_manifest_overlap": 0
+  }
+}
