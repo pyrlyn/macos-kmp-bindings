@@ -67,3 +67,39 @@ fun syntheticWriterMatches(): Boolean = memScoped {
 fun syntheticCharacterValidityMatches(): Boolean =
     xmlIsChar('A'.code.toUInt()) == 1 && xmlIsChar(0x00E9u) == 1 &&
         xmlIsChar(0u) == 0 && xmlIsChar(0xD800u) == 0
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticRelativeUriMatches(): Boolean {
+    val uri = xmlParseURI("sample/notes#section") ?: return false
+    return try {
+        uri.pointed.scheme == null && uri.pointed.server == null &&
+            uri.pointed.path?.toKString() == "sample/notes" &&
+            uri.pointed.fragment?.toKString() == "section"
+    } finally {
+        xmlFreeURI(uri)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticXmlPatternMatches(): Boolean = memScoped {
+    val doc = xmlNewDoc(xmlChars("1.0")) ?: return@memScoped false
+    try {
+        val root = xmlNewNode(null, xmlChars("sample")) ?: return@memScoped false
+        xmlDocSetRootElement(doc, root)
+        val child = xmlNewChild(root, null, xmlChars("other"), null) ?: return@memScoped false
+        val pattern = xmlPatterncompile(xmlChars("sample"), null, XML_PATTERN_DEFAULT.toInt(), null)
+            ?: return@memScoped false
+        try {
+            xmlPatternMatch(pattern, root) == 1 && xmlPatternMatch(pattern, child) == 0
+        } finally {
+            xmlFreePattern(pattern)
+        }
+    } finally {
+        xmlFreeDoc(doc)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticUnicodeCategoryMatches(): Boolean =
+    xmlUCSIsCatL('A'.code) == 1 && xmlUCSIsCatL('é'.code) == 1 &&
+        xmlUCSIsCatL('4'.code) == 0

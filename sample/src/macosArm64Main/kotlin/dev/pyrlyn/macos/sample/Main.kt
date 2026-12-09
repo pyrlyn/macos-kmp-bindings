@@ -12,6 +12,12 @@ import dev.pyrlyn.macos.apr.syntheticPrecompiledPatternMatches
 import dev.pyrlyn.macos.xmltree.syntheticXPathMatches
 import dev.pyrlyn.macos.xmltree.syntheticWriterMatches
 import dev.pyrlyn.macos.xmltree.syntheticCharacterValidityMatches
+import dev.pyrlyn.macos.apr.syntheticNaturalSortMatches
+import dev.pyrlyn.macos.apr.syntheticHashMatches
+import dev.pyrlyn.macos.xmltree.syntheticRelativeUriMatches
+import dev.pyrlyn.macos.xmltree.syntheticXmlPatternMatches
+import dev.pyrlyn.macos.xmltree.syntheticUnicodeCategoryMatches
+import dev.pyrlyn.macos.spatial.syntheticSphericalFloatMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -165,4 +171,12 @@ fun main() {
     check(syntheticWriterMatches()) { "syntheticWriterMatches failed" }
     check(syntheticCharacterValidityMatches()) { "syntheticCharacterValidityMatches failed" }
     println("PASS: APR C strings, entity escaping and pattern search; XML XPath, memory writer and character validity")
+    check(syntheticNaturalSortMatches()) { "syntheticNaturalSortMatches failed" }
+    check(syntheticHashMatches()) { "syntheticHashMatches failed" }
+    check(syntheticRelativeUriMatches()) { "syntheticRelativeUriMatches failed" }
+    check(syntheticXmlPatternMatches()) { "syntheticXmlPatternMatches failed" }
+    check(syntheticUnicodeCategoryMatches()) { "syntheticUnicodeCategoryMatches failed" }
+    check(syntheticSphericalFloatMatches()) { "syntheticSphericalFloatMatches failed" }
+    println("PASS: APR natural sort/hash, XML URI/pattern/category, Spatial float coordinates")
+    println("DECLARATION-ONLY: Spatial double Cartesian conversion; direct by-value Kotlin compile blocked")
 }

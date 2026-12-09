@@ -1,8 +1,8 @@
 {
-  "defined_bridge_symbols": 4,
+  "defined_bridge_symbols": 5,
   "generated_scopes": 33,
   "layout_fixture_symbols": 1,
-  "native_imports": 89,
+  "native_imports": 102,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -74,7 +74,9 @@
         "usr/include/apr-1/apr_date.h",
         "usr/include/apr-1/apr_cstr.h",
         "usr/include/apr-1/apr_escape.h",
-        "usr/include/apr-1/apr_strmatch.h"
+        "usr/include/apr-1/apr_strmatch.h",
+        "usr/include/apr-1/apr_strings.h",
+        "usr/include/apr-1/apr_hash.h"
       ],
       "mode": "native-import",
       "module": "apr",
@@ -94,7 +96,13 @@
         "apr_terminate",
         "apr_pool_create_ex",
         "apr_pool_destroy",
-        "apr_strmatch_precompile"
+        "apr_strmatch_precompile",
+        "apr_strnatcmp",
+        "apr_strnatcasecmp",
+        "apr_hash_make",
+        "apr_hash_set",
+        "apr_hash_get",
+        "apr_hash_count"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -460,14 +468,17 @@
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0",
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatMakeWithDegrees_0",
-        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0"
+        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0",
+        "knifunptr_dev_pyrlyn_macos_spatial_SPSphericalCoordinates3DFloatMakeWithCartesianPoint_0"
       ],
       "included_headers": [
         "usr/include/Spatial/SPAngle.h",
         "usr/include/Spatial/Structures.h",
         "usr/include/Spatial/Base.h",
         "usr/include/Spatial/SPAngleFloat.h",
-        "usr/include/Spatial/StructuresFloat.h"
+        "usr/include/Spatial/StructuresFloat.h",
+        "usr/include/Spatial/SPSphericalCoordinates3D.h",
+        "usr/include/Spatial/SPSphericalCoordinates3DFloat.h"
       ],
       "mode": "defined-bridge",
       "module": "spatial",
@@ -560,7 +571,10 @@
         "usr/include/libxml/xlink.h",
         "usr/include/libxml/xpath.h",
         "usr/include/libxml/xmlwriter.h",
-        "usr/include/libxml/chvalid.h"
+        "usr/include/libxml/chvalid.h",
+        "usr/include/libxml/uri.h",
+        "usr/include/libxml/pattern.h",
+        "usr/include/libxml/xmlunicode.h"
       ],
       "mode": "native-import",
       "module": "xmltree",
@@ -584,7 +598,14 @@
         "xmlTextWriterEndElement",
         "xmlTextWriterFlush",
         "xmlFreeTextWriter",
-        "xmlIsChar"
+        "xmlIsChar",
+        "xmlParseURI",
+        "xmlFreeURI",
+        "xmlPatterncompile",
+        "xmlPatternMatch",
+        "xmlFreePattern",
+        "xmlNewChild",
+        "xmlUCSIsCatL"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"

@@ -695,16 +695,118 @@
       "module": "xmltree",
       "name": "libxml2 character validity",
       "runtime_check": "A and U+00E9 accepted, zero and surrogate U+D800 rejected"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_strings.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_strings.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR natural sort",
+      "runtime_check": "file2 sorts before file10; reverse ordering and case-insensitive equality checked"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_hash.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_hash.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR local hash table",
+      "runtime_check": "local table set/get/count/missing/remove checked; key/value pointers retained through pool lifetime"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/uri.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/uri.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 relative URI",
+      "runtime_check": "parse synthetic relative path and fragment; scheme/server null, no network or file access"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/pattern.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/pattern.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 pattern",
+      "runtime_check": "fixed in-memory root matches sample pattern, child other does not; free pattern and doc"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlunicode.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlunicode.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 Unicode category",
+      "runtime_check": "A and \u00e9 belong to letter category, digit does not"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "Spatial/SPSphericalCoordinates3D.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "Spatial/SPSphericalCoordinates3D.h"
+      ],
+      "link_evidence": "no callable double bridge claimed",
+      "macos_arm64": "generated-declaration-only",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "spatial",
+      "name": "Spatial spherical double",
+      "negative_compile_check": "tools/verify_spatial_double_blocker.sh",
+      "negative_compile_fixture": "tools/fixtures/spatial_double_byvalue.kt",
+      "reason": "Kotlin/Native 2.5.0 direct by-value call compile error: type CValue<SPPoint3D> is not supported here: not a structure or too complex",
+      "runtime_check": "not run: direct CValue<SPPoint3D> compiler rejects by-value call"
+    },
+    {
+      "batch": "batch-11-results.json",
+      "binding": "Natigen cinterop",
+      "header": "Spatial/SPSphericalCoordinates3DFloat.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "Spatial/SPSphericalCoordinates3DFloat.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-inline-bridge-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "spatial",
+      "name": "Spatial spherical float",
+      "runtime_check": "Cartesian point (0,0,2) yields radius 2 and zero angles via actual generated inline bridge"
     }
   ],
   "summary": {
-    "declaration_only": 1,
-    "generated": 44,
-    "generated_runtime_pass": 42,
-    "representative_runtime_pass": 49,
+    "declaration_only": 2,
+    "generated": 51,
+    "generated_runtime_pass": 48,
+    "representative_runtime_pass": 55,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 51,
+    "reviewed_scopes": 58,
     "runtime_blocked": 1
   }
 }

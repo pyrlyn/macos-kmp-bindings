@@ -95,7 +95,7 @@ Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsuppo
 
 ### Cumulative measured scope
 
-`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 51 partial semantic scopes, 44 generated and 7 existing platform reuse, grouped into 33 generated KLIB modules. 49 representative runtime passes (42 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 58 partial semantic scopes, 51 generated and 7 existing platform reuse, grouped into 33 generated KLIB modules. 55 representative runtime passes (48 generated, 7 reused), one blocked runtime (DiscRecording), and two declaration-only scopes (NetFS and Spatial double Cartesian conversion). These are not whole-framework coverage percentages.
 
 ## Fifth batch: standalone public C libraries
 
@@ -111,7 +111,7 @@ The generator catalog only specifies reviewed SDK-relative include directories; 
 
 ### Candidate selection for subsequent batches
 
-Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 810 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
+Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 803 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
 
 ## Sixth batch: standalone archive, document, version and ABI metadata scopes
 
@@ -135,7 +135,7 @@ mise x -- gradle --offline --no-daemon --max-workers=2 verifyGeneratedLinks :sam
 python3 tools/verify_link_matrix.py --target macos_arm64 --output inventory/link-macos_arm64.json --check
 ```
 
-`inventory/link-macos_arm64.json` records 33 generated KLIB modules, 89 actual native imports, four defined inline bridges and one linked layout fixture; it is metadata only, not a runtime or whole-symbol coverage claim. Separate cached legacy Kotlin/Native 2.4.21 x64 link verification also passed 33 KLIB modules, 89 imports, four inline bridge symbols and one layout fixture; runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
+`inventory/link-macos_arm64.json` records 33 generated KLIB modules, 102 actual native imports, five defined inline bridges and one linked layout fixture; it is metadata only, not a runtime or whole-symbol coverage claim. Separate cached legacy Kotlin/Native 2.4.21 x64 link verification also passed 33 KLIB modules, 102 imports, five inline bridge symbols and one layout fixture; runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
 
 ## Seventh batch: utility and header-only C scopes
 
@@ -158,7 +158,7 @@ The schema-2 link matrix separates actual external SDK imports from defined inli
 
 ### Framework versus header granularity
 
-`python3 tools/granularity_report.py --check` verifies `inventory/granularity.json`. Current discovery inventory: 267 canonical candidate framework rows, 6,109 framework header candidates and 1,414 standalone header candidates. Generated KLIB manifests actually include 140 unique header paths: 14 framework header candidates across 12 framework owners and 126 standalone header candidates, all matched to discovery identities. Included-header metadata proves inputs to cinterop, not exhaustive declaration or runtime coverage. The 51 measured partial scopes and 49 representative runtime passes are separate units. Do not convert these counts into a full-SDK support percentage.
+`python3 tools/granularity_report.py --check` verifies `inventory/granularity.json`. Current discovery inventory: 267 canonical candidate framework rows, 6,109 framework header candidates and 1,414 standalone header candidates. Generated KLIB manifests actually include 147 unique header paths: 14 framework header candidates across 12 framework owners and 133 standalone header candidates, all matched to discovery identities. Included-header metadata proves inputs to cinterop, not exhaustive declaration or runtime coverage. The 58 measured partial scopes and 55 representative runtime passes are separate units. Do not convert these counts into a full-SDK support percentage.
 
 
 ### Eighth public C batch
@@ -199,3 +199,33 @@ The six separately measured semantic slices share four KLIB groups: the existing
 | libxml2 | `libxml/chvalid.h` | PASS, valid characters accepted, zero and surrogate rejected |
 
 All inputs are short fixed synthetic values. APR precompiled patterns retain the input's native pointer, so the fixture deliberately keeps its memory alive through the pool's lifetime; temporary Kotlin C-string conversion would not satisfy that contract. A one-off local C check (not committed, not part of the CI gate) gave the same match/mismatch result. The APR and libxml2 headers extend existing modules, add six unique included header paths, and do not duplicate shared declarations. No file, real document, network, external entity, authentication, device or persistent system work is performed.
+
+
+### Eleventh public C batch: local utility and coordinate groups
+
+| Module | New semantic slice | ARM64 representative result |
+|---|---|---|
+| APR | `apr-1/apr_strings.h` | PASS, natural numeric filename order and case-insensitive equality |
+| APR | `apr-1/apr_hash.h` | PASS, local hash table insert/read/count/miss/remove; both pointers retained through pool lifetime |
+| libxml2 | `libxml/uri.h` | PASS, parse only a synthetic relative URI, validate relative path/fragment and absent scheme/server |
+| libxml2 | `libxml/pattern.h` | PASS, synthetic root matches and different child does not, release allocations |
+| libxml2 | `libxml/xmlunicode.h` | PASS, Unicode letter category positive/negative values |
+| Spatial | `Spatial/SPSphericalCoordinates3D.h` | DECLARATION-ONLY, direct Kotlin by-value consumer fails compilation |
+| Spatial | `Spatial/SPSphericalCoordinates3DFloat.h` | PASS, Cartesian point (0,0,2) yields radius 2 and zero angles through actual inline bridge |
+
+All seven headers extend existing KLIB groups with no duplicate shared types or header providers. The double-precision function is declared in the generated KLIB, but Kotlin/Native 2.5.0 rejects the direct `CValue<SPPoint3D>` call as too complex; neither callable link evidence nor runtime success is claimed for it. The negative compiler fixture reproduces that exact limitation, rejects unrelated compilation failures, and flags unexpected success for reassessment:
+
+```sh
+tools/verify_spatial_double_blocker.sh "$HOME/.konan/kotlin-native-prebuilt-macos-aarch64-2.5.0"
+```
+
+The working float conversion, not the double declaration-only scope, contributes a newly verified inline bridge to the compiled sample. No external input, file/network/auth/device operations are used.
+
+An independent official-header C oracle verifies both precision variants on ARM64 and cross-checks the Intel C declaration syntax (Intel execution is not claimed):
+
+```sh
+mkdir -p .build
+xcrun --sdk macosx clang -arch arm64 tools/spatial_coordinates_oracle.c -o .build/spatial-oracle
+.build/spatial-oracle
+xcrun --sdk macosx clang -arch x86_64 -fsyntax-only tools/spatial_coordinates_oracle.c
+```
