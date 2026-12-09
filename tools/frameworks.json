@@ -296,5 +296,62 @@
     "link_symbols": [
       "netsnmp_get_version"
     ]
+  },
+  "appleexr": {
+    "framework": "AppleEXR",
+    "header": "AppleEXR.h",
+    "header_root": "sdk_include",
+    "compiler_opts": [
+      "-fblocks"
+    ],
+    "linker_opts": [
+      "-lAppleEXR"
+    ],
+    "link_symbols": [
+      "axr_get_version",
+      "axr_type_get_size"
+    ]
+  },
+  "xmltree": {
+    "framework": "libxml2 tree",
+    "header": "libxml/tree.h",
+    "header_root": "sdk_include",
+    "sdk_include_dirs": [
+      "libxml2"
+    ],
+    "linker_opts": [
+      "-lxml2"
+    ],
+    "link_symbols": [
+      "xmlNewDoc",
+      "xmlNewNode",
+      "xmlDocSetRootElement",
+      "xmlDocGetRootElement",
+      "xmlStrEqual",
+      "xmlFreeDoc"
+    ]
+  },
+  "ldaputf8": {
+    "framework": "LDAP UTF-8 utilities",
+    "header": "ldap_utf8.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lldap"
+    ],
+    "link_symbols": [
+      "ldap_x_utf8_to_ucs4",
+      "ldap_x_ucs4_to_utf8"
+    ]
+  },
+  "saslversion": {
+    "framework": "SASL version metadata",
+    "header": "sasl/sasl.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lsasl2"
+    ],
+    "link_symbols": [
+      "sasl_version_info"
+    ]
   }
 }

@@ -1,0 +1,5 @@
+# T8 result
+
+Four new public C scopes are compiled and linked via Natigen 0.1.0 and Kotlin/Native 2.5.0, with real representative ARM64 runtime passes: AppleEXR version and half/float sizes, libxml2 in-memory document root and name equality, LDAP UTF-8 conversion of U+00E9, and SASL structured version metadata only. No external data, authentication, network, device or system activity. The AppleEXR callback function axr_data_create is excluded by Natigen; Ruby version-header probe exposes only constants and is not counted as a verified scope.
+
+All 32 definitions --check pass. Automated native import check: 32 generated KLIBs, 56 imports, two defined inline bridges and one layout fixture on ARM64 and cached legacy Kotlin/Native 2.4.21 x64. Intel runtime not run; default 2.5.0 has no Intel target. Nine metadata/unit tests pass. Generated KLIB manifests contain 114 unique header paths, 24 newly selected headers with zero exact overlap with earlier generated scopes or built-in platform manifests. Cumulative 39 measured partial scopes, 37 representative runtime passes, DiscRecording blocked and NetFS declaration-only. No SDK contents, hosted CI or publication.

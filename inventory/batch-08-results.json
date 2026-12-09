@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "scope": "Four reviewed public image, XML, Unicode and version metadata C scopes; not whole-library support",
+  "frameworks": [
+    {
+      "name": "AppleEXR",
+      "header": "AppleEXR.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "AppleEXR.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "nonzero version and exact half/float sizes 2 and 4 bytes; no image decoding or file access",
+      "excluded_functions": [
+        "axr_data_create"
+      ],
+      "reason": "Natigen excludes callback signature cinterop cannot bind; decoding/encoding not assessed."
+    },
+    {
+      "name": "libxml2 tree",
+      "header": "libxml/tree.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/tree.h",
+        "libxml/xmlversion.h",
+        "libxml/xmlexports.h",
+        "libxml/xmlstring.h",
+        "libxml/xmlregexp.h",
+        "libxml/dict.h",
+        "libxml/xmlmemory.h",
+        "libxml/threads.h",
+        "libxml/globals.h",
+        "libxml/parser.h",
+        "libxml/hash.h",
+        "libxml/valid.h",
+        "libxml/xmlerror.h",
+        "libxml/list.h",
+        "libxml/xmlautomata.h",
+        "libxml/entities.h",
+        "libxml/encoding.h",
+        "libxml/xmlIO.h",
+        "libxml/SAX2.h",
+        "libxml/xlink.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "construct local XML document and node, verify same root and name equality, free document; no parsing or external entities"
+    },
+    {
+      "name": "LDAP UTF-8 utilities",
+      "header": "ldap_utf8.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "ldap_utf8.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "synthetic U+00E9 encodes to C3 A9 and decodes from both Kotlin string and native buffer; no LDAP sessions"
+    },
+    {
+      "name": "SASL version metadata",
+      "header": "sasl/sasl.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "sasl/sasl.h",
+        "sasl/prop.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "structured sasl_version_info returns nonempty vendor/version and expected major; no initialization, authentication or network"
+    }
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64"
+  },
+  "regression": "T1-T7 representative checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 32,
+      "native_imports": 56,
+      "defined_bridge_symbols": 2,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 32,
+      "native_imports": 56,
+      "defined_bridge_symbols": 2,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests"
+  },
+  "granularity": {
+    "generated_unique_included_header_paths": 114,
+    "framework_header_candidates_matched": 14,
+    "framework_owners": 12,
+    "standalone_header_candidates_matched": 100,
+    "meaning": "input metadata, not whole-symbol coverage"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 836,
+    "meaning": "discovery-only hints requiring review"
+  },
+  "provider_overlap": {
+    "new_included_headers": 24,
+    "existing_generated_overlap": 0,
+    "installed_platform_manifest_overlap": 0
+  }
+}
