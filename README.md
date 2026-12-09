@@ -95,7 +95,7 @@ Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsuppo
 
 ### Cumulative measured scope
 
-`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 30 partial scopes, 23 generated and 7 existing platform reuse. 28 representative runtime passes (21 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 35 partial scopes, 28 generated and 7 existing platform reuse. 33 representative runtime passes (26 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
 
 ## Fifth batch: standalone public C libraries
 
@@ -111,7 +111,7 @@ The generator catalog only specifies reviewed SDK-relative include directories; 
 
 ### Candidate selection for subsequent batches
 
-Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 885 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
+Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 860 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
 
 ## Sixth batch: standalone archive, document, version and ABI metadata scopes
 
@@ -135,4 +135,27 @@ mise x -- gradle --offline --no-daemon --max-workers=2 verifyGeneratedLinks :sam
 python3 tools/verify_link_matrix.py --target macos_arm64 --output inventory/link-macos_arm64.json --check
 ```
 
-`inventory/link-macos_arm64.json` records 23 generated scopes and 37 actual native imports; it is metadata only, not a runtime or whole-symbol coverage claim. The corresponding cached legacy x64 verification passed all 23 scopes/37 native imports; its runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
+`inventory/link-macos_arm64.json` records 28 generated scopes, 45 actual native imports, two defined inline bridges and one linked layout fixture; it is metadata only, not a runtime or whole-symbol coverage claim. Separate cached legacy Kotlin/Native 2.4.21 x64 link verification also passed 28 scopes, 45 imports, two inline bridge symbols and one layout fixture; runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
+
+## Seventh batch: utility and header-only C scopes
+
+| Module | Reviewed header(s) | macOS arm64 representative semantic check |
+| --- | --- | --- |
+| APR/APR-util | `apr-1/apu_version.h`, `apr-1/apr_base64.h` | PASS, versions 1.7.6/1.6.3 and local synthetic `hello` → `aGVsbG8=` → `hello` |
+| Mach-O utilities | `mach-o/utils.h` | PASS, known architecture maps to existing `platform.darwin.CPU_TYPE_ARM64`, invalid name rejected; no file access |
+| Mach-O fat layout | `mach-o/fat.h` | PASS, structure sizes 8/20/32 and magic constants; independent compiled C oracle |
+| Spatial | `Spatial/SPAngle.h` | PASS, local angle 90° conversion round-trip using actual generated inline bridges |
+| Net-SNMP version | `net-snmp/net-snmp-config.h`, `net-snmp/version.h` | PASS, version 5.6.2.1 only; no initialization, authentication, network or device ops |
+
+APR and APR-util share prerequisite headers, so the inputs are intentionally grouped in one generated module instead of creating duplicate types; the reviewed catalog supports ordered `headers` lists. Natigen excluded four unsupported Mach-O callback functions (`macho_best_slice`, `macho_best_slice_in_fd`, `macho_for_each_slice`, `macho_for_each_slice_in_fd`); they remain gaps, not covered APIs. Neither Mach-O file/slice APIs nor network operations are exercised. The fat layout oracle compiles against the official SDK for both architectures without reading any binary:
+
+```sh
+xcrun --sdk macosx clang -arch arm64 -fsyntax-only tools/fat_layout_oracle.c
+xcrun --sdk macosx clang -arch x86_64 -fsyntax-only tools/fat_layout_oracle.c
+```
+
+The schema-2 link matrix separates actual external SDK imports from defined inline cinterop bridges and a linked layout-test fixture. Spatial has two real defined bridge symbols; fat layout has no SDK function to import, so its compiled fixture symbol is verified instead of inventing an import. Semantic runtime results remain independent.
+
+### Framework versus header granularity
+
+`python3 tools/granularity_report.py --check` verifies `inventory/granularity.json`. Current discovery inventory: 267 canonical candidate framework rows, 6,109 framework header candidates and 1,414 standalone header candidates. Generated KLIB manifests actually include 90 unique header paths: 14 framework header candidates across 12 framework owners and 76 standalone header candidates, all matched to discovery identities. Included-header metadata proves inputs to cinterop, not exhaustive declaration or runtime coverage. The 35 measured partial scopes and 33 representative runtime passes are separate units. Do not convert these counts into a full-SDK support percentage.

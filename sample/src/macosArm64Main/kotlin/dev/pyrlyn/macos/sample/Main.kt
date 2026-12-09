@@ -36,6 +36,12 @@ import dev.pyrlyn.macos.exslt.versionNumber
 import dev.pyrlyn.macos.curl.curlVersion
 import dev.pyrlyn.macos.icu.icuVersion
 import dev.pyrlyn.macos.ffi.emptyVoidLayoutAccepted
+import dev.pyrlyn.macos.apr.versionPair
+import dev.pyrlyn.macos.apr.syntheticBase64RoundTrip
+import dev.pyrlyn.macos.macho.syntheticArchitectureLookup
+import dev.pyrlyn.macos.fat.layoutMatches
+import dev.pyrlyn.macos.spatial.angleRoundTrip
+import dev.pyrlyn.macos.netsnmp.versionOnly
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreFoundation.CFTypeID
 
@@ -115,4 +121,13 @@ fun main() {
     check(emptyVoidLayoutAccepted())
     println("Tidy release=$tidyDate; EXSLT version=$exsltVersion; ICU version=$icuInfo")
     println("PASS: AppleArchive, Tidy, EXSLT, curl, ICU and libffi")
+    val versions = versionPair()
+    check(!versions.first.isNullOrEmpty() && !versions.second.isNullOrEmpty() && syntheticBase64RoundTrip())
+    check(syntheticArchitectureLookup())
+    check(layoutMatches())
+    check(angleRoundTrip())
+    val snmpVersion = versionOnly()
+    check(!snmpVersion.isNullOrEmpty())
+    println("APR/APR-util=$versions; Net-SNMP version=$snmpVersion")
+    println("PASS: APR, Mach-O utilities, fat layout, Spatial angle and Net-SNMP version")
 }

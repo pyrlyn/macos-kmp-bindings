@@ -18,5 +18,18 @@ class LinkMatrixTests(unittest.TestCase):
             verify_scope('sample', item, {**fields, 'includedHeaders': '/local/path.h'}, {'_fixture'}, 'macos_arm64')
 
 
+    def test_header_only_scopes_require_defined_evidence(self):
+        fields = {'native_targets': 'macos_arm64', 'interop': 'true', 'includedHeaders': 'usr/include/fixture.h'}
+        for mode in ('defined-bridge', 'layout-only'):
+            item = {'link_mode': mode, 'defined_symbols': ['fixture']}
+            row = verify_scope('sample', item, fields, set(), 'macos_arm64', {'_fixture'})
+            self.assertEqual(row['native_imports'], [])
+            self.assertEqual(row['defined_symbols'], ['fixture'])
+            with self.assertRaises(ValueError):
+                verify_scope('sample', item, fields, {'_fixture'}, 'macos_arm64', set())
+            with self.assertRaises(ValueError):
+                verify_scope('sample', {**item, 'link_symbols': ['pretend']}, fields, set(), 'macos_arm64', {'_fixture'})
+
+
 if __name__ == '__main__':
     unittest.main()

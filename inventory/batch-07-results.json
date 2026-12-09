@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "scope": "Five reviewed utility/header-only C scopes; not whole-library support",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "frameworks": [
+    {
+      "name": "APR/APR-util",
+      "header": "apr-1/apu_version.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apu_version.h",
+        "apr-1/apr_version.h",
+        "apr-1/apr.h",
+        "apr-1/apu.h",
+        "apr-1/apr_base64.h",
+        "apr-1/apr_general.h",
+        "apr-1/apr_pools.h",
+        "apr-1/apr_errno.h",
+        "apr-1/apr_want.h",
+        "apr-1/apr_allocator.h",
+        "apr-1/apr_thread_mutex.h",
+        "apr-1/apr_time.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "versions 1.7.6 and 1.6.3; local hello base64 encode/decode known result",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "Mach-O utilities",
+      "header": "mach-o/utils.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "mach-o/utils.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "known arm64 name returns platform CPU_TYPE_ARM64; invalid name rejected, no file access",
+      "macos_x64": "unsupported-by-2.5.0",
+      "excluded_functions": [
+        "macho_best_slice",
+        "macho_best_slice_in_fd",
+        "macho_for_each_slice",
+        "macho_for_each_slice_in_fd"
+      ],
+      "reason": "Natigen excluded unsupported callback signatures; no file/slice operations tested"
+    },
+    {
+      "name": "Mach-O fat layout",
+      "header": "mach-o/fat.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "mach-o/fat.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-layout-representative-runtime-pass",
+      "runtime_check": "struct sizes 8/20/32 and magic constants; independent C compile-time oracle on both targets",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "Spatial",
+      "header": "Spatial/SPAngle.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "Spatial/SPAngle.h",
+        "Spatial/Structures.h",
+        "Spatial/Base.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-inline-bridge-representative-runtime-pass",
+      "runtime_check": "pure 90 degree conversion round-trip through defined inline bridges",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "Net-SNMP version",
+      "header": "net-snmp/version.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "net-snmp/net-snmp-config.h",
+        "net-snmp/system/darwin.h",
+        "net-snmp/system/freebsd4.h",
+        "net-snmp/system/freebsd.h",
+        "net-snmp/system/bsd.h",
+        "net-snmp/system/generic.h",
+        "net-snmp/machine/generic.h",
+        "net-snmp/version.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "version 5.6.2.1 only; no initialization/network/auth",
+      "macos_x64": "unsupported-by-2.5.0"
+    }
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64"
+  },
+  "regression": "T1-T6 representative checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 28,
+      "native_imports": 45,
+      "defined_bridge_symbols": 2,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 28,
+      "native_imports": 45,
+      "defined_bridge_symbols": 2,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests"
+  },
+  "granularity": {
+    "generated_unique_included_header_paths": 90,
+    "framework_header_candidates_matched": 14,
+    "framework_owners": 12,
+    "standalone_header_candidates_matched": 76,
+    "meaning": "input metadata, not whole-symbol coverage"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 860,
+    "meaning": "discovery-only hints requiring review"
+  }
+}

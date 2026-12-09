@@ -345,16 +345,108 @@
       "macos_x64": "unsupported-by-2.5.0",
       "name": "libffi",
       "runtime_check": "ffi_prep_cif accepts fixed zero-argument void layout, no function/closure invocation"
+    },
+    {
+      "batch": "batch-07-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apu_version.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apu_version.h",
+        "apr-1/apr_version.h",
+        "apr-1/apr.h",
+        "apr-1/apu.h",
+        "apr-1/apr_base64.h",
+        "apr-1/apr_general.h",
+        "apr-1/apr_pools.h",
+        "apr-1/apr_errno.h",
+        "apr-1/apr_want.h",
+        "apr-1/apr_allocator.h",
+        "apr-1/apr_thread_mutex.h",
+        "apr-1/apr_time.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "APR/APR-util",
+      "runtime_check": "versions 1.7.6 and 1.6.3; local hello base64 encode/decode known result"
+    },
+    {
+      "batch": "batch-07-results.json",
+      "binding": "Natigen cinterop",
+      "excluded_functions": [
+        "macho_best_slice",
+        "macho_best_slice_in_fd",
+        "macho_for_each_slice",
+        "macho_for_each_slice_in_fd"
+      ],
+      "header": "mach-o/utils.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "mach-o/utils.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Mach-O utilities",
+      "reason": "Natigen excluded unsupported callback signatures; no file/slice operations tested",
+      "runtime_check": "known arm64 name returns platform CPU_TYPE_ARM64; invalid name rejected, no file access"
+    },
+    {
+      "batch": "batch-07-results.json",
+      "binding": "Natigen cinterop",
+      "header": "mach-o/fat.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "mach-o/fat.h"
+      ],
+      "macos_arm64": "generated-compiled-layout-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Mach-O fat layout",
+      "runtime_check": "struct sizes 8/20/32 and magic constants; independent C compile-time oracle on both targets"
+    },
+    {
+      "batch": "batch-07-results.json",
+      "binding": "Natigen cinterop",
+      "header": "Spatial/SPAngle.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "Spatial/SPAngle.h",
+        "Spatial/Structures.h",
+        "Spatial/Base.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-inline-bridge-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Spatial",
+      "runtime_check": "pure 90 degree conversion round-trip through defined inline bridges"
+    },
+    {
+      "batch": "batch-07-results.json",
+      "binding": "Natigen cinterop",
+      "header": "net-snmp/version.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "net-snmp/net-snmp-config.h",
+        "net-snmp/system/darwin.h",
+        "net-snmp/system/freebsd4.h",
+        "net-snmp/system/freebsd.h",
+        "net-snmp/system/bsd.h",
+        "net-snmp/system/generic.h",
+        "net-snmp/machine/generic.h",
+        "net-snmp/version.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Net-SNMP version",
+      "runtime_check": "version 5.6.2.1 only; no initialization/network/auth"
     }
   ],
   "summary": {
     "declaration_only": 1,
-    "generated": 23,
-    "generated_runtime_pass": 21,
-    "representative_runtime_pass": 28,
+    "generated": 28,
+    "generated_runtime_pass": 26,
+    "representative_runtime_pass": 33,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 30,
+    "reviewed_scopes": 35,
     "runtime_blocked": 1
   }
 }

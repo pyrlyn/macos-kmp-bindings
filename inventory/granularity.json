@@ -1,0 +1,28 @@
+{
+  "discovery": {
+    "candidate_framework_rows": 267,
+    "framework_header_candidates": 6109,
+    "standalone_header_candidates": 1414
+  },
+  "generated_header_evidence": {
+    "included_identities_not_matching_candidate_rows": 0,
+    "included_paths_outside_identity_mapping": 0,
+    "matched_framework_header_candidates": 14,
+    "matched_framework_owners": 12,
+    "matched_standalone_header_candidates": 76,
+    "unique_included_header_paths": 90
+  },
+  "measured_scope_results": {
+    "declaration_only": 1,
+    "generated": 28,
+    "generated_runtime_pass": 26,
+    "representative_runtime_pass": 33,
+    "reused_platform": 7,
+    "reused_runtime_pass": 7,
+    "reviewed_scopes": 35,
+    "runtime_blocked": 1
+  },
+  "schema": 1,
+  "scope": "Discovery rows, generated included-header metadata, and representative runtime scopes are different units; no whole-SDK coverage percentage is implied",
+  "target": "macos_arm64"
+}
