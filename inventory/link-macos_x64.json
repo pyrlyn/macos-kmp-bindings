@@ -1,0 +1,318 @@
+{
+  "generated_scopes": 23,
+  "native_imports": 37,
+  "schema": 1,
+  "scope": "Representative compile/link evidence only, separate from semantic runtime tests",
+  "scopes": [
+    {
+      "included_headers": [
+        "usr/include/AppleArchive/AppleArchive.h",
+        "usr/include/AppleArchive/AADefs.h",
+        "usr/include/AppleArchive/AAEntryMessage.h",
+        "usr/include/AppleArchive/AAFlagSet.h",
+        "usr/include/AppleArchive/AAByteStream.h",
+        "usr/include/AppleArchive/AACustomByteStream.h",
+        "usr/include/AppleArchive/AAFieldKeys.h",
+        "usr/include/AppleArchive/AAHeader.h",
+        "usr/include/AppleArchive/AAEntryAttributes.h",
+        "usr/include/AppleArchive/AAEntryACLBlob.h",
+        "usr/include/AppleArchive/AAEntryXATBlob.h",
+        "usr/include/AppleArchive/AAPathList.h",
+        "usr/include/AppleArchive/AAArchiveStream.h",
+        "usr/include/AppleArchive/AACustomArchiveStream.h",
+        "usr/include/AppleArchive/AppleEncryptedArchive.h",
+        "usr/include/AppleArchive/AEADefs.h",
+        "usr/include/AppleArchive/AEAAuthData.h",
+        "usr/include/AppleArchive/AEAContext.h",
+        "usr/include/AppleArchive/AEAStreams.h"
+      ],
+      "module": "applearchive",
+      "native_imports": [
+        "AAHeaderCreate",
+        "AAHeaderDestroy",
+        "AAHeaderGetFieldCount",
+        "AAHeaderGetPayloadSize"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Headers/CMIOSampleBuffer.h"
+      ],
+      "module": "coremediaio",
+      "native_imports": [
+        "CMIOSampleBufferCreateNoDataMarker",
+        "CMIOSampleBufferGetSequenceNumber"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/curl/curl.h",
+        "usr/include/curl/curlver.h",
+        "usr/include/curl/system.h",
+        "usr/include/curl/easy.h",
+        "usr/include/curl/multi.h",
+        "usr/include/curl/urlapi.h",
+        "usr/include/curl/options.h",
+        "usr/include/curl/header.h",
+        "usr/include/curl/websockets.h",
+        "usr/include/curl/mprintf.h"
+      ],
+      "module": "curl",
+      "native_imports": [
+        "curl_version"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/DirectoryService.framework/Versions/A/Headers/DirServicesUtils.h"
+      ],
+      "module": "directoryservice",
+      "native_imports": [
+        "dsCopyDirStatusName"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/DiscRecording.framework/Versions/A/Headers/DRCoreBurn.h"
+      ],
+      "module": "discrecording",
+      "native_imports": [
+        "DRBurnGetTypeID"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/editline/readline.h"
+      ],
+      "module": "editline",
+      "native_imports": [
+        "rl_library_version"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/libexslt/exslt.h",
+        "usr/include/libexslt/exsltexports.h",
+        "usr/include/libexslt/exsltconfig.h"
+      ],
+      "module": "exslt",
+      "native_imports": [
+        "exsltLibexsltVersion"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/ffi/ffi.h",
+        "usr/include/ffi/ffitarget.h",
+        "usr/include/ffi/ffitarget_x86.h"
+      ],
+      "module": "ffi",
+      "native_imports": [
+        "ffi_prep_cif",
+        "ffi_type_void"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/Headers/CarbonEventsCore.h"
+      ],
+      "module": "hitoolbox",
+      "native_imports": [
+        "GetCurrentEventTime"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/unicode/uversion.h",
+        "usr/include/unicode/umachine.h",
+        "usr/include/unicode/ptypes.h",
+        "usr/include/unicode/platform.h",
+        "usr/include/unicode/uconfig.h",
+        "usr/include/unicode/uvernum.h",
+        "usr/include/unicode/urename.h"
+      ],
+      "module": "icu",
+      "native_imports": [
+        "u_getVersion",
+        "u_versionToString"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/Kerberos.framework/Versions/A/Headers/krb5.h"
+      ],
+      "module": "kerberos",
+      "native_imports": [
+        "krb5_string_to_deltat"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/ldap.h"
+      ],
+      "module": "ldap",
+      "native_imports": [
+        "ldap_err2string"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/LatentSemanticMapping.framework/Versions/A/Headers/LatentSemanticMapping.h"
+      ],
+      "module": "lsm",
+      "native_imports": [
+        "LSMMapGetTypeID",
+        "LSMTextGetTypeID"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/menu.h"
+      ],
+      "module": "menu",
+      "native_imports": [
+        "new_item",
+        "item_name",
+        "item_description",
+        "free_item"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/NetFS.framework/Versions/A/Headers/NetFS.h"
+      ],
+      "module": "netfs",
+      "native_imports": [
+        "NetFSCopyURLForRemountingVolume"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/OpenAL.framework/Versions/A/Headers/al.h"
+      ],
+      "module": "openal",
+      "native_imports": [
+        "alGetError"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/OpenCL.framework/Versions/A/Headers/cl.h"
+      ],
+      "module": "opencl",
+      "native_imports": [
+        "clGetPlatformIDs"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/PCSC.framework/Versions/A/Headers/pcsclite.h"
+      ],
+      "module": "pcsc",
+      "native_imports": [
+        "pcsc_stringify_error"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/sqlite3.h"
+      ],
+      "module": "sqlite",
+      "native_imports": [
+        "sqlite3_libversion_number",
+        "sqlite3_open",
+        "sqlite3_close"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/Tcl.framework/Versions/8.5/Headers/tcl.h",
+        "System/Library/Frameworks/Tcl.framework/Versions/8.5/Headers/tclDecls.h",
+        "System/Library/Frameworks/Tcl.framework/Versions/8.5/Headers/tclPlatDecls.h"
+      ],
+      "module": "tcl",
+      "native_imports": [
+        "Tcl_GetVersion"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/tidy/tidy.h",
+        "usr/include/tidy/platform.h",
+        "usr/include/tidy/tidyenum.h"
+      ],
+      "module": "tidy",
+      "native_imports": [
+        "tidyCreate",
+        "tidyReleaseDate",
+        "tidyRelease"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "System/Library/Frameworks/VideoDecodeAcceleration.framework/Versions/A/Headers/VDADecoder.h"
+      ],
+      "module": "vda",
+      "native_imports": [
+        "kVDADecoderConfiguration_Width"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "included_headers": [
+        "usr/include/libxslt/xslt.h",
+        "usr/include/libxslt/xsltexports.h"
+      ],
+      "module": "xslt",
+      "native_imports": [
+        "xsltLibxsltVersion"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    }
+  ],
+  "target": "macos_x64"
+}

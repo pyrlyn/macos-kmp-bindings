@@ -26,5 +26,11 @@ kotlin {
         implementation(project(":editline"))
         implementation(project(":menu"))
         implementation(project(":expat"))
+        implementation(project(":applearchive"))
+        implementation(project(":tidy"))
+        implementation(project(":exslt"))
+        implementation(project(":curl"))
+        implementation(project(":icu"))
+        implementation(project(":ffi"))
     }
 }

@@ -2,10 +2,11 @@
 """List deterministic, unreviewed C header candidates. Does not generate bindings."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 
-def candidate_rows(manifest, catalog, coverage):
+def candidate_rows(manifest, catalog, coverage, link_matrix=None):
     framework_headers = {(item['framework'], item['header']) for item in catalog.values() if item.get('header_root') != 'sdk_include'}
     standalone_headers = {item['header'] for item in catalog.values() if item.get('header_root') == 'sdk_include'}
     for scope in coverage['scopes']:
@@ -14,6 +15,14 @@ def candidate_rows(manifest, catalog, coverage):
                 standalone_headers.add(header)
             else:
                 framework_headers.add((scope['name'], header))
+    # The measured KLIB inventory prevents re-generating a transitive included header.
+    for scope in (link_matrix or {}).get('scopes', []):
+        for path in scope.get('included_headers', []):
+            if path.startswith('usr/include/'):
+                standalone_headers.add(path.removeprefix('usr/include/'))
+            elif path.startswith('System/Library/Frameworks/') and '/Headers/' in path:
+                identity = '/'.join(re.findall(r'(?:^|/)([^/]+)\.framework/', path))
+                framework_headers.add((identity, path.rsplit('/Headers/', 1)[1]))
     rows = []
     for framework in manifest['frameworks']:
         if framework['status'] != 'candidate' or framework['targets']['macos_arm64'] != 'not-tested':
@@ -38,7 +47,9 @@ def main():
     manifest = json.loads(Path('inventory/sdk-27.2.json').read_text())
     catalog = json.loads(Path('tools/frameworks.json').read_text())
     coverage = json.loads(Path('inventory/coverage.json').read_text())
-    rows = candidate_rows(manifest, catalog, coverage)
+    matrix_path = Path('inventory/link-macos_arm64.json')
+    matrix = json.loads(matrix_path.read_text()) if matrix_path.is_file() else None
+    rows = candidate_rows(manifest, catalog, coverage, matrix)
     filtered = [row for row in rows if (args.root == 'all' or row['root'] == args.root)
                 and (not args.prefix or row['scope'].startswith(args.prefix) or row['header'].startswith(args.prefix))]
     result = {'scope': 'Discovery only; requires public API, availability, provider and safety review before generation',

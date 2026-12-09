@@ -95,7 +95,7 @@ Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsuppo
 
 ### Cumulative measured scope
 
-`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 24 partial scopes, 17 generated and 7 existing platform reuse. 22 representative runtime passes (15 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 30 partial scopes, 23 generated and 7 existing platform reuse. 28 representative runtime passes (21 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
 
 ## Fifth batch: standalone public C libraries
 
@@ -111,4 +111,28 @@ The generator catalog only specifies reviewed SDK-relative include directories; 
 
 ### Candidate selection for subsequent batches
 
-Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers, aliases and non-C hints. Current discovery shortlist has 354 framework and 929 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
+Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 885 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
+
+## Sixth batch: standalone archive, document, version and ABI metadata scopes
+
+| Module | Reviewed public header | macOS arm64 representative semantic check |
+| --- | --- | --- |
+| AppleArchive | `AppleArchive/AppleArchive.h` | PASS, empty in-memory header field/payload counts zero, destroyed |
+| libtidy | `tidy/tidy.h` | PASS, empty document allocation/release, release date nonempty; no parsing |
+| libexslt | `libexslt/exslt.h` | PASS, version 820; no transformation |
+| libcurl | `curl/curl.h` | PASS, library version prefix; no network or initialization |
+| ICU | `unicode/uversion.h` | PASS, version 78.1 returned into local buffers; no user data |
+| libffi | `ffi/ffi.h` | PASS, fixed zero-argument void layout prepared using generated default ABI enum; no function/closure invocation |
+
+AppleArchive leaf `AAHeader.h` explicitly rejects direct inclusion; use the documented umbrella, not a manual workaround. The actual generated cinterop manifest includes 19 related public headers in that scope; the other five new scopes bring the total to 45 included header rows, not full tested symbols. No files, archives, HTML/XML documents, network, credentials or devices are accessed by these tests. Existing platform types are reused where the metadata requires them. Earlier DiscRecording remains BLOCKED and NetFS remains declaration/link-only.
+
+### Automated compile/link matrix
+
+Every generated catalog entry now specifies representative native import symbols. The common Gradle task first builds/links the actual sample, then validates every generated KLIB's architecture and included-header metadata and the final Mach-O symbol import table. The check fails if an expected native symbol, scope manifest or target is missing. Run it separately from semantic runtime checks:
+
+```sh
+mise x -- gradle --offline --no-daemon --max-workers=2 verifyGeneratedLinks :sample:runDebugExecutableMacosArm64 -Pnatigen="$PWD/.build/natigen/natigen"
+python3 tools/verify_link_matrix.py --target macos_arm64 --output inventory/link-macos_arm64.json --check
+```
+
+`inventory/link-macos_arm64.json` records 23 generated scopes and 37 actual native imports; it is metadata only, not a runtime or whole-symbol coverage claim. The corresponding cached legacy x64 verification passed all 23 scopes/37 native imports; its runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
