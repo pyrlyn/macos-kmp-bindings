@@ -2,7 +2,7 @@
   "defined_bridge_symbols": 5,
   "generated_scopes": 33,
   "layout_fixture_symbols": 1,
-  "native_imports": 102,
+  "native_imports": 122,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -76,7 +76,9 @@
         "usr/include/apr-1/apr_escape.h",
         "usr/include/apr-1/apr_strmatch.h",
         "usr/include/apr-1/apr_strings.h",
-        "usr/include/apr-1/apr_hash.h"
+        "usr/include/apr-1/apr_hash.h",
+        "usr/include/apr-1/apr_uuid.h",
+        "usr/include/apr-1/apr_atomic.h"
       ],
       "mode": "native-import",
       "module": "apr",
@@ -102,7 +104,15 @@
         "apr_hash_make",
         "apr_hash_set",
         "apr_hash_get",
-        "apr_hash_count"
+        "apr_hash_count",
+        "apr_uuid_parse",
+        "apr_uuid_format",
+        "apr_atomic_init",
+        "apr_atomic_read32",
+        "apr_atomic_set32",
+        "apr_atomic_add32",
+        "apr_atomic_inc32",
+        "apr_atomic_dec32"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -574,7 +584,13 @@
         "usr/include/libxml/chvalid.h",
         "usr/include/libxml/uri.h",
         "usr/include/libxml/pattern.h",
-        "usr/include/libxml/xmlunicode.h"
+        "usr/include/libxml/xmlunicode.h",
+        "usr/include/libxml/xmlreader.h",
+        "usr/include/libxml/relaxng.h",
+        "usr/include/libxml/xmlschemas.h",
+        "usr/include/libxml/xmlsave.h",
+        "usr/include/libxml/HTMLparser.h",
+        "usr/include/libxml/c14n.h"
       ],
       "mode": "native-import",
       "module": "xmltree",
@@ -605,7 +621,19 @@
         "xmlPatternMatch",
         "xmlFreePattern",
         "xmlNewChild",
-        "xmlUCSIsCatL"
+        "xmlUCSIsCatL",
+        "xmlReaderForMemory",
+        "xmlTextReaderRead",
+        "xmlTextReaderNodeType",
+        "xmlTextReaderConstName",
+        "xmlFreeTextReader",
+        "xmlSaveToBuffer",
+        "xmlSaveDoc",
+        "xmlSaveClose",
+        "htmlReadMemory",
+        "xmlNewProp",
+        "xmlC14NDocDumpMemory",
+        "xmlFree"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"

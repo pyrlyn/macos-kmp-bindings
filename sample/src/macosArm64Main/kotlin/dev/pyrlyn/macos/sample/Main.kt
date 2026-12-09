@@ -18,6 +18,12 @@ import dev.pyrlyn.macos.xmltree.syntheticRelativeUriMatches
 import dev.pyrlyn.macos.xmltree.syntheticXmlPatternMatches
 import dev.pyrlyn.macos.xmltree.syntheticUnicodeCategoryMatches
 import dev.pyrlyn.macos.spatial.syntheticSphericalFloatMatches
+import dev.pyrlyn.macos.apr.syntheticUuidRoundTrip
+import dev.pyrlyn.macos.apr.syntheticAtomicMatches
+import dev.pyrlyn.macos.xmltree.syntheticReaderMatches
+import dev.pyrlyn.macos.xmltree.syntheticSaveMatches
+import dev.pyrlyn.macos.xmltree.syntheticHtmlMatches
+import dev.pyrlyn.macos.xmltree.syntheticCanonicalXmlMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -179,4 +185,11 @@ fun main() {
     check(syntheticSphericalFloatMatches()) { "syntheticSphericalFloatMatches failed" }
     println("PASS: APR natural sort/hash, XML URI/pattern/category, Spatial float coordinates")
     println("DECLARATION-ONLY: Spatial double Cartesian conversion; direct by-value Kotlin compile blocked")
+    check(syntheticUuidRoundTrip()) { "syntheticUuidRoundTrip failed" }
+    check(syntheticAtomicMatches()) { "syntheticAtomicMatches failed" }
+    check(syntheticReaderMatches()) { "syntheticReaderMatches failed" }
+    check(syntheticSaveMatches()) { "syntheticSaveMatches failed" }
+    check(syntheticHtmlMatches()) { "syntheticHtmlMatches failed" }
+    check(syntheticCanonicalXmlMatches()) { "syntheticCanonicalXmlMatches failed" }
+    println("PASS: APR fixed UUID/atomic, XML memory reader/save/HTML/canonical serialization")
 }

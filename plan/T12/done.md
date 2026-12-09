@@ -1,0 +1,5 @@
+# T12 result
+
+Six local safe semantic scopes pass actual ARM64 Gradle consumer: APR fixed UUID text parse/format and single local 32-bit atomic operations; libxml2 in-memory reader, save, synthetic HTML XPath and canonical XML serialization. The same two KLIB groups acquire eight unique included headers with zero overlap with other generated/installed platform KLIBs; RELAX NG and XSD headers are transitively included, explicitly metadata-only and remain untested semantically.
+
+All 33 definitions --check pass, nine Python inventory/matrix unit tests pass. Exact Spatial double negative compiler fixture rechecked. ARM64 and cached Kotlin/Native 2.4.21 x64 link matrices confirm 33 KLIBs, 122 SDK native imports, five inline bridges and one layout fixture. Intel runtime not run; 2.5.0 lacks x64. Total 155 unique header paths, 64 measured partial slices, 61 representative runtime PASS, DiscRecording runtime blocked and NetFS/Spatial double declaration-only. No SDK contents, hosted/paid CI, publication or external/persistent system activity.
