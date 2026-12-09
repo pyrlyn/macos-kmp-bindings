@@ -1,0 +1,189 @@
+{
+  "schema": 1,
+  "scope": "Measured partial scopes only, not whole-framework or SDK coverage",
+  "scopes": [
+    {
+      "batch": "pilot-results.json",
+      "binding": "platform.CoreFoundation",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "CoreFoundation"
+    },
+    {
+      "batch": "pilot-results.json",
+      "binding": "platform.CoreGraphics",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "CoreGraphics"
+    },
+    {
+      "batch": "pilot-results.json",
+      "binding": "platform.CoreServices",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "CoreServices"
+    },
+    {
+      "batch": "pilot-results.json",
+      "binding": "Natigen-generated cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "LatentSemanticMapping"
+    },
+    {
+      "batch": "batch-02-results.json",
+      "binding": "platform.ApplicationServices",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "ColorSync",
+      "reason": "transitive installed platform header and exact declaration evidence; no duplicate cinterop"
+    },
+    {
+      "batch": "batch-02-results.json",
+      "binding": "Natigen cinterop",
+      "header": "pcsclite.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "PCSC",
+      "runtime_check": "pcsc_stringify_error(0) nonempty"
+    },
+    {
+      "batch": "batch-02-results.json",
+      "binding": "Natigen cinterop",
+      "deprecated": true,
+      "header": "al.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "OpenAL",
+      "runtime_check": "alGetError=0; no audio context"
+    },
+    {
+      "batch": "batch-02-results.json",
+      "binding": "Natigen cinterop",
+      "deprecated": true,
+      "header": "cl.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "OpenCL",
+      "runtime_check": "clGetPlatformIDs(0,null,null)=-30; no device operations"
+    },
+    {
+      "batch": "batch-02-results.json",
+      "binding": "Natigen cinterop",
+      "header": "DRCoreBurn.h",
+      "macos_arm64": "generated-compiled-linked-runtime-blocked",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "DiscRecording",
+      "runtime_check": "DRBurnGetTypeID=0 in both Kotlin and independent C oracle; functionality not established"
+    },
+    {
+      "batch": "batch-03-results.json",
+      "binding": "Natigen cinterop, standalone -lldap",
+      "header": "usr/include/ldap.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "LDAP",
+      "runtime_check": "ldap_err2string(0) nonempty; no network"
+    },
+    {
+      "batch": "batch-03-results.json",
+      "binding": "Natigen cinterop",
+      "header": "krb5.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Kerberos",
+      "runtime_check": "pure duration parser 2h=7200, invalid input rejected; no authentication"
+    },
+    {
+      "batch": "batch-03-results.json",
+      "binding": "Natigen cinterop",
+      "header": "tcl.h",
+      "included_headers": [
+        "tcl.h",
+        "tclDecls.h",
+        "tclPlatDecls.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Tcl",
+      "runtime_check": "Tcl_GetVersion reports 8.5.9; no interpreter execution"
+    },
+    {
+      "batch": "batch-03-results.json",
+      "binding": "Natigen cinterop",
+      "deprecated": true,
+      "header": "DirServicesUtils.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "DirectoryService",
+      "runtime_check": "dsCopyDirStatusName(0)=eDSNoErr; free returned string; no service connection"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "Natigen cinterop",
+      "header": "CarbonEventsCore.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Carbon/HIToolbox",
+      "runtime_check": "GetCurrentEventTime monotonic; no user input"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "Natigen cinterop",
+      "header": "CMIOSampleBuffer.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "CoreMediaIO",
+      "runtime_check": "synthetic marker sequence 42 with platform.CoreMedia.CMSampleBufferRef; CFRelease; no device"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "Natigen cinterop",
+      "deprecated": true,
+      "header": "VDADecoder.h",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "VideoDecodeAcceleration",
+      "runtime_check": "public width configuration key nonempty; no decoder or hardware"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "Natigen cinterop",
+      "excluded_functions": [
+        "NetFSMountURLAsync"
+      ],
+      "header": "NetFS.h",
+      "macos_arm64": "generated-compiled-linked-declaration-only",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "NetFS",
+      "reason": "Natigen excludes unsupported block callback; no mount/network operations tested",
+      "runtime_check": "typed CFURLRef function reference and unresolved native symbol plus framework load command verified; no call"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "platform.Foundation",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Foundation",
+      "runtime_check": "synthetic NSUUID parse and shared platform.darwin.NSObject description"
+    },
+    {
+      "batch": "batch-04-results.json",
+      "binding": "platform.AppKit",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "AppKit",
+      "runtime_check": "in-memory NSColor RGBA and shared platform.darwin.NSObject description; no UI"
+    }
+  ],
+  "summary": {
+    "declaration_only": 1,
+    "generated": 13,
+    "generated_runtime_pass": 11,
+    "representative_runtime_pass": 17,
+    "reused_platform": 6,
+    "reused_runtime_pass": 6,
+    "reviewed_scopes": 19,
+    "runtime_blocked": 1
+  }
+}

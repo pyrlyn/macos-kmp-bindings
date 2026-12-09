@@ -1,4 +1,4 @@
 pluginManagement { repositories { gradlePluginPortal(); mavenCentral() } }
 dependencyResolutionManagement { repositories { mavenCentral() } }
 rootProject.name = "macos-kmp-bindings"
-include(":corefoundation", ":coregraphics", ":coreservices", ":lsm", ":colorsync", ":pcsc", ":openal", ":opencl", ":discrecording", ":ldap", ":kerberos", ":tcl", ":directoryservice", ":sample")
+include(":corefoundation", ":coregraphics", ":coreservices", ":lsm", ":colorsync", ":pcsc", ":openal", ":opencl", ":discrecording", ":ldap", ":kerberos", ":tcl", ":directoryservice", ":hitoolbox", ":coremediaio", ":vda", ":netfs", ":foundation", ":appkit", ":sample")

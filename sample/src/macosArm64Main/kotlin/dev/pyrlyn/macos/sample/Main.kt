@@ -17,6 +17,13 @@ import dev.pyrlyn.macos.ldap.errorDescription
 import dev.pyrlyn.macos.kerberos.parseDurationSeconds
 import dev.pyrlyn.macos.tcl.version
 import dev.pyrlyn.macos.directoryservice.directoryStatusName
+import dev.pyrlyn.macos.hitoolbox.currentEventTime
+import dev.pyrlyn.macos.coremediaio.syntheticMarkerSequence
+import dev.pyrlyn.macos.vda.configurationWidthKeyLength
+import dev.pyrlyn.macos.netfs.remountDeclaration
+import dev.pyrlyn.macos.foundation.parseUUID
+import dev.pyrlyn.macos.foundation.objectDescription
+import dev.pyrlyn.macos.appkit.testColor
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreFoundation.CFTypeID
 
@@ -57,4 +64,22 @@ fun main() {
     println("DirectoryService status name=$directoryName")
     check(!directoryName.isNullOrEmpty())
     println("PASS: LDAP, Kerberos, Tcl and DirectoryService")
+    val first = currentEventTime()
+    val second = currentEventTime()
+    check(first >= 0.0 && second >= first)
+    check(syntheticMarkerSequence(42uL) == 42uL) { "Synthetic CoreMediaIO marker sequence failed" }
+    val widthKeyLength = configurationWidthKeyLength()
+    if (widthKeyLength == null || widthKeyLength == 0L) {
+        println("BLOCKED: VDA configuration key unavailable on this host")
+    } else {
+        println("PASS: VDA configuration key")
+    }
+    check(remountDeclaration().name == "NetFSCopyURLForRemountingVolume")
+    println("DECLARATION-ONLY: NetFS; no native network or mount call")
+    val uuid = parseUUID("00000000-0000-0000-0000-000000000042")
+    val color = testColor()
+    check(uuid.UUIDString == "00000000-0000-0000-0000-000000000042")
+    check(color.redComponent == 0.25 && color.alphaComponent == 1.0)
+    check(objectDescription(uuid).isNotEmpty() && objectDescription(color).isNotEmpty())
+    println("PASS: HIToolbox, CoreMediaIO, Foundation and AppKit")
 }

@@ -79,3 +79,20 @@ Since schema 2, the inventory reads installed Kotlin/Native KLIB manifests for f
 No network, credentials, service connection, device or interpreter execution was used by these tests. They are narrow representative calls, not full library coverage. The shared Gradle entry point now builds all nine generated cinterop modules and preserves the earlier DiscRecording BLOCKED report. A separate cached Kotlin/Native 2.4.21 x64 catalog builds and links the complete sample, but no x64 runtime was exercised. Default Kotlin/Native 2.5.0 still only supports macOS arm64.
 
 Inventory schema 3 additionally canonicalizes physical framework aliases and records installed providers of standalone headers. Eight alias rows are retained explicitly but not counted twice. Of the standalone rows, 635 contain existing platform provider evidence; this does not establish complete declaration coverage. The LDAP candidate used the reviewed standalone header directly because the framework header simply forwards to it. `tools/frameworks.json` now supports `header_root: sdk_include` and explicit `linker_opts` for such cases, while retaining existing framework generation semantics.
+
+## Fourth batch: nested C scopes and Objective-C platform reuse
+
+| Module | Reviewed header / existing provider | macOS arm64 evidence |
+| --- | --- | --- |
+| Carbon/HIToolbox | `CarbonEventsCore.h`, links Carbon umbrella | PASS, monotonic event clock without inspecting input |
+| CoreMediaIO | `CMIOSampleBuffer.h` | PASS, in-memory no-data marker preserves sequence 42 using existing `platform.CoreMedia.CMSampleBufferRef`; releases object |
+| VideoDecodeAcceleration | `VDADecoder.h` (deprecated) | PASS, public configuration key is nonempty; no video decoding |
+| NetFS | `NetFS.h` | generated, compiled, linked, declaration-only; typed `CFURLRef` reference and native imported symbol verified, no invocation |
+| Foundation | `platform.Foundation` | PASS, local fixed NSUUID and shared NSObject description |
+| AppKit | `platform.AppKit` | PASS, in-memory NSColor values and the same `platform.darwin.NSObject` identity; no windows |
+
+Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsupported. This is a concrete gap, not a successful binding or runtime result. The NetFS code intentionally performs no networking, mount, volume or credential operation. The catalog now supports nested public framework paths (e.g. `Carbon/HIToolbox`) and reviewed compiler flags. Existing Foundation/AppKit classes are reused; Natigen 0.1.0 only supports `--language=c|c++`, so generating missing Objective-C APIs requires a separate Natigen extension (language/blocks, protocols, ownership, nullability/availability) before claiming broader coverage. This batch did not modify Natigen or duplicate existing platform declarations. The cached legacy Kotlin/Native 2.4.21 verification generated and linked the expanded catalog and sample as x86_64; no runtime was exercised.
+
+### Cumulative measured scope
+
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 19 partial scopes, 13 generated and 6 existing platform reuse. 17 representative runtime passes (11 generated, 6 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
