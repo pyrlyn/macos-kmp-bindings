@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "scope": "Six measured semantic slices across four coherent public C module groups; one new KLIB and three existing KLIBs extended",
+  "frameworks": [
+    {
+      "module": "apr",
+      "name": "APR filename pattern",
+      "header": "apr-1/apr_fnmatch.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_fnmatch.h",
+        "apr-1/apr_tables.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed one-character wildcard positive/negative on synthetic strings; no filesystem access"
+    },
+    {
+      "module": "apr",
+      "name": "APR HTTP date",
+      "header": "apr-1/apr_date.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_date.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed date yields exact microsecond timestamp 784111777000000 and invalid string returns 0; no HTTP connection"
+    },
+    {
+      "module": "icu",
+      "name": "ICU Unicode casing and UTF-16",
+      "header": "unicode/uchar.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "unicode/putil.h",
+        "unicode/stringoptions.h",
+        "unicode/uchar.h",
+        "unicode/ucpmap.h",
+        "unicode/uiter.h",
+        "unicode/ustring.h",
+        "unicode/utf.h",
+        "unicode/utf16.h",
+        "unicode/utf8.h",
+        "unicode/utf_old.h",
+        "unicode/utypes.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "Unicode scalar \u00e9 \u2192 \u00c9 and UTF-16 \u00e9a \u2192 \u00c9A, source length/return status verified"
+    },
+    {
+      "module": "icu",
+      "name": "ICU regular expression",
+      "header": "unicode/uregex.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "unicode/parseerr.h",
+        "unicode/uregex.h",
+        "unicode/utext.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed pattern a[0-9]+ accepts a42, rejects aXY; status and release checked"
+    },
+    {
+      "module": "spatial",
+      "name": "Spatial float angle",
+      "header": "Spatial/SPAngleFloat.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "Spatial/SPAngleFloat.h",
+        "Spatial/StructuresFloat.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-inline-bridge-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "pure -45 degree conversion round trip via generated inline bridges"
+    },
+    {
+      "module": "ldapschema",
+      "name": "LDAP schema metadata",
+      "header": "ldap_schema.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "ldap_schema.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "parse fixed synthetic attribute description; verify OID/name and free object; no LDAP session"
+    }
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64"
+  },
+  "regression": "T1-T8 representative checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 33,
+      "native_imports": 67,
+      "defined_bridge_symbols": 4,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 33,
+      "native_imports": 67,
+      "defined_bridge_symbols": 4,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests; semantic scope count differs from KLIB module count"
+  },
+  "module_groups": {
+    "new": [
+      "ldapschema"
+    ],
+    "expanded": [
+      "apr",
+      "icu",
+      "spatial"
+    ]
+  },
+  "granularity": {
+    "generated_unique_included_header_paths": 134,
+    "framework_header_candidates_matched": 14,
+    "framework_owners": 12,
+    "standalone_header_candidates_matched": 120,
+    "meaning": "input metadata, not whole-symbol coverage"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 816,
+    "meaning": "discovery-only hints requiring review"
+  },
+  "provider_overlap": {
+    "new_included_headers": 20,
+    "existing_other_generated_overlap": 0,
+    "installed_platform_manifest_overlap": 0
+  }
+}

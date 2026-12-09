@@ -1,0 +1,5 @@
+# T9 result
+
+Six new safe semantic slices pass actual ARM64 Gradle sample: APR synthetic wildcard match and fixed date parsing, ICU scalar and UTF-16 uppercase and regular expression positive/negative, Spatial float angle round-trip, LDAP schema metadata parse/free. APR, ICU and Spatial expand existing modules, preserving shared types; only LDAP schema adds a KLIB. No external inputs, authentication, network or filesystem activity.
+
+All 33 module definitions --check pass, nine Python inventory and matrix tests pass. Actual ARM64 and cached Kotlin/Native 2.4.21 x64 compile/link matrices verify 33 generated KLIBs, 67 imports, four inline bridges, and one layout fixture. Intel runtime not run; 2.5.0 default has no x64. 20 new header paths with zero overlap with other earlier generated modules or installed platform KLIBs; total 134. Cumulative 45 partial semantic slices, 43 representative runtime passes, DiscRecording blocked and NetFS declaration-only. No SDK files committed, hosted CI or publication.

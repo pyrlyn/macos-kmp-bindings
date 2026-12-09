@@ -1,8 +1,8 @@
 {
-  "defined_bridge_symbols": 2,
-  "generated_scopes": 32,
+  "defined_bridge_symbols": 4,
+  "generated_scopes": 33,
   "layout_fixture_symbols": 1,
-  "native_imports": 56,
+  "native_imports": 67,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -68,7 +68,10 @@
         "usr/include/apr-1/apr_want.h",
         "usr/include/apr-1/apr_allocator.h",
         "usr/include/apr-1/apr_thread_mutex.h",
-        "usr/include/apr-1/apr_time.h"
+        "usr/include/apr-1/apr_time.h",
+        "usr/include/apr-1/apr_fnmatch.h",
+        "usr/include/apr-1/apr_tables.h",
+        "usr/include/apr-1/apr_date.h"
       ],
       "mode": "native-import",
       "module": "apr",
@@ -78,7 +81,9 @@
         "apr_base64_encode_len",
         "apr_base64_encode",
         "apr_base64_decode_len",
-        "apr_base64_decode"
+        "apr_base64_decode",
+        "apr_fnmatch",
+        "apr_date_parse_http"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -224,13 +229,34 @@
         "usr/include/unicode/platform.h",
         "usr/include/unicode/uconfig.h",
         "usr/include/unicode/uvernum.h",
-        "usr/include/unicode/urename.h"
+        "usr/include/unicode/urename.h",
+        "usr/include/unicode/uchar.h",
+        "usr/include/unicode/utypes.h",
+        "usr/include/unicode/utf.h",
+        "usr/include/unicode/utf8.h",
+        "usr/include/unicode/utf16.h",
+        "usr/include/unicode/utf_old.h",
+        "usr/include/unicode/stringoptions.h",
+        "usr/include/unicode/ucpmap.h",
+        "usr/include/unicode/ustring.h",
+        "usr/include/unicode/putil.h",
+        "usr/include/unicode/uiter.h",
+        "usr/include/unicode/uregex.h",
+        "usr/include/unicode/utext.h",
+        "usr/include/unicode/parseerr.h"
       ],
       "mode": "native-import",
       "module": "icu",
       "native_imports": [
         "u_getVersion",
-        "u_versionToString"
+        "u_versionToString",
+        "u_toupper",
+        "u_strlen",
+        "u_strToUpper",
+        "uregex_open",
+        "uregex_setText",
+        "uregex_matches",
+        "uregex_close"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -257,6 +283,20 @@
       "module": "ldap",
       "native_imports": [
         "ldap_err2string"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "defined_symbols": [],
+      "included_headers": [
+        "usr/include/ldap_schema.h"
+      ],
+      "mode": "native-import",
+      "module": "ldapschema",
+      "native_imports": [
+        "ldap_str2attributetype",
+        "ldap_attributetype_free"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -407,12 +447,16 @@
     {
       "defined_symbols": [
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
-        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0"
+        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0",
+        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatMakeWithDegrees_0",
+        "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0"
       ],
       "included_headers": [
         "usr/include/Spatial/SPAngle.h",
         "usr/include/Spatial/Structures.h",
-        "usr/include/Spatial/Base.h"
+        "usr/include/Spatial/Base.h",
+        "usr/include/Spatial/SPAngleFloat.h",
+        "usr/include/Spatial/StructuresFloat.h"
       ],
       "mode": "defined-bridge",
       "module": "spatial",
