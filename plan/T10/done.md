@@ -1,0 +1,5 @@
+# T10 result
+
+Six new local-only semantic slices pass the actual ARM64 Gradle consumer: APR C-string comparison/decimal conversion, entity escaping and precompiled pattern search; XML XPath count, exact memory writer serialization and character validity. APR and libxml2 existing KLIBs extended without duplicate shared headers. APR pattern stores the passed native string pointer: fixture retains the buffer through the pool lifetime, and independent C oracle confirms the match/mismatch result.
+
+All 33 deterministic definitions --check pass, nine Python inventory/matrix tests pass. Actual ARM64 and cached Kotlin/Native 2.4.21 x64 compile/link matrices verify 33 generated KLIBs, 89 SDK native imports, four inline bridges and one layout fixture. Intel runtime not run; default 2.5.0 lacks x64. Six new headers, zero overlap with other earlier generated or installed platform KLIBs, total 140. Cumulative 51 partial semantic slices and 49 representative runtime passes; DiscRecording runtime blocked and NetFS declaration-only. No SDK redistribution, paid CI, publication, external inputs or persistent system activity.

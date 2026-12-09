@@ -95,7 +95,7 @@ Natigen auto-excludes `NetFSMountURLAsync` because its block callback is unsuppo
 
 ### Cumulative measured scope
 
-`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 45 partial semantic scopes, 38 generated and 7 existing platform reuse, grouped into 33 generated KLIB modules. 43 representative runtime passes (36 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
+`inventory/coverage.json` is generated from the measured batch reports, separate from the discovery inventory. Regenerate with `python3 tools/coverage_report.py`; verify with `python3 tools/coverage_report.py --check`. Current measured counts: 51 partial semantic scopes, 44 generated and 7 existing platform reuse, grouped into 33 generated KLIB modules. 49 representative runtime passes (42 generated, 7 reused), one blocked runtime (DiscRecording), and one declaration-only scope (NetFS). These are not whole-framework coverage percentages.
 
 ## Fifth batch: standalone public C libraries
 
@@ -111,7 +111,7 @@ The generator catalog only specifies reviewed SDK-relative include directories; 
 
 ### Candidate selection for subsequent batches
 
-Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 816 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
+Run `python3 tools/candidates.py --root standalone --limit 6` or `python3 tools/candidates.py --root framework --prefix CoreMediaIO --limit 6`. The deterministic shortlist excludes known platform-provided headers/framework rows, previously selected exact header scopes, explicitly included measured headers (including actual generated KLIB manifest entries), aliases and non-C hints. Current discovery shortlist has 354 framework and 810 standalone header candidates. Those are **not** measured coverage or even guaranteed valid public APIs. Every candidate still requires manual documentation/availability/transitive-provider/safety review before generation. The shortlist never invokes Natigen or changes the SDK.
 
 ## Sixth batch: standalone archive, document, version and ABI metadata scopes
 
@@ -135,7 +135,7 @@ mise x -- gradle --offline --no-daemon --max-workers=2 verifyGeneratedLinks :sam
 python3 tools/verify_link_matrix.py --target macos_arm64 --output inventory/link-macos_arm64.json --check
 ```
 
-`inventory/link-macos_arm64.json` records 33 generated KLIB modules, 67 actual native imports, four defined inline bridges and one linked layout fixture; it is metadata only, not a runtime or whole-symbol coverage claim. Separate cached legacy Kotlin/Native 2.4.21 x64 link verification also passed 33 KLIB modules, 67 imports, four inline bridge symbols and one layout fixture; runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
+`inventory/link-macos_arm64.json` records 33 generated KLIB modules, 89 actual native imports, four defined inline bridges and one linked layout fixture; it is metadata only, not a runtime or whole-symbol coverage claim. Separate cached legacy Kotlin/Native 2.4.21 x64 link verification also passed 33 KLIB modules, 89 imports, four inline bridge symbols and one layout fixture; runtime was not exercised. After the optional cached legacy x64 verification script, `python3 tools/verify_link_matrix.py --target macos_x64 --output inventory/link-macos_x64.json --check` validates the corresponding legacy import matrix. The manually authored in-memory semantic checks remain in the sample and measured batch reports. They explicitly distinguish runtime pass, blocked and declaration-only cases.
 
 ## Seventh batch: utility and header-only C scopes
 
@@ -158,7 +158,7 @@ The schema-2 link matrix separates actual external SDK imports from defined inli
 
 ### Framework versus header granularity
 
-`python3 tools/granularity_report.py --check` verifies `inventory/granularity.json`. Current discovery inventory: 267 canonical candidate framework rows, 6,109 framework header candidates and 1,414 standalone header candidates. Generated KLIB manifests actually include 134 unique header paths: 14 framework header candidates across 12 framework owners and 120 standalone header candidates, all matched to discovery identities. Included-header metadata proves inputs to cinterop, not exhaustive declaration or runtime coverage. The 45 measured partial scopes and 43 representative runtime passes are separate units. Do not convert these counts into a full-SDK support percentage.
+`python3 tools/granularity_report.py --check` verifies `inventory/granularity.json`. Current discovery inventory: 267 canonical candidate framework rows, 6,109 framework header candidates and 1,414 standalone header candidates. Generated KLIB manifests actually include 140 unique header paths: 14 framework header candidates across 12 framework owners and 126 standalone header candidates, all matched to discovery identities. Included-header metadata proves inputs to cinterop, not exhaustive declaration or runtime coverage. The 51 measured partial scopes and 49 representative runtime passes are separate units. Do not convert these counts into a full-SDK support percentage.
 
 
 ### Eighth public C batch
@@ -185,3 +185,17 @@ The generated manifests add 24 distinct included headers, with no overlap with t
 | LDAP schema | `ldap_schema.h` | PASS, parse a fixed in-memory attribute description, verify OID and name, free result; no LDAP session |
 
 The six separately measured semantic slices share four KLIB groups: the existing APR, ICU and Spatial modules receive ordered additional headers; only LDAP schema is a new KLIB. This preserves one owner per shared header and one package for related types. Exact manifest delta is 20 new headers, zero overlap with other previously generated KLIBs and installed platform manifests. Header coverage does not imply that every declaration in those headers has been tested.
+
+
+### Tenth public C batch: local string and XML utilities
+
+| Module | New semantic slice | ARM64 representative result |
+|---|---|---|
+| APR | `apr-1/apr_cstr.h` | PASS, case-insensitive equal/mismatch; -42 accepted and malformed decimal rejected |
+| APR | `apr-1/apr_escape.h` | PASS, fixed A&B encoded as A&amp;B with required buffer size and status checked |
+| APR | `apr-1/apr_strmatch.h` | PASS, precompiled pattern returns correct substring and rejects a mismatch; process-local pool released |
+| libxml2 | `libxml/xpath.h` | PASS, fixed synthetic tree yields XPath count 1 and all allocations released |
+| libxml2 | `libxml/xmlwriter.h` | PASS, exact escaped XML text written to local memory only |
+| libxml2 | `libxml/chvalid.h` | PASS, valid characters accepted, zero and surrogate rejected |
+
+All inputs are short fixed synthetic values. APR precompiled patterns retain the input's native pointer, so the fixture deliberately keeps its memory alive through the pool's lifetime; temporary Kotlin C-string conversion would not satisfy that contract. The independent C oracle gave the expected match/mismatch result. The APR and libxml2 headers extend existing modules, add six unique included header paths, and do not duplicate shared declarations. No file, real document, network, external entity, authentication, device or persistent system work is performed.
