@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from inventory_sdk import framework_rows
+from inventory_sdk import framework_rows, platform_header_providers
 
 
 class InventoryTests(unittest.TestCase):
@@ -44,6 +44,24 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(rows['Visible/Child']['headers'][0]['language_hint'], 'c++-candidate')
             self.assertNotIn(temp, str(rows))
             self.assertEqual(list(rows), [r['framework'] for r in framework_rows(root, {'macos_arm64': {'Visible'}, 'macos_x64': None})])
+
+
+    def test_transitive_platform_provider_detection(self):
+        with tempfile.TemporaryDirectory() as temp:
+            home = Path(temp)
+            manifest = home / 'klib/platform/macos_arm64/org.jetbrains.kotlin.native.platform.App/default/manifest'
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text('includedHeaders=System/Library/Frameworks/Colors.framework/Versions/A/Headers/Colors.h System/Library/PrivateFrameworks/Secret.framework/Headers/Secret.h\n')
+            providers = platform_header_providers(home)
+            self.assertEqual(providers['macos_arm64'], {'Colors': {'App'}})
+            root = home / 'SDK/Frameworks'
+            header = root / 'Colors.framework/Headers/Colors.h'
+            header.parent.mkdir(parents=True)
+            header.write_text('int color(void);')
+            row = framework_rows(root, {'macos_arm64': {'App'}, 'macos_x64': None}, providers)[0]
+            self.assertEqual(row['targets']['macos_arm64'], 'builtin-transitive-header-present')
+            self.assertEqual(row['builtin_header_providers']['macos_arm64'], ['App'])
+            self.assertEqual(row['targets']['macos_x64'], 'unsupported-by-toolchain')
 
 
 if __name__ == '__main__':

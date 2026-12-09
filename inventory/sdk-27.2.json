@@ -1,6 +1,10 @@
 {
   "frameworks": [
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ARKit",
       "headers": [
         {
@@ -156,6 +160,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AVFAudio"
+        ],
+        "macos_x64": []
+      },
       "framework": "AVFAudio",
       "headers": [
         {
@@ -396,6 +406,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AVFoundation"
+        ],
+        "macos_x64": []
+      },
       "framework": "AVFoundation",
       "headers": [
         {
@@ -1211,6 +1227,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AVFoundation/AVFAudio",
       "headers": [
         {
@@ -1451,6 +1471,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AVKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "AVKit",
       "headers": [
         {
@@ -1521,6 +1547,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AVRouting",
       "headers": [
         {
@@ -1571,6 +1601,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Accelerate"
+        ],
+        "macos_x64": []
+      },
       "framework": "Accelerate",
       "headers": [
         {
@@ -1591,6 +1627,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Accelerate"
+        ],
+        "macos_x64": []
+      },
       "framework": "Accelerate/vImage",
       "headers": [
         {
@@ -1659,11 +1701,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Accelerate"
+        ],
+        "macos_x64": []
+      },
       "framework": "Accelerate/vecLib",
       "headers": [
         {
@@ -1867,11 +1915,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Accessibility"
+        ],
+        "macos_x64": []
+      },
       "framework": "Accessibility",
       "headers": [
         {
@@ -1957,6 +2011,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AccessoryAccess"
+        ],
+        "macos_x64": []
+      },
       "framework": "AccessoryAccess",
       "headers": [
         {
@@ -2007,6 +2067,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Accounts"
+        ],
+        "macos_x64": []
+      },
       "framework": "Accounts",
       "headers": [
         {
@@ -2057,6 +2123,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ActivityKit",
       "headers": [
         {
@@ -2077,6 +2147,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AdServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "AdServices",
       "headers": [
         {
@@ -2102,6 +2178,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AdSupport"
+        ],
+        "macos_x64": []
+      },
       "framework": "AdSupport",
       "headers": [
         {
@@ -2127,6 +2209,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AddressBook"
+        ],
+        "macos_x64": []
+      },
       "framework": "AddressBook",
       "headers": [
         {
@@ -2242,6 +2330,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AppIntents",
       "headers": [
         {
@@ -2262,6 +2354,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AppIntentsTypeSupport",
       "headers": [
         {
@@ -2282,6 +2378,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AppKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "AppKit",
       "headers": [
         {
@@ -3817,6 +3919,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AppTrackingTransparency"
+        ],
+        "macos_x64": []
+      },
       "framework": "AppTrackingTransparency",
       "headers": [
         {
@@ -3842,6 +3950,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AppleScriptKit",
       "headers": [
         {
@@ -3862,6 +3974,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AppleScriptObjC",
       "headers": [
         {
@@ -3882,6 +3998,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices",
       "headers": [
         {
@@ -3902,6 +4024,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/ATS",
       "headers": [
         {
@@ -3945,11 +4073,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/ATSUI",
       "headers": [
         {
@@ -4003,11 +4137,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/ColorSync",
       "headers": [
         {
@@ -4058,6 +4196,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/ColorSyncLegacy",
       "headers": [],
       "module": "ColorSyncLegacy",
@@ -4070,6 +4212,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/CoreGraphics",
       "headers": [
         {
@@ -4345,6 +4491,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/CoreText",
       "headers": [
         {
@@ -4465,6 +4615,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/HIServices",
       "headers": [
         {
@@ -4573,11 +4729,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/ImageIO",
       "headers": [
         {
@@ -4628,6 +4788,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/PrintCore",
       "headers": [
         {
@@ -4676,11 +4842,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/QD",
       "headers": [
         {
@@ -4754,11 +4926,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ApplicationServices/SpeechSynthesis",
       "headers": [
         {
@@ -4772,11 +4950,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AudioAccessoryKit",
       "headers": [],
       "module": "AudioAccessoryKit",
@@ -4789,6 +4971,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AudioToolbox"
+        ],
+        "macos_x64": []
+      },
       "framework": "AudioToolbox",
       "headers": [
         {
@@ -4974,6 +5162,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AudioUnit"
+        ],
+        "macos_x64": []
+      },
       "framework": "AudioUnit",
       "headers": [
         {
@@ -5054,6 +5248,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AudioVideoBridging",
       "headers": [
         {
@@ -5144,6 +5342,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AuthenticationServices",
       "headers": [],
       "module": "AuthenticationServices",
@@ -5156,6 +5358,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "AutomaticAssessmentConfiguration"
+        ],
+        "macos_x64": []
+      },
       "framework": "AutomaticAssessmentConfiguration",
       "headers": [
         {
@@ -5236,6 +5444,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AutomaticAssessmentConfiguration/AACClient",
       "headers": [],
       "module": "AACClient",
@@ -5248,6 +5460,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "AutomaticAssessmentConfiguration/AACDependencies",
       "headers": [],
       "module": "AACDependencies",
@@ -5260,6 +5476,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Automator",
       "headers": [
         {
@@ -5330,6 +5550,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "BackgroundAssets"
+        ],
+        "macos_x64": []
+      },
       "framework": "BackgroundAssets",
       "headers": [
         {
@@ -5430,6 +5656,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "BackgroundTasks"
+        ],
+        "macos_x64": []
+      },
       "framework": "BackgroundTasks",
       "headers": [
         {
@@ -5470,6 +5702,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "BrowserEngineCore",
       "headers": [
         {
@@ -5510,6 +5746,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "BrowserEngineKit",
       "headers": [
         {
@@ -5695,6 +5935,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "BusinessChat"
+        ],
+        "macos_x64": []
+      },
       "framework": "BusinessChat",
       "headers": [
         {
@@ -5725,6 +5971,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CFNetwork"
+        ],
+        "macos_x64": []
+      },
       "framework": "CFNetwork",
       "headers": [
         {
@@ -5800,6 +6052,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CalendarStore",
       "headers": [
         {
@@ -5865,6 +6121,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CallKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "CallKit",
       "headers": [
         {
@@ -6005,6 +6267,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CarKey",
       "headers": [],
       "module": "CarKey",
@@ -6017,6 +6283,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon",
       "headers": [
         {
@@ -6037,6 +6307,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/CommonPanels",
       "headers": [
         {
@@ -6070,6 +6344,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/HIToolbox",
       "headers": [
         {
@@ -6378,6 +6656,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/Help",
       "headers": [
         {
@@ -6401,6 +6683,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/ImageCapture",
       "headers": [
         {
@@ -6419,6 +6705,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/Ink",
       "headers": [],
       "module": "Ink",
@@ -6431,6 +6721,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/OpenScripting",
       "headers": [
         {
@@ -6489,6 +6783,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/SecurityHI",
       "headers": [
         {
@@ -6522,6 +6820,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Carbon/SpeechRecognition",
       "headers": [
         {
@@ -6540,6 +6842,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Charts",
       "headers": [],
       "module": "Charts",
@@ -6552,6 +6858,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Cinematic"
+        ],
+        "macos_x64": []
+      },
       "framework": "Cinematic",
       "headers": [
         {
@@ -6627,6 +6939,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ClassKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "ClassKit",
       "headers": [
         {
@@ -6707,6 +7025,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ClassKitUI",
       "headers": [
         {
@@ -6727,6 +7049,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CloudKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "CloudKit",
       "headers": [
         {
@@ -7012,6 +7340,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Cocoa"
+        ],
+        "macos_x64": []
+      },
       "framework": "Cocoa",
       "headers": [
         {
@@ -7032,6 +7366,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Collaboration"
+        ],
+        "macos_x64": []
+      },
       "framework": "Collaboration",
       "headers": [
         {
@@ -7067,6 +7407,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ApplicationServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "ColorSync",
       "headers": [
         {
@@ -7112,11 +7458,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Combine",
       "headers": [],
       "module": "Combine",
@@ -7129,6 +7479,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CompositorServices",
       "headers": [
         {
@@ -7224,6 +7578,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ComputeGraph"
+        ],
+        "macos_x64": []
+      },
       "framework": "ComputeGraph",
       "headers": [
         {
@@ -7319,6 +7679,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Contacts"
+        ],
+        "macos_x64": []
+      },
       "framework": "Contacts",
       "headers": [
         {
@@ -7489,6 +7855,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ContactsUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "ContactsUI",
       "headers": [
         {
@@ -7524,6 +7896,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreAI",
       "headers": [],
       "module": "CoreAI",
@@ -7536,6 +7912,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreAudio"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreAudio",
       "headers": [
         {
@@ -7601,6 +7983,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreAudioKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreAudioKit",
       "headers": [
         {
@@ -7661,6 +8049,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreAudioTypes"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreAudioTypes",
       "headers": [
         {
@@ -7691,6 +8085,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreBluetooth"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreBluetooth",
       "headers": [
         {
@@ -7801,6 +8201,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreData"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreData",
       "headers": [
         {
@@ -8106,6 +8512,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreDisplay",
       "headers": [],
       "module": "CoreDisplay",
@@ -8118,6 +8528,14 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CFCGTypes",
+          "CoreFoundation",
+          "CoreFoundationBase"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreFoundation",
       "headers": [
         {
@@ -8368,6 +8786,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreGraphics"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreGraphics",
       "headers": [
         {
@@ -8643,6 +9067,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreHID",
       "headers": [],
       "module": "CoreHID",
@@ -8655,6 +9083,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreHaptics"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreHaptics",
       "headers": [
         {
@@ -8710,6 +9144,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreImage"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreImage",
       "headers": [
         {
@@ -8850,6 +9290,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreLocation"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreLocation",
       "headers": [
         {
@@ -9010,6 +9456,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreMIDI"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreMIDI",
       "headers": [
         {
@@ -9115,6 +9567,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreMIDIServer",
       "headers": [],
       "module": "CoreMIDIServer",
@@ -9127,6 +9583,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreML"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreML",
       "headers": [
         {
@@ -9502,6 +9964,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreMedia"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreMedia",
       "headers": [
         {
@@ -9622,6 +10090,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreMediaIO",
       "headers": [
         {
@@ -9707,6 +10179,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreMotion"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreMotion",
       "headers": [
         {
@@ -9907,6 +10385,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices",
       "headers": [
         {
@@ -9932,6 +10416,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/AE",
       "headers": [
         {
@@ -9985,11 +10475,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/CarbonCore",
       "headers": [
         {
@@ -10238,11 +10734,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/DictionaryServices",
       "headers": [
         {
@@ -10256,11 +10758,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/FSEvents",
       "headers": [
         {
@@ -10274,11 +10782,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/LaunchServices",
       "headers": [
         {
@@ -10337,11 +10851,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/Metadata",
       "headers": [
         {
@@ -10380,11 +10900,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/OSServices",
       "headers": [
         {
@@ -10453,11 +10979,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/SearchKit",
       "headers": [
         {
@@ -10496,11 +11028,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreServices"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreServices/SharedFileList",
       "headers": [
         {
@@ -10519,11 +11057,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreSpotlight"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreSpotlight",
       "headers": [
         {
@@ -10639,6 +11183,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreTelephony"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreTelephony",
       "headers": [
         {
@@ -10719,6 +11269,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreText"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreText",
       "headers": [
         {
@@ -10839,6 +11395,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CoreTransferable",
       "headers": [
         {
@@ -10859,6 +11419,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreVideo"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreVideo",
       "headers": [
         {
@@ -10969,6 +11535,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CoreWLAN"
+        ],
+        "macos_x64": []
+      },
       "framework": "CoreWLAN",
       "headers": [
         {
@@ -11034,6 +11606,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CrashReportExtension",
       "headers": [],
       "module": "CrashReportExtension",
@@ -11046,6 +11622,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CreateML",
       "headers": [],
       "module": "CreateML",
@@ -11058,6 +11638,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CreateMLComponents",
       "headers": [],
       "module": "CreateMLComponents",
@@ -11070,6 +11654,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "CryptoKit",
       "headers": [],
       "module": "CryptoKit",
@@ -11082,6 +11670,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "CryptoTokenKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "CryptoTokenKit",
       "headers": [
         {
@@ -11162,6 +11756,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DVDPlayback",
       "headers": [
         {
@@ -11182,6 +11780,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "DataDetection"
+        ],
+        "macos_x64": []
+      },
       "framework": "DataDetection",
       "headers": [
         {
@@ -11212,6 +11816,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DeclaredAgeRange",
       "headers": [],
       "module": "DeclaredAgeRange",
@@ -11224,6 +11832,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DeveloperToolsSupport",
       "headers": [],
       "module": "DeveloperToolsSupport",
@@ -11238,6 +11850,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DeviceActivity",
       "headers": [],
       "module": "DeviceActivity",
@@ -11250,6 +11866,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "DeviceCheck"
+        ],
+        "macos_x64": []
+      },
       "framework": "DeviceCheck",
       "headers": [
         {
@@ -11285,6 +11907,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "DeviceDiscoveryExtension"
+        ],
+        "macos_x64": []
+      },
       "framework": "DeviceDiscoveryExtension",
       "headers": [
         {
@@ -11330,6 +11958,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DirectoryService",
       "headers": [
         {
@@ -11375,6 +12007,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DiscRecording",
       "headers": [
         {
@@ -11535,6 +12171,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DiscRecordingUI",
       "headers": [
         {
@@ -11595,6 +12235,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "DiskArbitration"
+        ],
+        "macos_x64": []
+      },
       "framework": "DiskArbitration",
       "headers": [
         {
@@ -11630,6 +12276,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DiskImageKit",
       "headers": [],
       "module": "DiskImageKit",
@@ -11642,6 +12292,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DockKit",
       "headers": [
         {
@@ -11662,6 +12316,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "DriverKit",
       "headers": [
         {
@@ -12110,6 +12768,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "EventKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "EventKit",
       "headers": [
         {
@@ -12220,6 +12884,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ExceptionHandling"
+        ],
+        "macos_x64": []
+      },
       "framework": "ExceptionHandling",
       "headers": [
         {
@@ -12250,6 +12920,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ExecutionPolicy"
+        ],
+        "macos_x64": []
+      },
       "framework": "ExecutionPolicy",
       "headers": [
         {
@@ -12280,6 +12956,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ExtensionFoundation",
       "headers": [
         {
@@ -12305,6 +12985,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ExtensionKit",
       "headers": [
         {
@@ -12335,6 +13019,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ExternalAccessory"
+        ],
+        "macos_x64": []
+      },
       "framework": "ExternalAccessory",
       "headers": [
         {
@@ -12385,6 +13075,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "FSKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "FSKit",
       "headers": [
         {
@@ -12520,6 +13216,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "FamilyControls",
       "headers": [],
       "module": "FamilyControls",
@@ -12532,6 +13232,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "FileProvider"
+        ],
+        "macos_x64": []
+      },
       "framework": "FileProvider",
       "headers": [
         {
@@ -12637,6 +13343,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "FileProviderUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "FileProviderUI",
       "headers": [
         {
@@ -12672,6 +13384,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "FinanceKit",
       "headers": [],
       "module": "FinanceKit",
@@ -12686,6 +13402,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "FinanceKitUI",
       "headers": [],
       "module": "FinanceKitUI",
@@ -12700,6 +13420,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "FinderSync"
+        ],
+        "macos_x64": []
+      },
       "framework": "FinderSync",
       "headers": [
         {
@@ -12720,6 +13446,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ForceFeedback"
+        ],
+        "macos_x64": []
+      },
       "framework": "ForceFeedback",
       "headers": [
         {
@@ -12750,6 +13482,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Foundation"
+        ],
+        "macos_x64": []
+      },
       "framework": "Foundation",
       "headers": [
         {
@@ -13630,6 +14368,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "FoundationModels",
       "headers": [],
       "module": "FoundationModels",
@@ -13642,6 +14384,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GLKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "GLKit",
       "headers": [
         {
@@ -13782,6 +14530,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GLUT"
+        ],
+        "macos_x64": []
+      },
       "framework": "GLUT",
       "headers": [
         {
@@ -13877,6 +14631,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GSS"
+        ],
+        "macos_x64": []
+      },
       "framework": "GSS",
       "headers": [
         {
@@ -13927,6 +14687,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GameController"
+        ],
+        "macos_x64": []
+      },
       "framework": "GameController",
       "headers": [
         {
@@ -14267,6 +15033,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GameKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "GameKit",
       "headers": [
         {
@@ -14532,6 +15304,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GameSave"
+        ],
+        "macos_x64": []
+      },
       "framework": "GameSave",
       "headers": [
         {
@@ -14557,6 +15335,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "GameplayKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "GameplayKit",
       "headers": [
         {
@@ -14762,6 +15546,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "GeoToolbox",
       "headers": [],
       "module": "GeoToolbox",
@@ -14774,6 +15562,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "GroupActivities",
       "headers": [],
       "module": "GroupActivities",
@@ -14788,6 +15580,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "HealthKit",
       "headers": [
         {
@@ -15283,6 +16079,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Hypervisor"
+        ],
+        "macos_x64": []
+      },
       "framework": "Hypervisor",
       "headers": [
         {
@@ -15408,6 +16210,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ICADevices",
       "headers": [
         {
@@ -15453,6 +16259,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IOBluetooth"
+        ],
+        "macos_x64": []
+      },
       "framework": "IOBluetooth",
       "headers": [
         {
@@ -15603,6 +16415,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "IOBluetoothUI",
       "headers": [
         {
@@ -15653,6 +16469,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IOKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "IOKit",
       "headers": [
         {
@@ -16388,6 +17210,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IOSurface"
+        ],
+        "macos_x64": []
+      },
       "framework": "IOSurface",
       "headers": [
         {
@@ -16433,6 +17261,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IOUSBHost"
+        ],
+        "macos_x64": []
+      },
       "framework": "IOUSBHost",
       "headers": [
         {
@@ -16528,6 +17362,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "IdentityDocumentServices",
       "headers": [],
       "module": "IdentityDocumentServices",
@@ -16540,6 +17378,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "IdentityDocumentServicesUI",
       "headers": [],
       "module": "IdentityDocumentServicesUI",
@@ -16552,6 +17394,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IdentityLookup"
+        ],
+        "macos_x64": []
+      },
       "framework": "IdentityLookup",
       "headers": [
         {
@@ -16672,6 +17520,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ImageCaptureCore"
+        ],
+        "macos_x64": []
+      },
       "framework": "ImageCaptureCore",
       "headers": [
         {
@@ -16747,6 +17601,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ImageIO"
+        ],
+        "macos_x64": []
+      },
       "framework": "ImageIO",
       "headers": [
         {
@@ -16797,6 +17657,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ImagePlayground",
       "headers": [
         {
@@ -16817,6 +17681,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ImmersiveMediaSupport",
       "headers": [],
       "module": "ImmersiveMediaSupport",
@@ -16831,6 +17699,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "InputMethodKit",
       "headers": [
         {
@@ -16866,6 +17738,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "InstallerPlugins",
       "headers": [
         {
@@ -16901,6 +17777,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "InstantMessage",
       "headers": [
         {
@@ -16931,6 +17811,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Intents"
+        ],
+        "macos_x64": []
+      },
       "framework": "Intents",
       "headers": [
         {
@@ -18971,6 +19857,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "IntentsUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "IntentsUI",
       "headers": [
         {
@@ -19011,6 +19903,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "JavaNativeFoundation",
       "headers": [],
       "module": "JavaNativeFoundation",
@@ -19023,6 +19919,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "JavaRuntimeSupport"
+        ],
+        "macos_x64": []
+      },
       "framework": "JavaRuntimeSupport",
       "headers": [
         {
@@ -19138,6 +20040,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "JavaScriptCore",
       "headers": [],
       "module": "JavaScriptCore",
@@ -19150,6 +20056,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Kerberos",
       "headers": [
         {
@@ -19225,6 +20135,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Kernel"
+        ],
+        "macos_x64": []
+      },
       "framework": "Kernel",
       "headers": [
         {
@@ -24933,6 +25849,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "KernelManagement"
+        ],
+        "macos_x64": []
+      },
       "framework": "KernelManagement",
       "headers": [
         {
@@ -24953,6 +25875,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "LDAP",
       "headers": [
         {
@@ -24978,6 +25904,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "LatentSemanticMapping",
       "headers": [
         {
@@ -24998,6 +25928,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "LightweightCodeRequirements",
       "headers": [],
       "module": "LightweightCodeRequirements",
@@ -25010,6 +25944,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "LinkPresentation"
+        ],
+        "macos_x64": []
+      },
       "framework": "LinkPresentation",
       "headers": [
         {
@@ -25055,6 +25995,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "LinkSecurity"
+        ],
+        "macos_x64": []
+      },
       "framework": "LinkSecurity",
       "headers": [
         {
@@ -25080,6 +26026,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "LiveCommunicationKit",
       "headers": [],
       "module": "LiveCommunicationKit",
@@ -25092,6 +26042,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "LocalAuthentication"
+        ],
+        "macos_x64": []
+      },
       "framework": "LocalAuthentication",
       "headers": [
         {
@@ -25212,6 +26168,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "LocalAuthenticationEmbeddedUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "LocalAuthenticationEmbeddedUI",
       "headers": [
         {
@@ -25247,6 +26209,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MLCompute"
+        ],
+        "macos_x64": []
+      },
       "framework": "MLCompute",
       "headers": [
         {
@@ -25557,6 +26525,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MailKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "MailKit",
       "headers": [
         {
@@ -25687,6 +26661,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ManagedApp",
       "headers": [],
       "module": "ManagedApp",
@@ -25699,6 +26677,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ManagedAppDistribution",
       "headers": [],
       "module": "ManagedAppDistribution",
@@ -25711,6 +26693,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ManagedSettings",
       "headers": [],
       "module": "ManagedSettings",
@@ -25723,6 +26709,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MapKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "MapKit",
       "headers": [
         {
@@ -26123,6 +27115,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Matter"
+        ],
+        "macos_x64": []
+      },
       "framework": "Matter",
       "headers": [
         {
@@ -26443,6 +27441,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MatterSupport",
       "headers": [
         {
@@ -26463,6 +27465,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MediaAccessibility"
+        ],
+        "macos_x64": []
+      },
       "framework": "MediaAccessibility",
       "headers": [
         {
@@ -26518,6 +27526,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MediaExtension"
+        ],
+        "macos_x64": []
+      },
       "framework": "MediaExtension",
       "headers": [
         {
@@ -26563,6 +27577,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MediaIntelligence",
       "headers": [],
       "module": "MediaIntelligence",
@@ -26575,6 +27593,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MediaIntents",
       "headers": [],
       "module": "MediaIntents",
@@ -26587,6 +27609,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MediaLibrary"
+        ],
+        "macos_x64": []
+      },
       "framework": "MediaLibrary",
       "headers": [
         {
@@ -26632,6 +27660,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MediaPlayer"
+        ],
+        "macos_x64": []
+      },
       "framework": "MediaPlayer",
       "headers": [
         {
@@ -26817,6 +27851,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MediaToolbox"
+        ],
+        "macos_x64": []
+      },
       "framework": "MediaToolbox",
       "headers": [
         {
@@ -26852,6 +27892,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Message",
       "headers": [],
       "module": "Message",
@@ -26864,6 +27908,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Metal"
+        ],
+        "macos_x64": []
+      },
       "framework": "Metal",
       "headers": [
         {
@@ -27359,6 +28409,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MetalFX",
       "headers": [
         {
@@ -27424,6 +28478,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalKit",
       "headers": [
         {
@@ -27464,6 +28524,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MetalPerformancePrimitives",
       "headers": [
         {
@@ -27529,6 +28593,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders",
       "headers": [
         {
@@ -27549,6 +28619,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSBenchmarkLoop",
       "headers": [],
       "module": "MPSBenchmarkLoop",
@@ -27563,6 +28637,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSCore",
       "headers": [
         {
@@ -27628,11 +28708,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSFunctions",
       "headers": [
         {
@@ -27668,11 +28754,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSHost",
       "headers": [],
       "module": "MPSHost",
@@ -27687,6 +28777,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSImage",
       "headers": [
         {
@@ -27797,11 +28893,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSMatrix",
       "headers": [
         {
@@ -27857,11 +28959,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSNDArray",
       "headers": [
         {
@@ -27922,11 +29030,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSNeuralNetwork",
       "headers": [
         {
@@ -28102,11 +29216,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShaders"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShaders/MPSRayIntersector",
       "headers": [
         {
@@ -28172,11 +29292,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetalPerformanceShadersGraph"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetalPerformanceShadersGraph",
       "headers": [
         {
@@ -28407,6 +29533,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MetricKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "MetricKit",
       "headers": [
         {
@@ -28602,6 +29734,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ModelIO"
+        ],
+        "macos_x64": []
+      },
       "framework": "ModelIO",
       "headers": [
         {
@@ -28722,6 +29860,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "MultipeerConnectivity"
+        ],
+        "macos_x64": []
+      },
       "framework": "MultipeerConnectivity",
       "headers": [
         {
@@ -28777,6 +29921,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MusicKit",
       "headers": [],
       "module": "MusicKit",
@@ -28789,6 +29937,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "MusicUnderstanding",
       "headers": [],
       "module": "MusicUnderstanding",
@@ -28801,6 +29953,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "NaturalLanguage"
+        ],
+        "macos_x64": []
+      },
       "framework": "NaturalLanguage",
       "headers": [
         {
@@ -28871,6 +30029,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "NearbyInteraction"
+        ],
+        "macos_x64": []
+      },
       "framework": "NearbyInteraction",
       "headers": [
         {
@@ -28936,6 +30100,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "NetFS",
       "headers": [
         {
@@ -28966,6 +30134,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Network"
+        ],
+        "macos_x64": []
+      },
       "framework": "Network",
       "headers": [
         {
@@ -29141,6 +30315,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "NetworkExtension"
+        ],
+        "macos_x64": []
+      },
       "framework": "NetworkExtension",
       "headers": [
         {
@@ -29466,6 +30646,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "NotificationCenter"
+        ],
+        "macos_x64": []
+      },
       "framework": "NotificationCenter",
       "headers": [
         {
@@ -29506,6 +30692,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "NowPlaying",
       "headers": [],
       "module": "NowPlaying",
@@ -29518,6 +30708,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "OSAKit",
       "headers": [
         {
@@ -29563,6 +30757,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "OSLog"
+        ],
+        "macos_x64": []
+      },
       "framework": "OSLog",
       "headers": [
         {
@@ -29628,6 +30828,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "OpenAL",
       "headers": [
         {
@@ -29668,6 +30872,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "OpenCL",
       "headers": [
         {
@@ -29723,6 +30931,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "OpenDirectory"
+        ],
+        "macos_x64": []
+      },
       "framework": "OpenDirectory",
       "headers": [
         {
@@ -29798,6 +31012,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "OpenDirectory"
+        ],
+        "macos_x64": []
+      },
       "framework": "OpenDirectory/CFOpenDirectory",
       "headers": [
         {
@@ -29841,11 +31061,19 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "OpenGL",
+          "OpenGL3",
+          "OpenGLCommon"
+        ],
+        "macos_x64": []
+      },
       "framework": "OpenGL",
       "headers": [
         {
@@ -29956,6 +31184,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "PCSC",
       "headers": [
         {
@@ -30001,6 +31233,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PDFKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "PDFKit",
       "headers": [
         {
@@ -30181,6 +31419,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PHASE"
+        ],
+        "macos_x64": []
+      },
       "framework": "PHASE",
       "headers": [
         {
@@ -30311,6 +31555,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "PaperKit",
       "headers": [],
       "module": "PaperKit",
@@ -30323,6 +31571,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ParavirtualizedGraphics"
+        ],
+        "macos_x64": []
+      },
       "framework": "ParavirtualizedGraphics",
       "headers": [
         {
@@ -30363,6 +31617,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PassKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "PassKit",
       "headers": [
         {
@@ -30713,6 +31973,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PencilKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "PencilKit",
       "headers": [
         {
@@ -30813,6 +32079,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "PermissionKit",
       "headers": [],
       "module": "PermissionKit",
@@ -30825,6 +32095,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Photos"
+        ],
+        "macos_x64": []
+      },
       "framework": "Photos",
       "headers": [
         {
@@ -31020,6 +32296,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PhotosUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "PhotosUI",
       "headers": [
         {
@@ -31105,6 +32387,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PreferencePanes"
+        ],
+        "macos_x64": []
+      },
       "framework": "PreferencePanes",
       "headers": [
         {
@@ -31130,6 +32418,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "ProximityReaderStub",
       "headers": [
         {
@@ -31150,6 +32442,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "PushKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "PushKit",
       "headers": [
         {
@@ -31195,6 +32493,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "PushToTalk",
       "headers": [
         {
@@ -31255,6 +32557,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "QTKit",
       "headers": [],
       "module": "QTKit",
@@ -31267,6 +32573,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Quartz"
+        ],
+        "macos_x64": []
+      },
       "framework": "Quartz",
       "headers": [
         {
@@ -31297,6 +32609,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Quartz"
+        ],
+        "macos_x64": []
+      },
       "framework": "Quartz/ImageKit",
       "headers": [
         {
@@ -31390,11 +32708,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Quartz/PDFKit",
       "headers": [
         {
@@ -31575,6 +32897,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Quartz"
+        ],
+        "macos_x64": []
+      },
       "framework": "Quartz/QuartzComposer",
       "headers": [
         {
@@ -31648,11 +32976,17 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Quartz"
+        ],
+        "macos_x64": []
+      },
       "framework": "Quartz/QuartzFilters",
       "headers": [
         {
@@ -31676,11 +33010,15 @@
       "reason": "public SDK layout; documentation, availability and symbol coverage not yet validated",
       "status": "candidate",
       "targets": {
-        "macos_arm64": "not-tested",
+        "macos_arm64": "builtin-transitive-header-present",
         "macos_x64": "unsupported-by-toolchain"
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Quartz/QuickLookUI",
       "headers": [
         {
@@ -31736,6 +33074,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "QuartzCore"
+        ],
+        "macos_x64": []
+      },
       "framework": "QuartzCore",
       "headers": [
         {
@@ -32046,6 +33390,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "QuickLook"
+        ],
+        "macos_x64": []
+      },
       "framework": "QuickLook",
       "headers": [
         {
@@ -32086,6 +33436,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "QuickLookThumbnailing"
+        ],
+        "macos_x64": []
+      },
       "framework": "QuickLookThumbnailing",
       "headers": [
         {
@@ -32146,6 +33502,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "QuickLookUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "QuickLookUI",
       "headers": [
         {
@@ -32201,6 +33563,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "RealityFoundation",
       "headers": [],
       "module": "RealityFoundation",
@@ -32213,6 +33579,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "RealityKit",
       "headers": [
         {
@@ -32261,6 +33631,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "RelevanceKit",
       "headers": [
         {
@@ -32281,6 +33655,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ReplayKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "ReplayKit",
       "headers": [
         {
@@ -32331,6 +33711,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Ruby",
       "headers": [
         {
@@ -32469,6 +33853,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SafariServices",
       "headers": [],
       "module": "SafariServices",
@@ -32481,6 +33869,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SafetyKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "SafetyKit",
       "headers": [
         {
@@ -32531,6 +33925,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SceneKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "SceneKit",
       "headers": [
         {
@@ -32751,6 +34151,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ScreenCaptureKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "ScreenCaptureKit",
       "headers": [
         {
@@ -32816,6 +34222,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ScreenSaver"
+        ],
+        "macos_x64": []
+      },
       "framework": "ScreenSaver",
       "headers": [
         {
@@ -32846,6 +34258,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ScreenTime"
+        ],
+        "macos_x64": []
+      },
       "framework": "ScreenTime",
       "headers": [
         {
@@ -32881,6 +34299,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ScriptingBridge"
+        ],
+        "macos_x64": []
+      },
       "framework": "ScriptingBridge",
       "headers": [
         {
@@ -32916,6 +34340,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Security"
+        ],
+        "macos_x64": []
+      },
       "framework": "Security",
       "headers": [
         {
@@ -33341,6 +34771,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SecurityFoundation"
+        ],
+        "macos_x64": []
+      },
       "framework": "SecurityFoundation",
       "headers": [
         {
@@ -33371,6 +34807,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SecurityInterface"
+        ],
+        "macos_x64": []
+      },
       "framework": "SecurityInterface",
       "headers": [
         {
@@ -33436,6 +34878,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SecurityUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "SecurityUI",
       "headers": [
         {
@@ -33461,6 +34909,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SensitiveContentAnalysis"
+        ],
+        "macos_x64": []
+      },
       "framework": "SensitiveContentAnalysis",
       "headers": [
         {
@@ -33496,6 +34950,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SensorKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "SensorKit",
       "headers": [
         {
@@ -33666,6 +35126,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ServiceManagement"
+        ],
+        "macos_x64": []
+      },
       "framework": "ServiceManagement",
       "headers": [
         {
@@ -33701,6 +35167,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SharedWithYou",
       "headers": [
         {
@@ -33791,6 +35261,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SharedWithYouCore",
       "headers": [
         {
@@ -33881,6 +35355,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ShazamKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "ShazamKit",
       "headers": [
         {
@@ -33966,6 +35446,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Social"
+        ],
+        "macos_x64": []
+      },
       "framework": "Social",
       "headers": [
         {
@@ -34006,6 +35492,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SoundAnalysis"
+        ],
+        "macos_x64": []
+      },
       "framework": "SoundAnalysis",
       "headers": [
         {
@@ -34071,6 +35563,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SpatialPreview",
       "headers": [
         {
@@ -34091,6 +35587,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Speech"
+        ],
+        "macos_x64": []
+      },
       "framework": "Speech",
       "headers": [
         {
@@ -34166,6 +35668,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SpriteKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "SpriteKit",
       "headers": [
         {
@@ -34391,6 +35899,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "StateReporting"
+        ],
+        "macos_x64": []
+      },
       "framework": "StateReporting",
       "headers": [
         {
@@ -34416,6 +35930,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "StickerFoundation",
       "headers": [
         {
@@ -34436,6 +35954,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "StickerKit",
       "headers": [
         {
@@ -34461,6 +35983,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "StoreKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "StoreKit",
       "headers": [
         {
@@ -34611,6 +36139,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SuggestedActions",
       "headers": [],
       "module": "SuggestedActions",
@@ -34623,6 +36155,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SwiftData",
       "headers": [],
       "module": "SwiftData",
@@ -34635,6 +36171,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SwiftUI",
       "headers": [
         {
@@ -34660,6 +36200,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SwiftUICore",
       "headers": [
         {
@@ -34685,6 +36229,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Symbols"
+        ],
+        "macos_x64": []
+      },
       "framework": "Symbols",
       "headers": [
         {
@@ -34710,6 +36260,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "SyncServices",
       "headers": [
         {
@@ -34795,6 +36349,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "System",
       "headers": [],
       "module": "System",
@@ -34807,6 +36365,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SystemConfiguration"
+        ],
+        "macos_x64": []
+      },
       "framework": "SystemConfiguration",
       "headers": [
         {
@@ -34897,6 +36461,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "SystemExtensions"
+        ],
+        "macos_x64": []
+      },
       "framework": "SystemExtensions",
       "headers": [
         {
@@ -34917,6 +36487,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "TWAIN",
       "headers": [
         {
@@ -34937,6 +36511,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "TabularData",
       "headers": [],
       "module": "TabularData",
@@ -34949,6 +36527,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Tcl",
       "headers": [
         {
@@ -35019,6 +36601,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "TelephonyMessagingKit",
       "headers": [],
       "module": "TelephonyMessagingKit",
@@ -35031,6 +36617,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "ThreadNetwork"
+        ],
+        "macos_x64": []
+      },
       "framework": "ThreadNetwork",
       "headers": [
         {
@@ -35061,6 +36653,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "TipKit",
       "headers": [],
       "module": "TipKit",
@@ -35073,6 +36669,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Tk",
       "headers": [
         {
@@ -35211,6 +36811,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "Translation",
       "headers": [
         {
@@ -35231,6 +36835,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "USDKit",
       "headers": [],
       "module": "USDKit",
@@ -35245,6 +36853,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "UniformTypeIdentifiers"
+        ],
+        "macos_x64": []
+      },
       "framework": "UniformTypeIdentifiers",
       "headers": [
         {
@@ -35295,6 +36909,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "UserNotifications"
+        ],
+        "macos_x64": []
+      },
       "framework": "UserNotifications",
       "headers": [
         {
@@ -35395,6 +37015,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "UserNotificationsUI"
+        ],
+        "macos_x64": []
+      },
       "framework": "UserNotificationsUI",
       "headers": [
         {
@@ -35420,6 +37046,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "VideoDecodeAcceleration",
       "headers": [
         {
@@ -35440,6 +37070,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "VideoSubscriberAccount"
+        ],
+        "macos_x64": []
+      },
       "framework": "VideoSubscriberAccount",
       "headers": [
         {
@@ -35540,6 +37176,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "VideoToolbox"
+        ],
+        "macos_x64": []
+      },
       "framework": "VideoToolbox",
       "headers": [
         {
@@ -35725,6 +37367,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Virtualization"
+        ],
+        "macos_x64": []
+      },
       "framework": "Virtualization",
       "headers": [
         {
@@ -36440,6 +38088,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "Vision"
+        ],
+        "macos_x64": []
+      },
       "framework": "Vision",
       "headers": [
         {
@@ -36720,6 +38374,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "VisionKit",
       "headers": [
         {
@@ -36745,6 +38403,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "VisualIntelligence",
       "headers": [],
       "module": "VisualIntelligence",
@@ -36757,6 +38419,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "WeatherKit",
       "headers": [],
       "module": "WeatherKit",
@@ -36769,6 +38435,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "WebKit",
       "headers": [],
       "module": "WebKit",
@@ -36781,6 +38451,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "WiFiAware",
       "headers": [],
       "module": "WiFiAware",
@@ -36793,6 +38467,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "WidgetKit",
       "headers": [
         {
@@ -36818,6 +38496,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "WorkoutKit",
       "headers": [],
       "module": "WorkoutKit",
@@ -36830,6 +38512,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_ARKit_SwiftUI",
       "headers": [],
       "module": "_ARKit_SwiftUI",
@@ -36842,6 +38528,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_AVKit_SwiftUI",
       "headers": [],
       "module": "_AVKit_SwiftUI",
@@ -36854,6 +38544,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_AppIntents_AppKit",
       "headers": [],
       "module": "_AppIntents_AppKit",
@@ -36866,6 +38560,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_AppIntents_HealthKit",
       "headers": [],
       "module": "_AppIntents_HealthKit",
@@ -36878,6 +38576,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_AppIntents_SwiftUI",
       "headers": [],
       "module": "_AppIntents_SwiftUI",
@@ -36890,6 +38592,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_AuthenticationServices_SwiftUI",
       "headers": [],
       "module": "_AuthenticationServices_SwiftUI",
@@ -36902,6 +38608,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_CompositorServices_SwiftUI",
       "headers": [],
       "module": "_CompositorServices_SwiftUI",
@@ -36914,6 +38624,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_Contacts_AppIntents",
       "headers": [],
       "module": "_Contacts_AppIntents",
@@ -36926,6 +38640,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "_CoreData_CloudKit"
+        ],
+        "macos_x64": []
+      },
       "framework": "_CoreData_CloudKit",
       "headers": [],
       "module": "_CoreData_CloudKit",
@@ -36938,6 +38658,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_CoreSpotlight_FoundationModels",
       "headers": [],
       "module": "_CoreSpotlight_FoundationModels",
@@ -36950,6 +38674,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_DeviceActivity_SwiftUI",
       "headers": [],
       "module": "_DeviceActivity_SwiftUI",
@@ -36962,6 +38690,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_FinanceKit_AppIntents",
       "headers": [],
       "module": "_FinanceKit_AppIntents",
@@ -36974,6 +38706,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_FoundationModels_AppKit",
       "headers": [],
       "module": "_FoundationModels_AppKit",
@@ -36986,6 +38722,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_FoundationModels_SwiftUI",
       "headers": [],
       "module": "_FoundationModels_SwiftUI",
@@ -36998,6 +38738,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_GeoToolbox_AppIntents",
       "headers": [],
       "module": "_GeoToolbox_AppIntents",
@@ -37010,6 +38754,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_GroupActivities_AppKit",
       "headers": [],
       "module": "_GroupActivities_AppKit",
@@ -37022,6 +38770,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_Intents_TipKit",
       "headers": [],
       "module": "_Intents_TipKit",
@@ -37034,6 +38786,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_LinkPresentation_AppIntents",
       "headers": [],
       "module": "_LinkPresentation_AppIntents",
@@ -37046,6 +38802,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_LocalAuthentication_SwiftUI",
       "headers": [],
       "module": "_LocalAuthentication_SwiftUI",
@@ -37058,6 +38818,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "_LocationEssentials"
+        ],
+        "macos_x64": []
+      },
       "framework": "_LocationEssentials",
       "headers": [],
       "module": "_LocationEssentials",
@@ -37070,6 +38836,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_ManagedAppDistribution_SwiftUI",
       "headers": [],
       "module": "_ManagedAppDistribution_SwiftUI",
@@ -37082,6 +38852,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_MapKit_SwiftUI",
       "headers": [],
       "module": "_MapKit_SwiftUI",
@@ -37094,6 +38868,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_MediaIntents_AppIntents",
       "headers": [],
       "module": "_MediaIntents_AppIntents",
@@ -37106,6 +38884,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_MediaPlayer_AppIntents",
       "headers": [],
       "module": "_MediaPlayer_AppIntents",
@@ -37118,6 +38900,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_MusicKit_SwiftUI",
       "headers": [],
       "module": "_MusicKit_SwiftUI",
@@ -37130,6 +38916,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_NowPlaying_AppIntents",
       "headers": [],
       "module": "_NowPlaying_AppIntents",
@@ -37142,6 +38932,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_PassKit_SwiftUI",
       "headers": [],
       "module": "_PassKit_SwiftUI",
@@ -37154,6 +38948,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_PermissionKit_AppKit",
       "headers": [],
       "module": "_PermissionKit_AppKit",
@@ -37166,6 +38964,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_PermissionKit_SwiftUI",
       "headers": [],
       "module": "_PermissionKit_SwiftUI",
@@ -37178,6 +38980,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_PhotosUI_SwiftUI",
       "headers": [],
       "module": "_PhotosUI_SwiftUI",
@@ -37190,6 +38996,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_PhotosUI_WidgetKit",
       "headers": [],
       "module": "_PhotosUI_WidgetKit",
@@ -37202,6 +39012,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_Photos_AppIntents",
       "headers": [],
       "module": "_Photos_AppIntents",
@@ -37214,6 +39028,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_QuickLook_SwiftUI",
       "headers": [],
       "module": "_QuickLook_SwiftUI",
@@ -37226,6 +39044,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_RealityKit_ComputeGraph",
       "headers": [],
       "module": "_RealityKit_ComputeGraph",
@@ -37238,6 +39060,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_RealityKit_SwiftUI",
       "headers": [],
       "module": "_RealityKit_SwiftUI",
@@ -37250,6 +39076,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SceneKit_SwiftUI",
       "headers": [],
       "module": "_SceneKit_SwiftUI",
@@ -37262,6 +39092,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_ScreenCaptureKit_SwiftUI",
       "headers": [],
       "module": "_ScreenCaptureKit_SwiftUI",
@@ -37274,6 +39108,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SharedWithYou_AppIntents",
       "headers": [],
       "module": "_SharedWithYou_AppIntents",
@@ -37286,6 +39124,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SpatialPreview_SwiftUI",
       "headers": [],
       "module": "_SpatialPreview_SwiftUI",
@@ -37298,6 +39140,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SpatialPreview_USDKit",
       "headers": [],
       "module": "_SpatialPreview_USDKit",
@@ -37310,6 +39156,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SpriteKit_SwiftUI",
       "headers": [],
       "module": "_SpriteKit_SwiftUI",
@@ -37322,6 +39172,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_StoreKit_SwiftUI",
       "headers": [],
       "module": "_StoreKit_SwiftUI",
@@ -37334,6 +39188,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SwiftData_CoreData",
       "headers": [],
       "module": "_SwiftData_CoreData",
@@ -37346,6 +39204,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_SwiftData_SwiftUI",
       "headers": [],
       "module": "_SwiftData_SwiftUI",
@@ -37358,6 +39220,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_Translation_SwiftUI",
       "headers": [],
       "module": "_Translation_SwiftUI",
@@ -37370,6 +39236,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_USDKit_RealityKit",
       "headers": [],
       "module": "_USDKit_RealityKit",
@@ -37382,6 +39252,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_UserNotifications_AppIntents",
       "headers": [],
       "module": "_UserNotifications_AppIntents",
@@ -37394,6 +39268,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_Vision_FoundationModels",
       "headers": [],
       "module": "_Vision_FoundationModels",
@@ -37406,6 +39284,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_WebKit_SwiftUI",
       "headers": [],
       "module": "_WebKit_SwiftUI",
@@ -37418,6 +39300,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "_WorkoutKit_SwiftUI",
       "headers": [],
       "module": "_WorkoutKit_SwiftUI",
@@ -37430,6 +39316,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "iTunesLibrary"
+        ],
+        "macos_x64": []
+      },
       "framework": "iTunesLibrary",
       "headers": [
         {
@@ -37495,6 +39387,10 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [],
+        "macos_x64": []
+      },
       "framework": "vecLib",
       "headers": [
         {
@@ -37703,6 +39599,12 @@
       }
     },
     {
+      "builtin_header_providers": {
+        "macos_arm64": [
+          "vmnet"
+        ],
+        "macos_x64": []
+      },
       "framework": "vmnet",
       "headers": [
         {
@@ -37723,7 +39625,7 @@
       }
     }
   ],
-  "schema": 1,
+  "schema": 2,
   "scope": "Public framework and usr/include layout candidates; no private frameworks or SDK contents",
   "standalone": {
     "headers": [
@@ -53441,7 +55343,11 @@
       "macos_x64": null
     },
     "standalone_header_candidates": 1424,
-    "standalone_module_maps": 61
+    "standalone_module_maps": 61,
+    "transitive_framework_rows": {
+      "macos_arm64": 29,
+      "macos_x64": null
+    }
   },
   "versions": {
     "kotlin_native": "2.5.0",

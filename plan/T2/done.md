@@ -1,0 +1,7 @@
+# T2 result
+
+Reviewed five C framework candidates. Four new Natigen modules generated and compiled/linked: PCSC (`pcsclite.h`), OpenAL (`al.h`), OpenCL (`cl.h`), DiscRecording (`DRCoreBurn.h`). ColorSync was discovered in installed ApplicationServices and reuses the platform binding without duplicate types. The four scopes are partial, and OpenAL/OpenCL are deprecated.
+
+The actual offline Gradle entry point passed the T1 regression and representative safe ColorSync, PCSC, OpenAL and OpenCL calls. DiscRecording runtime remains blocked: `DRBurnGetTypeID()` returned zero in Kotlin and independent SDK C oracle; sample reports BLOCKED, not PASS. No hardware operations executed. All five catalog definitions including LSM passed Natigen `--check`; two Python inventory tests passed; schema-2 inventory generated twice byte-identically and distinguishes 29 transitive arm64 framework rows. Separate cached Kotlin/Native 2.4.21 legacy x64 catalog generated and linked the full representative sample; runtime not tested.
+
+Preliminary umbrella KLIBs for PCSC/OpenAL lacked expected function declarations and were replaced with explicit leaf inputs; ColorSync umbrella produced an empty KLIB because ApplicationServices already owned the reviewed declarations. Broader scopes, availability and distribution remain open under SDK issue #1. No SDK headers, binaries, generated definitions or KLIBs committed. No hosted CI or paid service.

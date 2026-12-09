@@ -10,15 +10,16 @@ cd "$(dirname "$0")/.."
 "$kn/bin/konanc" -version 2>&1 | grep -F 'Kotlin/Native: 2.4.21'
 "$kn/bin/konanc" -list-targets | grep -F 'macos_x64'
 mkdir -p .build/legacy
-python3 tools/generate_lsm.py --natigen "$natigen" --target macos_x64 --output .build/legacy/lsm.def
-python3 tools/generate_lsm.py --natigen "$natigen" --target macos_x64 --output .build/legacy/lsm.def --check
-"$kn/bin/cinterop" -def .build/legacy/lsm.def -target macos_x64 -Xoverride-konan-properties airplaneMode=true -o .build/legacy/lsm
+libraries=()
+while IFS= read -r module; do
+  python3 tools/generate_framework.py --module "$module" --natigen "$natigen" --target macos_x64 --output ".build/legacy/$module.def"
+  python3 tools/generate_framework.py --module "$module" --natigen "$natigen" --target macos_x64 --output ".build/legacy/$module.def" --check
+  "$kn/bin/cinterop" -def ".build/legacy/$module.def" -target macos_x64 -Xoverride-konan-properties airplaneMode=true -o ".build/legacy/$module"
+  libraries+=(-library ".build/legacy/$module.klib")
+done < <(python3 -c 'import json; print("\n".join(json.load(open("tools/frameworks.json"))))')
+sources=()
+while IFS= read -r -d '' source; do sources+=("$source"); done < <(find . -path './.build' -prune -o -path '*/build' -prune -o -path '*/src/macosArm64Main/kotlin/*.kt' -type f -print0)
 # Source-only compatibility check, not a published Gradle target or runtime result.
-"$kn/bin/konanc" -target macos_x64 -Xoverride-konan-properties=airplaneMode=true -library .build/legacy/lsm.klib \
-  corefoundation/src/macosArm64Main/kotlin/dev/pyrlyn/macos/corefoundation/CoreFoundation.kt \
-  coregraphics/src/macosArm64Main/kotlin/dev/pyrlyn/macos/coregraphics/CoreGraphics.kt \
-  coreservices/src/macosArm64Main/kotlin/dev/pyrlyn/macos/coreservices/CoreServices.kt \
-  lsm/src/macosArm64Main/kotlin/dev/pyrlyn/macos/lsm/LatentSemanticMapping.kt \
-  sample/src/macosArm64Main/kotlin/dev/pyrlyn/macos/sample/Main.kt \
+"$kn/bin/konanc" -target macos_x64 -Xoverride-konan-properties=airplaneMode=true "${libraries[@]}" "${sources[@]}" \
   -o .build/legacy/sample -entry dev.pyrlyn.macos.sample.main
 file .build/legacy/sample.kexe | grep -F 'x86_64'

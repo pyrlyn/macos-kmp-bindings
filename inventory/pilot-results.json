@@ -5,7 +5,8 @@
   "xcode_build": "27B52",
   "natigen": "0.1.0",
   "default_kotlin_native": "2.5.0",
-  "manifest_sha256": "aed0c46a1e02d32fa6172e211cfde21ff3eb9d8661c465977eb17c0fe3e2c915",
+  "manifest_snapshot": "T1 historical inventory at eaa69493b356bac43e99214a36cce6b3adabfd42, superseded by schema 2",
+  "manifest_sha256": "6bb9f11d10ffcb2bcba33c463ea0f5ebbe23501256de9b9cb868976a74c3cefd",
   "frameworks": [
     {"name": "CoreFoundation", "binding": "platform.CoreFoundation", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
     {"name": "CoreGraphics", "binding": "platform.CoreGraphics", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
