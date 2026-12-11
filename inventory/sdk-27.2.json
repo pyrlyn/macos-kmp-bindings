@@ -5800,18 +5800,6 @@
       }
     },
     {
-      "framework": "CLLogEntry",
-      "headers": [],
-      "module": "CLLogEntry",
-      "module_maps": [],
-      "reason": "no public C/Objective-C/C++ header or public module map found",
-      "status": "excluded",
-      "targets": {
-        "macos_arm64": "not-tested",
-        "macos_x64": "unsupported-by-toolchain"
-      }
-    },
-    {
       "framework": "CalendarStore",
       "headers": [
         {
@@ -53446,7 +53434,7 @@
   },
   "summary": {
     "candidate_frameworks": 275,
-    "framework_rows": 380,
+    "framework_rows": 379,
     "header_candidates": 6321,
     "platform_libraries": {
       "macos_arm64": 180,
