@@ -437,16 +437,92 @@
       "macos_x64": "unsupported-by-2.5.0",
       "name": "Net-SNMP version",
       "runtime_check": "version 5.6.2.1 only; no initialization/network/auth"
+    },
+    {
+      "batch": "batch-08-results.json",
+      "binding": "Natigen cinterop",
+      "excluded_functions": [
+        "axr_data_create"
+      ],
+      "header": "AppleEXR.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "AppleEXR.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "AppleEXR",
+      "reason": "Natigen excludes callback signature cinterop cannot bind; decoding/encoding not assessed.",
+      "runtime_check": "nonzero version and exact half/float sizes 2 and 4 bytes; no image decoding or file access"
+    },
+    {
+      "batch": "batch-08-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/tree.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/tree.h",
+        "libxml/xmlversion.h",
+        "libxml/xmlexports.h",
+        "libxml/xmlstring.h",
+        "libxml/xmlregexp.h",
+        "libxml/dict.h",
+        "libxml/xmlmemory.h",
+        "libxml/threads.h",
+        "libxml/globals.h",
+        "libxml/parser.h",
+        "libxml/hash.h",
+        "libxml/valid.h",
+        "libxml/xmlerror.h",
+        "libxml/list.h",
+        "libxml/xmlautomata.h",
+        "libxml/entities.h",
+        "libxml/encoding.h",
+        "libxml/xmlIO.h",
+        "libxml/SAX2.h",
+        "libxml/xlink.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libxml2 tree",
+      "runtime_check": "construct local XML document and node, verify same root and name equality, free document; no parsing or external entities"
+    },
+    {
+      "batch": "batch-08-results.json",
+      "binding": "Natigen cinterop",
+      "header": "ldap_utf8.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "ldap_utf8.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "LDAP UTF-8 utilities",
+      "runtime_check": "synthetic U+00E9 encodes to C3 A9 and decodes from both Kotlin string and native buffer; no LDAP sessions"
+    },
+    {
+      "batch": "batch-08-results.json",
+      "binding": "Natigen cinterop",
+      "header": "sasl/sasl.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "sasl/sasl.h",
+        "sasl/prop.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "SASL version metadata",
+      "runtime_check": "structured sasl_version_info returns nonempty vendor/version and expected major; no initialization, authentication or network"
     }
   ],
   "summary": {
     "declaration_only": 1,
-    "generated": 28,
-    "generated_runtime_pass": 26,
-    "representative_runtime_pass": 33,
+    "generated": 32,
+    "generated_runtime_pass": 30,
+    "representative_runtime_pass": 37,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 35,
+    "reviewed_scopes": 39,
     "runtime_blocked": 1
   }
 }

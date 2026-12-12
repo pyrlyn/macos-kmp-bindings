@@ -37,5 +37,9 @@ kotlin {
         implementation(project(":fat"))
         implementation(project(":spatial"))
         implementation(project(":netsnmp"))
+        implementation(project(":appleexr"))
+        implementation(project(":xmltree"))
+        implementation(project(":ldaputf8"))
+        implementation(project(":saslversion"))
     }
 }

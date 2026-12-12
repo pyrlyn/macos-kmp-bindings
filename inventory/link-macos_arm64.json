@@ -1,8 +1,8 @@
 {
   "defined_bridge_symbols": 2,
-  "generated_scopes": 28,
+  "generated_scopes": 32,
   "layout_fixture_symbols": 1,
-  "native_imports": 45,
+  "native_imports": 56,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -36,6 +36,20 @@
         "AAHeaderDestroy",
         "AAHeaderGetFieldCount",
         "AAHeaderGetPayloadSize"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "defined_symbols": [],
+      "included_headers": [
+        "usr/include/AppleEXR.h"
+      ],
+      "mode": "native-import",
+      "module": "appleexr",
+      "native_imports": [
+        "axr_get_version",
+        "axr_type_get_size"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -250,6 +264,20 @@
     {
       "defined_symbols": [],
       "included_headers": [
+        "usr/include/ldap_utf8.h"
+      ],
+      "mode": "native-import",
+      "module": "ldaputf8",
+      "native_imports": [
+        "ldap_x_utf8_to_ucs4",
+        "ldap_x_ucs4_to_utf8"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "defined_symbols": [],
+      "included_headers": [
         "System/Library/Frameworks/LatentSemanticMapping.framework/Versions/A/Headers/LatentSemanticMapping.h"
       ],
       "mode": "native-import",
@@ -363,6 +391,20 @@
       "status": "generated-compiled-linked"
     },
     {
+      "defined_symbols": [],
+      "included_headers": [
+        "usr/include/sasl/sasl.h",
+        "usr/include/sasl/prop.h"
+      ],
+      "mode": "native-import",
+      "module": "saslversion",
+      "native_imports": [
+        "sasl_version_info"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
       "defined_symbols": [
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
         "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0"
@@ -434,6 +476,43 @@
       "module": "vda",
       "native_imports": [
         "kVDADecoderConfiguration_Width"
+      ],
+      "runtime": "not-assessed-by-this-matrix",
+      "status": "generated-compiled-linked"
+    },
+    {
+      "defined_symbols": [],
+      "included_headers": [
+        "usr/include/libxml/tree.h",
+        "usr/include/libxml/xmlversion.h",
+        "usr/include/libxml/xmlexports.h",
+        "usr/include/libxml/xmlstring.h",
+        "usr/include/libxml/xmlregexp.h",
+        "usr/include/libxml/dict.h",
+        "usr/include/libxml/xmlmemory.h",
+        "usr/include/libxml/threads.h",
+        "usr/include/libxml/globals.h",
+        "usr/include/libxml/parser.h",
+        "usr/include/libxml/hash.h",
+        "usr/include/libxml/valid.h",
+        "usr/include/libxml/xmlerror.h",
+        "usr/include/libxml/list.h",
+        "usr/include/libxml/xmlautomata.h",
+        "usr/include/libxml/entities.h",
+        "usr/include/libxml/encoding.h",
+        "usr/include/libxml/xmlIO.h",
+        "usr/include/libxml/SAX2.h",
+        "usr/include/libxml/xlink.h"
+      ],
+      "mode": "native-import",
+      "module": "xmltree",
+      "native_imports": [
+        "xmlNewDoc",
+        "xmlNewNode",
+        "xmlDocSetRootElement",
+        "xmlDocGetRootElement",
+        "xmlStrEqual",
+        "xmlFreeDoc"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"

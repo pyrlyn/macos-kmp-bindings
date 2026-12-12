@@ -9,17 +9,17 @@
     "included_paths_outside_identity_mapping": 0,
     "matched_framework_header_candidates": 14,
     "matched_framework_owners": 12,
-    "matched_standalone_header_candidates": 76,
-    "unique_included_header_paths": 90
+    "matched_standalone_header_candidates": 100,
+    "unique_included_header_paths": 114
   },
   "measured_scope_results": {
     "declaration_only": 1,
-    "generated": 28,
-    "generated_runtime_pass": 26,
-    "representative_runtime_pass": 33,
+    "generated": 32,
+    "generated_runtime_pass": 30,
+    "representative_runtime_pass": 37,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 35,
+    "reviewed_scopes": 39,
     "runtime_blocked": 1
   },
   "schema": 1,

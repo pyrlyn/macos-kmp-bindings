@@ -1,5 +1,9 @@
 package dev.pyrlyn.macos.sample
 
+import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
+import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
+import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
+import dev.pyrlyn.macos.saslversion.versionMetadataMatches
 import dev.pyrlyn.macos.corefoundation.stringTypeId
 import dev.pyrlyn.macos.coregraphics.rectangleWidth
 import dev.pyrlyn.macos.coreservices.pngConformsToImage
@@ -130,4 +134,9 @@ fun main() {
     check(!snmpVersion.isNullOrEmpty())
     println("APR/APR-util=$versions; Net-SNMP version=$snmpVersion")
     println("PASS: APR, Mach-O utilities, fat layout, Spatial angle and Net-SNMP version")
+    check(exrTypeSizesMatch()) { "AppleEXR size/version failed" }
+    check(syntheticTreeRoundTrip()) { "libxml2 synthetic tree failed" }
+    check(syntheticUnicodeRoundTrip()) { "LDAP UTF-8 conversion failed" }
+    check(versionMetadataMatches()) { "SASL version metadata failed" }
+    println("PASS: AppleEXR type sizes, libxml2 synthetic tree, LDAP UTF-8 conversion and SASL version")
 }
