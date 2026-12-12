@@ -17,5 +17,6 @@ if "$kn/bin/konanc" -target macos_arm64 -produce library -library "$klib" \
   exit 1
 fi
 grep -F 'is not supported here: not a structure or too complex' "$log"
-grep -F 'SPPoint3D' "$log"
+# Match the double type exactly; SPPoint3DFloat must not satisfy this check.
+grep -E 'SPPoint3D([^A-Za-z0-9_]|$)' "$log"
 echo 'Confirmed known Kotlin/Native direct by-value compile blocker; runtime not established.'
