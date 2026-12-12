@@ -6,6 +6,12 @@ import dev.pyrlyn.macos.icu.syntheticUppercaseMatches
 import dev.pyrlyn.macos.icu.syntheticRegexMatches
 import dev.pyrlyn.macos.spatial.floatAngleRoundTrip
 import dev.pyrlyn.macos.ldapschema.syntheticAttributeMatches
+import dev.pyrlyn.macos.apr.syntheticCStringMatches
+import dev.pyrlyn.macos.apr.syntheticEntityEscapingMatches
+import dev.pyrlyn.macos.apr.syntheticPrecompiledPatternMatches
+import dev.pyrlyn.macos.xmltree.syntheticXPathMatches
+import dev.pyrlyn.macos.xmltree.syntheticWriterMatches
+import dev.pyrlyn.macos.xmltree.syntheticCharacterValidityMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -152,4 +158,11 @@ fun main() {
     check(floatAngleRoundTrip()) { "floatAngleRoundTrip failed" }
     check(syntheticAttributeMatches()) { "syntheticAttributeMatches failed" }
     println("PASS: APR pattern and date, ICU case/UTF16 and regex, Spatial float angle, LDAP schema")
+    check(syntheticCStringMatches()) { "syntheticCStringMatches failed" }
+    check(syntheticEntityEscapingMatches()) { "syntheticEntityEscapingMatches failed" }
+    check(syntheticPrecompiledPatternMatches()) { "syntheticPrecompiledPatternMatches failed" }
+    check(syntheticXPathMatches()) { "syntheticXPathMatches failed" }
+    check(syntheticWriterMatches()) { "syntheticWriterMatches failed" }
+    check(syntheticCharacterValidityMatches()) { "syntheticCharacterValidityMatches failed" }
+    println("PASS: APR C strings, entity escaping and pattern search; XML XPath, memory writer and character validity")
 }

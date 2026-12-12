@@ -611,16 +611,100 @@
       "module": "ldapschema",
       "name": "LDAP schema metadata",
       "runtime_check": "parse fixed synthetic attribute description; verify OID/name and free object; no LDAP session"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_cstr.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_cstr.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR C strings",
+      "runtime_check": "fixed case-insensitive equality and mismatch, signed decimal -42, malformed numeric string rejected"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_escape.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_escape.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR entity escaping",
+      "runtime_check": "fixed A&B becomes A&amp;B; required destination size and status verified"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_strmatch.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_strmatch.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR precompiled pattern",
+      "runtime_check": "process-local APR pool, fixed pattern cat matches cat sat and rejects dog; native pattern buffer retained through pool lifetime"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xpath.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xpath.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 XPath",
+      "runtime_check": "construct fixed in-memory tree and select count(/sample) == 1, free object/context/document"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlwriter.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlwriter.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 memory writer",
+      "runtime_check": "write exact in-memory <sample>hello &amp; world</sample>, verify writer statuses and release"
+    },
+    {
+      "batch": "batch-10-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/chvalid.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/chvalid.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 character validity",
+      "runtime_check": "A and U+00E9 accepted, zero and surrogate U+D800 rejected"
     }
   ],
   "summary": {
     "declaration_only": 1,
-    "generated": 38,
-    "generated_runtime_pass": 36,
-    "representative_runtime_pass": 43,
+    "generated": 44,
+    "generated_runtime_pass": 42,
+    "representative_runtime_pass": 49,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 45,
+    "reviewed_scopes": 51,
     "runtime_blocked": 1
   }
 }

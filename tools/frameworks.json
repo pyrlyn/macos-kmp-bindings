@@ -251,7 +251,10 @@
       "apr-1/apu_version.h",
       "apr-1/apr_base64.h",
       "apr-1/apr_fnmatch.h",
-      "apr-1/apr_date.h"
+      "apr-1/apr_date.h",
+      "apr-1/apr_cstr.h",
+      "apr-1/apr_escape.h",
+      "apr-1/apr_strmatch.h"
     ],
     "header_root": "sdk_include",
     "linker_opts": [
@@ -266,7 +269,15 @@
       "apr_base64_decode_len",
       "apr_base64_decode",
       "apr_fnmatch",
-      "apr_date_parse_http"
+      "apr_date_parse_http",
+      "apr_cstr_casecmp",
+      "apr_cstr_atoi64",
+      "apr_escape_entity",
+      "apr_initialize",
+      "apr_terminate",
+      "apr_pool_create_ex",
+      "apr_pool_destroy",
+      "apr_strmatch_precompile"
     ]
   },
   "macho": {
@@ -351,7 +362,27 @@
       "xmlDocSetRootElement",
       "xmlDocGetRootElement",
       "xmlStrEqual",
-      "xmlFreeDoc"
+      "xmlFreeDoc",
+      "xmlXPathNewContext",
+      "xmlXPathEvalExpression",
+      "xmlXPathFreeObject",
+      "xmlXPathFreeContext",
+      "xmlBufferCreate",
+      "xmlBufferFree",
+      "xmlBufferContent",
+      "xmlNewTextWriterMemory",
+      "xmlTextWriterStartElement",
+      "xmlTextWriterWriteString",
+      "xmlTextWriterEndElement",
+      "xmlTextWriterFlush",
+      "xmlFreeTextWriter",
+      "xmlIsChar"
+    ],
+    "headers": [
+      "libxml/tree.h",
+      "libxml/xpath.h",
+      "libxml/xmlwriter.h",
+      "libxml/chvalid.h"
     ]
   },
   "ldaputf8": {
