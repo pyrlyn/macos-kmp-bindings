@@ -1,0 +1,22 @@
+{
+  "lsm": {
+    "framework": "LatentSemanticMapping",
+    "header": "LatentSemanticMapping.h"
+  },
+  "pcsc": {
+    "framework": "PCSC",
+    "header": "pcsclite.h"
+  },
+  "openal": {
+    "framework": "OpenAL",
+    "header": "al.h"
+  },
+  "opencl": {
+    "framework": "OpenCL",
+    "header": "cl.h"
+  },
+  "discrecording": {
+    "framework": "DiscRecording",
+    "header": "DRCoreBurn.h"
+  }
+}

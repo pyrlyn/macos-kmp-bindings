@@ -52,3 +52,17 @@ A linked Mach-O x86_64 executable is cross-link evidence, not native runtime acc
 ## Distribution status
 
 This is private development, not a release or SDK redistribution. Public release, Maven packaging, Apple SDK license review, portable metadata and broad framework coverage are separate gates. No paid CI is configured. See `plan/T1/` and `roadmap.md` for scope and evidence.
+
+## Second C batch (partial header scopes)
+
+| Module | Reviewed header / existing provider | macOS arm64 runtime |
+| --- | --- | --- |
+| ColorSync | `platform.ApplicationServices` transitive platform binding | PASS, nonzero CFTypeID |
+| PCSC | `pcsclite.h` | PASS, success status description |
+| OpenAL | `al.h` (deprecated framework) | PASS, error status 0; no audio context or device |
+| OpenCL | `cl.h` (deprecated framework) | PASS, invalid argument status -30; no GPU context or device |
+| DiscRecording | `DRCoreBurn.h` | generated, compiled, linked; BLOCKED, type ID 0 on the tested ARM64 host |
+
+Use the same `:sample:runDebugExecutableMacosArm64` entry point. It prints a distinct blocked status for DiscRecording if the representative call returns zero; it must not count this as a functional runtime pass. The independent C oracle returned the same zero on the tested system, so the observed result is not unique to Kotlin interop. Reproduce it with `xcrun --sdk macosx clang -arch arm64 tools/disc_recording_oracle.c -framework DiscRecording -o .build/disc-oracle && .build/disc-oracle`. It tests no smart-card reader, audio output, optical drive or OpenCL device operations. The reviewed scopes are deliberately narrow. In preliminary probes, an umbrella-generated `.def` produced a KLIB but missed transitive leaf declarations for PCSC and OpenAL. The final catalog uses explicit leaf headers, verifies actual imported declarations on a Kotlin consumer and does not manually edit generated definitions. ColorSync's functions already exist in the installed `platform.ApplicationServices` metadata, so this module reuses them instead of generating duplicate platform types. The remaining framework headers, availability and symbol coverage are still unvalidated.
+
+The schema-2 inventory now reads installed Kotlin/Native KLIB manifests for framework header provider evidence (29 transitive framework rows on arm64, including ColorSync in ApplicationServices). This is discovery evidence, not full symbol coverage. `tools/frameworks.json` is the reviewed generation catalog; `tools/generate_framework.py` generates a target-specific definition using pinned Natigen. `tools/generate_lsm.py` remains compatible with the first pilot. Use `--module <catalog-key>` and `--check` to validate each generated definition. The legacy x64 script separately attempts the same catalog and sample with cached 2.4.21; no native x64 runtime is claimed.

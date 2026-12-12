@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "scope": "Representative partial C header scopes, not comprehensive framework coverage",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "96b90a950c6314c78e1d3a6e99b024aa91a9647bac86465cb8417a240a1e1f70",
+  "frameworks": [
+    {"name": "ColorSync", "binding": "platform.ApplicationServices", "reason": "transitive installed platform header and exact declaration evidence; no duplicate cinterop", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "PCSC", "header": "pcsclite.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "pcsc_stringify_error(0) nonempty", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "OpenAL", "header": "al.h", "binding": "Natigen cinterop", "deprecated": true, "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "alGetError=0; no audio context", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "OpenCL", "header": "cl.h", "binding": "Natigen cinterop", "deprecated": true, "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "clGetPlatformIDs(0,null,null)=-30; no device operations", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "DiscRecording", "header": "DRCoreBurn.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-runtime-blocked", "runtime_check": "DRBurnGetTypeID=0 in both Kotlin and independent C oracle; functionality not established", "macos_x64": "unsupported-by-2.5.0"}
+  ],
+  "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
+  "inventory_reproducibility": "two byte-identical runs; schema 2 identifies 29 arm64 transitive framework rows",
+  "probe_failures": ["ColorSync umbrella generated an empty KLIB; installed ApplicationServices already owns the declarations", "PCSC and OpenAL umbrella KLIBs did not expose representative transitive functions; explicit reviewed leaf headers corrected this", "DiscRecording returned zero on tested ARM64 runtime"],
+  "distribution": "Not published; no Apple SDK contents committed"
+}

@@ -6,5 +6,10 @@ kotlin {
         implementation(project(":coregraphics"))
         implementation(project(":coreservices"))
         implementation(project(":lsm"))
+        implementation(project(":colorsync"))
+        implementation(project(":pcsc"))
+        implementation(project(":openal"))
+        implementation(project(":opencl"))
+        implementation(project(":discrecording"))
     }
 }

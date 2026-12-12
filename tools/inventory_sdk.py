@@ -43,6 +43,28 @@ def platform_libraries(home):
     return result
 
 
+def platform_header_providers(home):
+    """A platform library can already include headers from another framework, not just its own name."""
+    result = {}
+    prefix = "org.jetbrains.kotlin.native.platform."
+    for target in TARGETS:
+        providers = {}
+        folder = home / "klib" / "platform" / target
+        for manifest in sorted(folder.glob(f"{prefix}*/default/manifest")):
+            provider = manifest.parent.parent.name.removeprefix(prefix)
+            for line in manifest.read_text().splitlines():
+                if not line.startswith("includedHeaders="):
+                    continue
+                for header in line.removeprefix("includedHeaders=").split():
+                    if not header.startswith("System/Library/Frameworks/") or "/PrivateFrameworks/" in header:
+                        continue
+                    frameworks = re.findall(r"(?:^|/)([^/]+)\.framework/", header)
+                    if frameworks:
+                        providers.setdefault("/".join(frameworks), set()).add(provider)
+        result[target] = providers
+    return result
+
+
 def header_rows(headers):
     result = []
     for path in sorted(headers.rglob("*")):
@@ -60,7 +82,8 @@ def module_map_names(root):
     return [p.relative_to(root).as_posix() for p in sorted(root.rglob("*.modulemap")) if p.is_file() and inside(p, root) and not any(part.startswith("_") or "private" in part.lower() for part in p.relative_to(root).parts)]
 
 
-def framework_rows(root, builtins):
+def framework_rows(root, builtins, providers=None):
+    providers = providers or {target: {} for target in TARGETS}
     def visit(container, prefix=""):
         if not container.is_dir() or not inside(container, root):
             return
@@ -68,7 +91,8 @@ def framework_rows(root, builtins):
             name = framework.stem
             identity = f"{prefix}{name}"
             row = {"framework": identity, "module": name, "headers": [], "module_maps": []}
-            row["targets"] = {target: ("unsupported-by-toolchain" if builtins[target] is None else "builtin-module-present" if name in builtins[target] else "not-tested") for target in TARGETS}
+            row["builtin_header_providers"] = {target: sorted(providers[target].get(identity, set())) for target in TARGETS}
+            row["targets"] = {target: ("unsupported-by-toolchain" if builtins[target] is None else "builtin-module-present" if name in builtins[target] else "builtin-transitive-header-present" if row["builtin_header_providers"][target] else "not-tested") for target in TARGETS}
             if name.startswith("_") or not inside(framework, root):
                 row.update(status="excluded", reason="underscore implementation module or outside public framework root")
                 row["targets"] = {target: "excluded" for target in TARGETS}
@@ -101,15 +125,16 @@ def inventory(sdk, native_home, natigen):
     if f"Kotlin/Native: {KOTLIN_VERSION}" not in version_output:
         raise RuntimeError(f"Expected Kotlin/Native {KOTLIN_VERSION}")
     libs = platform_libraries(native_home)
-    rows = framework_rows(root, libs)
+    providers = platform_header_providers(native_home)
+    rows = framework_rows(root, libs, providers)
     standalone = sdk / "usr" / "include"
     standalone_headers = header_rows(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
     standalone_maps = module_map_names(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
     return {
-        "schema": 1,
+        "schema": 2,
         "scope": "Public framework and usr/include layout candidates; no private frameworks or SDK contents",
         "versions": {"xcode": command("xcodebuild", "-version").splitlines(), "sdk": command("xcrun", "--sdk", "macosx", "--show-sdk-version"), "kotlin_native": KOTLIN_VERSION, "natigen": command(natigen, "--version")},
-        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}},
+        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}, "transitive_framework_rows": {t: sum(r["targets"][t] == "builtin-transitive-header-present" for r in rows) if libs[t] is not None else None for t in TARGETS}},
         "frameworks": rows,
         "standalone": {"root": "usr/include", "headers": standalone_headers, "module_maps": standalone_maps, "targets": {t: "unsupported-by-toolchain" if libs[t] is None else "not-tested" for t in TARGETS}},
     }
