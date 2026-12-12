@@ -2,7 +2,7 @@
   "defined_bridge_symbols": 5,
   "generated_scopes": 33,
   "layout_fixture_symbols": 1,
-  "native_imports": 122,
+  "native_imports": 146,
   "schema": 2,
   "scope": "Representative compile/link evidence only, separate from semantic runtime tests; header-only modes do not claim SDK imports",
   "scopes": [
@@ -78,7 +78,13 @@
         "usr/include/apr-1/apr_strings.h",
         "usr/include/apr-1/apr_hash.h",
         "usr/include/apr-1/apr_uuid.h",
-        "usr/include/apr-1/apr_atomic.h"
+        "usr/include/apr-1/apr_atomic.h",
+        "usr/include/apr-1/apr_xlate.h",
+        "usr/include/apr-1/apr_xml.h",
+        "usr/include/apr-1/apr_file_io.h",
+        "usr/include/apr-1/apr_file_info.h",
+        "usr/include/apr-1/apr_user.h",
+        "usr/include/apr-1/apr_inherit.h"
       ],
       "mode": "native-import",
       "module": "apr",
@@ -112,7 +118,13 @@
         "apr_atomic_set32",
         "apr_atomic_add32",
         "apr_atomic_inc32",
-        "apr_atomic_dec32"
+        "apr_atomic_dec32",
+        "apr_xlate_open",
+        "apr_xlate_conv_buffer",
+        "apr_xlate_close",
+        "apr_xml_parser_create",
+        "apr_xml_parser_feed",
+        "apr_xml_parser_done"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"
@@ -590,7 +602,10 @@
         "usr/include/libxml/xmlschemas.h",
         "usr/include/libxml/xmlsave.h",
         "usr/include/libxml/HTMLparser.h",
-        "usr/include/libxml/c14n.h"
+        "usr/include/libxml/c14n.h",
+        "usr/include/libxml/xmlschemastypes.h",
+        "usr/include/libxml/schemasInternals.h",
+        "usr/include/libxml/HTMLtree.h"
       ],
       "mode": "native-import",
       "module": "xmltree",
@@ -633,7 +648,25 @@
         "htmlReadMemory",
         "xmlNewProp",
         "xmlC14NDocDumpMemory",
-        "xmlFree"
+        "xmlFree",
+        "xmlReadMemory",
+        "xmlSchemaNewMemParserCtxt",
+        "xmlSchemaParse",
+        "xmlSchemaFreeParserCtxt",
+        "xmlSchemaFree",
+        "xmlSchemaNewValidCtxt",
+        "xmlSchemaValidateDoc",
+        "xmlSchemaFreeValidCtxt",
+        "xmlRelaxNGNewMemParserCtxt",
+        "xmlRelaxNGParse",
+        "xmlRelaxNGFreeParserCtxt",
+        "xmlRelaxNGFree",
+        "xmlRelaxNGNewValidCtxt",
+        "xmlRelaxNGValidateDoc",
+        "xmlRelaxNGFreeValidCtxt",
+        "xmlSchemaGetBuiltInType",
+        "xmlSchemaValidatePredefinedType",
+        "htmlDocDumpMemory"
       ],
       "runtime": "not-assessed-by-this-matrix",
       "status": "generated-compiled-linked"

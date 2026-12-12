@@ -888,16 +888,117 @@
       "module": "xmltree",
       "name": "libxml2 canonical XML",
       "runtime_check": "fixed tree inserted z then a attributes canonicalizes to sorted exact output; output released through xmlFree"
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_xlate.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_xlate.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR local character conversion",
+      "runtime_check": "fixed UTF-8 \u00e9 converts to exact Latin-1 byte E9, input/output counts and converter close checked"
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_xml.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_xml.h",
+        "apr-1/apr_file_io.h",
+        "apr-1/apr_file_info.h",
+        "apr-1/apr_user.h",
+        "apr-1/apr_inherit.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR XML memory feed",
+      "runtime_check": "fixed local XML memory feed parses sample/item tree; pool releases parser/doc; no file/user lookup",
+      "scope_limit": "Only memory parser operations tested; transitive file/inheritance/user declarations not tested or exercised.",
+      "transitive_metadata_only": [
+        "apr-1/apr_file_io.h",
+        "apr-1/apr_file_info.h",
+        "apr-1/apr_user.h",
+        "apr-1/apr_inherit.h"
+      ]
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlschemas.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlschemas.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 XSD validation",
+      "previous_metadata_only_resolved": true,
+      "runtime_check": "fixed local integer schema accepts 42 and rejects invalid text; all contexts/docs released"
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/relaxng.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/relaxng.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 RELAX NG validation",
+      "previous_metadata_only_resolved": true,
+      "runtime_check": "fixed local element schema accepts sample and rejects other; all contexts/docs released"
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlschemastypes.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlschemastypes.h",
+        "libxml/schemasInternals.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 schema value type",
+      "runtime_check": "borrowed built-in integer type accepts 42 rejects invalid local string",
+      "transitive_metadata_only": [
+        "libxml/schemasInternals.h"
+      ]
+    },
+    {
+      "batch": "batch-13-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/HTMLtree.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/HTMLtree.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 HTML memory dump",
+      "runtime_check": "fixed local HTML parsed and serialized to memory, expected paragraph and exact output size verified, storage released"
     }
   ],
   "summary": {
     "declaration_only": 2,
-    "generated": 57,
-    "generated_runtime_pass": 54,
-    "representative_runtime_pass": 61,
+    "generated": 63,
+    "generated_runtime_pass": 60,
+    "representative_runtime_pass": 67,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 64,
+    "reviewed_scopes": 70,
     "runtime_blocked": 1
   }
 }

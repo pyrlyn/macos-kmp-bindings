@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "scope": "Six measured local semantic scopes, verifying two prior metadata-only schemas and expanding two existing public C module groups",
+  "frameworks": [
+    {
+      "module": "apr",
+      "name": "APR local character conversion",
+      "header": "apr-1/apr_xlate.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_xlate.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed UTF-8 \u00e9 converts to exact Latin-1 byte E9, input/output counts and converter close checked"
+    },
+    {
+      "module": "apr",
+      "name": "APR XML memory feed",
+      "header": "apr-1/apr_xml.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_xml.h",
+        "apr-1/apr_file_io.h",
+        "apr-1/apr_file_info.h",
+        "apr-1/apr_user.h",
+        "apr-1/apr_inherit.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed local XML memory feed parses sample/item tree; pool releases parser/doc; no file/user lookup",
+      "transitive_metadata_only": [
+        "apr-1/apr_file_io.h",
+        "apr-1/apr_file_info.h",
+        "apr-1/apr_user.h",
+        "apr-1/apr_inherit.h"
+      ],
+      "scope_limit": "Only memory parser operations tested; transitive file/inheritance/user declarations not tested or exercised."
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 XSD validation",
+      "header": "libxml/xmlschemas.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlschemas.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed local integer schema accepts 42 and rejects invalid text; all contexts/docs released",
+      "previous_metadata_only_resolved": true
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 RELAX NG validation",
+      "header": "libxml/relaxng.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/relaxng.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed local element schema accepts sample and rejects other; all contexts/docs released",
+      "previous_metadata_only_resolved": true
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 schema value type",
+      "header": "libxml/xmlschemastypes.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlschemastypes.h",
+        "libxml/schemasInternals.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "borrowed built-in integer type accepts 42 rejects invalid local string",
+      "transitive_metadata_only": [
+        "libxml/schemasInternals.h"
+      ]
+    },
+    {
+      "module": "xmltree",
+      "name": "libxml2 HTML memory dump",
+      "header": "libxml/HTMLtree.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/HTMLtree.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "runtime_check": "fixed local HTML parsed and serialized to memory, expected paragraph and exact output size verified, storage released"
+    }
+  ],
+  "resolved_prior_metadata_only": [
+    "libxml/relaxng.h",
+    "libxml/xmlschemas.h"
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64"
+  },
+  "regression": "T1-T12 representative checks pass except existing DiscRecording runtime BLOCKED and NetFS/Spatial double declaration-only; Spatial exact negative compile fixture rechecked",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 33,
+      "native_imports": 146,
+      "defined_bridge_symbols": 5,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 33,
+      "native_imports": 146,
+      "defined_bridge_symbols": 5,
+      "layout_fixture_symbols": 1,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests; no double Cartesian or transitive file/internals runtime claims"
+  },
+  "module_groups": {
+    "new": [],
+    "expanded": [
+      "apr",
+      "xmltree"
+    ]
+  },
+  "granularity": {
+    "generated_unique_included_header_paths": 164,
+    "framework_header_candidates_matched": 14,
+    "framework_owners": 12,
+    "standalone_header_candidates_matched": 150,
+    "meaning": "input metadata, not whole-symbol coverage"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 786,
+    "meaning": "discovery-only hints requiring review"
+  },
+  "provider_overlap": {
+    "new_included_headers": 9,
+    "existing_other_generated_overlap": 0,
+    "installed_platform_manifest_overlap": 0
+  },
+  "transitive_metadata_only": [
+    "apr-1/apr_file_io.h",
+    "apr-1/apr_file_info.h",
+    "apr-1/apr_user.h",
+    "apr-1/apr_inherit.h",
+    "libxml/schemasInternals.h"
+  ]
+}

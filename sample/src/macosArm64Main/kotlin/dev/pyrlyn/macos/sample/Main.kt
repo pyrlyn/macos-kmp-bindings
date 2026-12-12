@@ -24,6 +24,12 @@ import dev.pyrlyn.macos.xmltree.syntheticReaderMatches
 import dev.pyrlyn.macos.xmltree.syntheticSaveMatches
 import dev.pyrlyn.macos.xmltree.syntheticHtmlMatches
 import dev.pyrlyn.macos.xmltree.syntheticCanonicalXmlMatches
+import dev.pyrlyn.macos.apr.syntheticEncodingMatches
+import dev.pyrlyn.macos.apr.syntheticAprXmlMatches
+import dev.pyrlyn.macos.xmltree.syntheticXsdMatches
+import dev.pyrlyn.macos.xmltree.syntheticRelaxNgMatches
+import dev.pyrlyn.macos.xmltree.syntheticSchemaTypeMatches
+import dev.pyrlyn.macos.xmltree.syntheticHtmlDumpMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -192,4 +198,11 @@ fun main() {
     check(syntheticHtmlMatches()) { "syntheticHtmlMatches failed" }
     check(syntheticCanonicalXmlMatches()) { "syntheticCanonicalXmlMatches failed" }
     println("PASS: APR fixed UUID/atomic, XML memory reader/save/HTML/canonical serialization")
+    check(syntheticEncodingMatches()) { "syntheticEncodingMatches failed" }
+    check(syntheticAprXmlMatches()) { "syntheticAprXmlMatches failed" }
+    check(syntheticXsdMatches()) { "syntheticXsdMatches failed" }
+    check(syntheticRelaxNgMatches()) { "syntheticRelaxNgMatches failed" }
+    check(syntheticSchemaTypeMatches()) { "syntheticSchemaTypeMatches failed" }
+    check(syntheticHtmlDumpMatches()) { "syntheticHtmlDumpMatches failed" }
+    println("PASS: APR local encoding/XML; XSD, RELAX NG, schema type and HTML memory dump")
 }
