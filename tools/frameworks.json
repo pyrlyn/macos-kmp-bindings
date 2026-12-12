@@ -18,5 +18,25 @@
   "discrecording": {
     "framework": "DiscRecording",
     "header": "DRCoreBurn.h"
+  },
+  "ldap": {
+    "framework": "LDAP",
+    "header": "ldap.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lldap"
+    ]
+  },
+  "kerberos": {
+    "framework": "Kerberos",
+    "header": "krb5.h"
+  },
+  "tcl": {
+    "framework": "Tcl",
+    "header": "tcl.h"
+  },
+  "directoryservice": {
+    "framework": "DirectoryService",
+    "header": "DirServicesUtils.h"
   }
 }

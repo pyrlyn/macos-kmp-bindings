@@ -13,6 +13,10 @@ import dev.pyrlyn.macos.openal.AL_INVALID_OPERATION
 import dev.pyrlyn.macos.opencl.invalidArgumentStatus
 import dev.pyrlyn.macos.opencl.CL_INVALID_VALUE
 import dev.pyrlyn.macos.discrecording.DRBurnGetTypeID
+import dev.pyrlyn.macos.ldap.errorDescription
+import dev.pyrlyn.macos.kerberos.parseDurationSeconds
+import dev.pyrlyn.macos.tcl.version
+import dev.pyrlyn.macos.directoryservice.directoryStatusName
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreFoundation.CFTypeID
 
@@ -43,4 +47,14 @@ fun main() {
     println("OpenCL invalid argument status=$clStatus")
     check(clStatus == CL_INVALID_VALUE)
     println("PASS: ColorSync reuse, PCSC, OpenAL and OpenCL")
+    check(!errorDescription(0).isNullOrEmpty()) { "LDAP status lookup returned no description" }
+    check(parseDurationSeconds("2h") == 7200) { "Kerberos duration parse did not return 7200" }
+    check(parseDurationSeconds("invalid duration") == null) { "Kerberos accepted invalid duration" }
+    val tclVersion = version()
+    println("Tcl version=$tclVersion")
+    check(tclVersion.first >= 8 && tclVersion.second >= 0 && tclVersion.third >= 0)
+    val directoryName = directoryStatusName(0)
+    println("DirectoryService status name=$directoryName")
+    check(!directoryName.isNullOrEmpty())
+    println("PASS: LDAP, Kerberos, Tcl and DirectoryService")
 }
