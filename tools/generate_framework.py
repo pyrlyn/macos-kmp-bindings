@@ -16,7 +16,12 @@ def generate(module, natigen, target, output, check=False):
     frameworks = sdk / "System" / "Library" / "Frameworks"
     framework = selected["framework"]
     boundary = sdk / "usr" / "include" if selected.get("header_root") == "sdk_include" else frameworks
-    root = boundary if selected.get("header_root") == "sdk_include" else boundary / f"{framework}.framework" / "Headers"
+    root = boundary
+    if selected.get("header_root") != "sdk_include":
+        parts = framework.split("/")
+        for index, part in enumerate(parts):
+            root /= f"{part}.framework"
+            root /= "Headers" if index == len(parts) - 1 else "Frameworks"
     header = root / selected["header"]
     if not header.is_file() or not root.resolve().is_relative_to(boundary.resolve()) or not boundary.resolve().is_relative_to(sdk.resolve()) or not header.resolve().is_relative_to(root.resolve()):
         raise RuntimeError(f"Reviewed public header missing: {module}")
@@ -24,6 +29,7 @@ def generate(module, natigen, target, output, check=False):
         raise RuntimeError("Expected Natigen 0.1.0")
     output.parent.mkdir(parents=True, exist_ok=True)
     args = [natigen, str(header), "--language=c", f"--target={TARGETS[target]}", "--compiler-opt=-isysroot", f"--compiler-opt={sdk}", f"--compiler-opt=-F{frameworks}", f"--package=dev.pyrlyn.macos.{module}"]
+    args.extend(f"--compiler-opt={flag}" for flag in selected.get("compiler_opts", []))
     args.extend(f"--linker-opt={flag}" for flag in selected.get("linker_opts", ["-framework", framework]))
     args.extend(["-o", str(output)])
     if check:

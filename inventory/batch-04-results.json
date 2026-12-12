@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "scope": "Four reviewed partial C headers plus Foundation/AppKit platform reuse; not whole-library coverage",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "afa89c31d397b84ef479c1e691adedadb7f8fa63442b9b752875c55deb58474f",
+  "frameworks": [
+    {"name": "Carbon/HIToolbox", "header": "CarbonEventsCore.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "GetCurrentEventTime monotonic; no user input", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "CoreMediaIO", "header": "CMIOSampleBuffer.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "synthetic marker sequence 42 with platform.CoreMedia.CMSampleBufferRef; CFRelease; no device", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "VideoDecodeAcceleration", "header": "VDADecoder.h", "binding": "Natigen cinterop", "deprecated": true, "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "public width configuration key nonempty; no decoder or hardware", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "NetFS", "header": "NetFS.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-declaration-only", "runtime_check": "typed CFURLRef function reference and unresolved native symbol plus framework load command verified; no call", "excluded_functions": ["NetFSMountURLAsync"], "reason": "Natigen excludes unsupported block callback; no mount/network operations tested", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "Foundation", "binding": "platform.Foundation", "macos_arm64": "representative-runtime-pass", "runtime_check": "synthetic NSUUID parse and shared platform.darwin.NSObject description", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "AppKit", "binding": "platform.AppKit", "macos_arm64": "representative-runtime-pass", "runtime_check": "in-memory NSColor RGBA and shared platform.darwin.NSObject description; no UI", "macos_x64": "unsupported-by-2.5.0"}
+  ],
+  "objective_c": "Existing official platform libraries reused; Natigen 0.1.0 language choices c/c++ only; new uncovered Objective-C generation, ownership/nullability/block support not yet implemented",
+  "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
+  "regression": "T1-T3 representative checks pass; DiscRecording remains BLOCKED",
+  "distribution": "Not published; no Apple SDK contents committed"
+}

@@ -38,5 +38,28 @@
   "directoryservice": {
     "framework": "DirectoryService",
     "header": "DirServicesUtils.h"
+  },
+  "hitoolbox": {
+    "framework": "Carbon/HIToolbox",
+    "header": "CarbonEventsCore.h",
+    "linker_opts": [
+      "-framework",
+      "Carbon"
+    ]
+  },
+  "coremediaio": {
+    "framework": "CoreMediaIO",
+    "header": "CMIOSampleBuffer.h"
+  },
+  "vda": {
+    "framework": "VideoDecodeAcceleration",
+    "header": "VDADecoder.h"
+  },
+  "netfs": {
+    "framework": "NetFS",
+    "header": "NetFS.h",
+    "compiler_opts": [
+      "-fblocks"
+    ]
   }
 }

@@ -15,5 +15,11 @@ kotlin {
         implementation(project(":kerberos"))
         implementation(project(":tcl"))
         implementation(project(":directoryservice"))
+        implementation(project(":hitoolbox"))
+        implementation(project(":coremediaio"))
+        implementation(project(":vda"))
+        implementation(project(":netfs"))
+        implementation(project(":foundation"))
+        implementation(project(":appkit"))
     }
 }
