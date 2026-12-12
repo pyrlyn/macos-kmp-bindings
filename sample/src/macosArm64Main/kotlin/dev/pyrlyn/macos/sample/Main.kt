@@ -69,11 +69,9 @@ fun main() {
     check(first >= 0.0 && second >= first)
     check(syntheticMarkerSequence(42uL) == 42uL) { "Synthetic CoreMediaIO marker sequence failed" }
     val widthKeyLength = configurationWidthKeyLength()
-    if (widthKeyLength == null || widthKeyLength == 0L) {
-        println("BLOCKED: VDA configuration key unavailable on this host")
-    } else {
-        println("PASS: VDA configuration key")
-    }
+    // batch-04-results records this as a runtime pass, so an absent key is a failure, not a tolerated blocker.
+    check(widthKeyLength != null && widthKeyLength > 0L) { "VDA width configuration key unavailable" }
+    println("PASS: VDA configuration key")
     check(remountDeclaration().name == "NetFSCopyURLForRemountingVolume")
     println("DECLARATION-ONLY: NetFS; no native network or mount call")
     val uuid = parseUUID("00000000-0000-0000-0000-000000000042")
