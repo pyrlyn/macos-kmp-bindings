@@ -1,0 +1,5 @@
+# T14 result
+
+Six local semantic scopes pass actual ARM64 Gradle consumer: APR nonblocking local queue and synthetic argv; libxml2 regex, finite automata and Schematron; deprecated XAR local iterator allocation/release and header metadata only. No real archive, file, network, auth/device or system activity. Two earlier transitive header scopes now have semantic runtime evidence. APR/XML extended, XAR new KLIB, four new unique headers with no other provider overlap.
+
+ARM64 current Gradle regenerated/compiled all modules; three changed definitions independently --check PASS. Scoped cached legacy x64 fresh generation/compile/check of APR/XML/XAR, 31 exact prior unchanged validated KLIBs reused read-only after catalog/generator/base proof, current full sample compile/link PASS. Both actual link matrices confirm 34 KLIBs, 173 SDK imports, five inline bridges and one layout fixture. x64 runtime not run, 2.5.0 lacks x64. Nine metadata tests PASS; Spatial negative compiler fixture reproduced. Total 168 header inputs, 76 measured scopes, 73 runtime passes, one blocked and two declaration-only. No SDK contents, paid CI, publication or whole-SDK coverage claim.

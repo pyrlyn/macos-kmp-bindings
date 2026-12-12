@@ -989,16 +989,103 @@
       "module": "xmltree",
       "name": "libxml2 HTML memory dump",
       "runtime_check": "fixed local HTML parsed and serialized to memory, expected paragraph and exact output size verified, storage released"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_queue.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_queue.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR local nonblocking queue",
+      "runtime_check": "one-item process-local queue empty/full, push/pop returned text and EAGAIN checked, no worker threads"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_getopt.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_getopt.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR synthetic argv",
+      "runtime_check": "fixed synthetic argv parses -a, -b local and EOF; no actual invocation or user command line"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlregexp.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlregexp.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 regular expression",
+      "previous_included_metadata_semantically_validated": true,
+      "runtime_check": "fixed pattern a[0-9]+ accepts a42 and rejects abc; release regex"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlautomata.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlautomata.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 finite automata",
+      "previous_included_metadata_semantically_validated": true,
+      "runtime_check": "one local token transition accepts sample, rejects other; free automaton/regex/execution contexts"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/schematron.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/schematron.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 Schematron validation",
+      "runtime_check": "fixed local schema verifies count=1 accepts and count=2 rejects, no external resources"
+    },
+    {
+      "batch": "batch-14-results.json",
+      "binding": "Natigen cinterop",
+      "header": "xar/xar.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "xar/xar.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xar",
+      "name": "Deprecated XAR iterator metadata",
+      "runtime_check": "local iterator alloc/free and expected header magic/version metadata only; no archive or file operations",
+      "scope_limit": "Deprecated system archive format; allocation and header metadata only, not a recommendation for new archive implementation."
     }
   ],
   "summary": {
     "declaration_only": 2,
-    "generated": 63,
-    "generated_runtime_pass": 60,
-    "representative_runtime_pass": 67,
+    "generated": 69,
+    "generated_runtime_pass": 66,
+    "representative_runtime_pass": 73,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 70,
+    "reviewed_scopes": 76,
     "runtime_blocked": 1
   }
 }
