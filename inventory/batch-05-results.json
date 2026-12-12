@@ -14,7 +14,7 @@
     {"name": "Expat", "header": "expat.h", "header_root": "sdk_include", "binding": "platform.osx", "macos_arm64": "representative-runtime-pass", "runtime_check": "XML_ExpatVersion=expat_2.7.4, no XML parsing", "macos_x64": "unsupported-by-2.5.0"}
   ],
   "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
-  "inventory_reproducibility": "two byte-identical schema-4 runs; 380 framework rows including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1414 standalone header candidates plus 10 aliases, 642 standalone rows with installed provider evidence",
+  "inventory_reproducibility": "two byte-identical schema-4 runs; 379 framework rows (empty CLLogEntry directory omitted) including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1414 standalone header candidates plus 10 aliases, 642 standalone rows with installed provider evidence",
   "candidate_shortlist": {"framework": 354, "standalone": 929, "meaning": "discovery-only C-hint candidates requiring review"},
   "regression": "T1-T4 runtime checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
   "distribution": "Not published; no Apple SDK contents committed"

@@ -14,7 +14,7 @@
     {"name": "DirectoryService", "header": "DirServicesUtils.h", "binding": "Natigen cinterop", "deprecated": true, "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "dsCopyDirStatusName(0)=eDSNoErr; free returned string; no service connection", "macos_x64": "unsupported-by-2.5.0"}
   ],
   "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
-  "inventory_reproducibility": "three byte-identical runs; 380 framework rows including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1424 standalone header candidates, 61 standalone module maps, 635 standalone rows with installed provider evidence, 29 transitive framework rows",
+  "inventory_reproducibility": "three byte-identical runs; 379 framework rows (empty CLLogEntry directory omitted) including 8 aliases, 267 candidate frameworks, 6109 framework header candidates, 1424 standalone header candidates, 61 standalone module maps, 635 standalone rows with installed provider evidence, 29 transitive framework rows",
   "regression": "T1/T2 representative checks pass; DiscRecording remains BLOCKED; nine Natigen generated definitions --check pass",
   "distribution": "Not published; no Apple SDK contents committed"
 }
