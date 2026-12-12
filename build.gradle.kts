@@ -36,3 +36,9 @@ subprojects {
         }
     }
 }
+
+tasks.register<Exec>("verifyGeneratedLinks") {
+    dependsOn(":sample:linkDebugExecutableMacosArm64")
+    workingDir(rootProject.projectDir)
+    commandLine("python3", "tools/verify_link_matrix.py", "--target", "macos_arm64", "--output", ".build/link-macos_arm64.json")
+}

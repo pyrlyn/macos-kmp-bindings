@@ -1,0 +1,22 @@
+import unittest
+from verify_link_matrix import verify_scope
+
+
+class LinkMatrixTests(unittest.TestCase):
+    def test_requires_target_headers_and_actual_symbol(self):
+        item = {'link_symbols': ['fixture']}
+        fields = {'native_targets': 'macos_arm64', 'interop': 'true', 'includedHeaders': 'usr/include/fixture.h'}
+        row = verify_scope('sample', item, fields, {'_fixture'}, 'macos_arm64')
+        self.assertEqual(row['status'], 'generated-compiled-linked')
+        self.assertEqual(row['runtime'], 'not-assessed-by-this-matrix')
+        for target, symbols in [('macos_x64', {'_fixture'}), ('macos_arm64', set())]:
+            with self.assertRaises(ValueError):
+                verify_scope('sample', item, fields, symbols, target)
+        with self.assertRaises(ValueError):
+            verify_scope('sample', {}, fields, {'_fixture'}, 'macos_arm64')
+        with self.assertRaises(ValueError):
+            verify_scope('sample', item, {**fields, 'includedHeaders': '/local/path.h'}, {'_fixture'}, 'macos_arm64')
+
+
+if __name__ == '__main__':
+    unittest.main()

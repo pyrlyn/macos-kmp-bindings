@@ -30,6 +30,12 @@ import dev.pyrlyn.macos.xslt.libraryVersionNumber
 import dev.pyrlyn.macos.editline.libraryVersion
 import dev.pyrlyn.macos.menu.localItemRoundTrip
 import dev.pyrlyn.macos.expat.expatVersion
+import dev.pyrlyn.macos.applearchive.emptyHeaderRoundTrip
+import dev.pyrlyn.macos.tidy.emptyDocumentReleaseDate
+import dev.pyrlyn.macos.exslt.versionNumber
+import dev.pyrlyn.macos.curl.curlVersion
+import dev.pyrlyn.macos.icu.icuVersion
+import dev.pyrlyn.macos.ffi.emptyVoidLayoutAccepted
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreFoundation.CFTypeID
 
@@ -97,4 +103,16 @@ fun main() {
     check(!xmlVersion.isNullOrEmpty())
     println("SQLite version=$sqliteVersion; XSLT version=$xsltVersion; editline=$editVersion; Expat=$xmlVersion")
     println("PASS: SQLite, libxslt, editline, menu and Expat reuse")
+    check(emptyHeaderRoundTrip()) { "AppleArchive empty header round trip failed" }
+    val tidyDate = emptyDocumentReleaseDate()
+    check(!tidyDate.isNullOrEmpty())
+    val exsltVersion = versionNumber()
+    check(exsltVersion > 0)
+    val curlInfo = curlVersion()
+    check(!curlInfo.isNullOrEmpty() && curlInfo.startsWith("libcurl/"))
+    val icuInfo = icuVersion()
+    check(icuInfo.isNotEmpty() && icuInfo.first().isDigit())
+    check(emptyVoidLayoutAccepted())
+    println("Tidy release=$tidyDate; EXSLT version=$exsltVersion; ICU version=$icuInfo")
+    println("PASS: AppleArchive, Tidy, EXSLT, curl, ICU and libffi")
 }

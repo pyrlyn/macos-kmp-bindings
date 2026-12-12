@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "scope": "Six reviewed standalone C header scopes; not whole-library support",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "809c8f90df766e643181a7b56d4164ac941d7015ed4836777fd459f6979bae46",
+  "frameworks": [
+    {
+      "name": "AppleArchive",
+      "header": "AppleArchive/AppleArchive.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "AppleArchive/AppleArchive.h",
+        "AppleArchive/AADefs.h",
+        "AppleArchive/AAEntryMessage.h",
+        "AppleArchive/AAFlagSet.h",
+        "AppleArchive/AAByteStream.h",
+        "AppleArchive/AACustomByteStream.h",
+        "AppleArchive/AAFieldKeys.h",
+        "AppleArchive/AAHeader.h",
+        "AppleArchive/AAEntryAttributes.h",
+        "AppleArchive/AAEntryACLBlob.h",
+        "AppleArchive/AAEntryXATBlob.h",
+        "AppleArchive/AAPathList.h",
+        "AppleArchive/AAArchiveStream.h",
+        "AppleArchive/AACustomArchiveStream.h",
+        "AppleArchive/AppleEncryptedArchive.h",
+        "AppleArchive/AEADefs.h",
+        "AppleArchive/AEAAuthData.h",
+        "AppleArchive/AEAContext.h",
+        "AppleArchive/AEAStreams.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "empty header field count and payload size zero; destroyed; no archive/file operation",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "libtidy",
+      "header": "tidy/tidy.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "tidy/tidy.h",
+        "tidy/platform.h",
+        "tidy/tidyenum.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "empty document create/release and release date nonempty; no parsing",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "libexslt",
+      "header": "libexslt/exslt.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libexslt/exslt.h",
+        "libexslt/exsltexports.h",
+        "libexslt/exsltconfig.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "version 820; no transformation",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "libcurl",
+      "header": "curl/curl.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "curl/curl.h",
+        "curl/curlver.h",
+        "curl/system.h",
+        "curl/easy.h",
+        "curl/multi.h",
+        "curl/urlapi.h",
+        "curl/options.h",
+        "curl/header.h",
+        "curl/websockets.h",
+        "curl/mprintf.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "version string begins libcurl/; no network or initialization",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "ICU",
+      "header": "unicode/uversion.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "unicode/uversion.h",
+        "unicode/umachine.h",
+        "unicode/ptypes.h",
+        "unicode/platform.h",
+        "unicode/uconfig.h",
+        "unicode/uvernum.h",
+        "unicode/urename.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "version 78.1 in fixed local buffers; no user data",
+      "macos_x64": "unsupported-by-2.5.0"
+    },
+    {
+      "name": "libffi",
+      "header": "ffi/ffi.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "ffi/ffi.h",
+        "ffi/ffitarget.h",
+        "ffi/ffitarget_arm64.h"
+      ],
+      "binding": "Natigen cinterop",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "runtime_check": "ffi_prep_cif accepts fixed zero-argument void layout, no function/closure invocation",
+      "macos_x64": "unsupported-by-2.5.0"
+    }
+  ],
+  "legacy_x64": {
+    "kotlin_native": "2.4.21",
+    "generation": "pass",
+    "compile_link": "pass",
+    "runtime": "not-run",
+    "gradle_publication": "not-supported",
+    "binary_architecture": "x86_64"
+  },
+  "probe_failures": [
+    "AppleArchive AAHeader.h explicitly rejects direct inclusion; documented AppleArchive.h umbrella used instead",
+    "libffi FFI_DEFAULT_ABI is generated as ffi_abi companion alias, corrected fixture to use generated API"
+  ],
+  "regression": "T1-T5 representative checks pass except existing DiscRecording runtime BLOCKED and NetFS declaration-only",
+  "distribution": "Not published; no Apple SDK contents committed",
+  "automated_link_matrix": {
+    "macos_arm64": {
+      "generated_scopes": 23,
+      "native_imports": 37,
+      "status": "pass"
+    },
+    "macos_x64_legacy_2.4.21": {
+      "generated_scopes": 23,
+      "native_imports": 37,
+      "status": "pass"
+    },
+    "runtime": "separate measured semantic tests"
+  },
+  "candidate_shortlist": {
+    "framework": 354,
+    "standalone": 885,
+    "meaning": "discovery-only C hints requiring review"
+  }
+}

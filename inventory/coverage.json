@@ -228,16 +228,133 @@
       "macos_x64": "unsupported-by-2.5.0",
       "name": "Expat",
       "runtime_check": "XML_ExpatVersion=expat_2.7.4, no XML parsing"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "AppleArchive/AppleArchive.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "AppleArchive/AppleArchive.h",
+        "AppleArchive/AADefs.h",
+        "AppleArchive/AAEntryMessage.h",
+        "AppleArchive/AAFlagSet.h",
+        "AppleArchive/AAByteStream.h",
+        "AppleArchive/AACustomByteStream.h",
+        "AppleArchive/AAFieldKeys.h",
+        "AppleArchive/AAHeader.h",
+        "AppleArchive/AAEntryAttributes.h",
+        "AppleArchive/AAEntryACLBlob.h",
+        "AppleArchive/AAEntryXATBlob.h",
+        "AppleArchive/AAPathList.h",
+        "AppleArchive/AAArchiveStream.h",
+        "AppleArchive/AACustomArchiveStream.h",
+        "AppleArchive/AppleEncryptedArchive.h",
+        "AppleArchive/AEADefs.h",
+        "AppleArchive/AEAAuthData.h",
+        "AppleArchive/AEAContext.h",
+        "AppleArchive/AEAStreams.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "AppleArchive",
+      "runtime_check": "empty header field count and payload size zero; destroyed; no archive/file operation"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "tidy/tidy.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "tidy/tidy.h",
+        "tidy/platform.h",
+        "tidy/tidyenum.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libtidy",
+      "runtime_check": "empty document create/release and release date nonempty; no parsing"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libexslt/exslt.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libexslt/exslt.h",
+        "libexslt/exsltexports.h",
+        "libexslt/exsltconfig.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libexslt",
+      "runtime_check": "version 820; no transformation"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "curl/curl.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "curl/curl.h",
+        "curl/curlver.h",
+        "curl/system.h",
+        "curl/easy.h",
+        "curl/multi.h",
+        "curl/urlapi.h",
+        "curl/options.h",
+        "curl/header.h",
+        "curl/websockets.h",
+        "curl/mprintf.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libcurl",
+      "runtime_check": "version string begins libcurl/; no network or initialization"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "unicode/uversion.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "unicode/uversion.h",
+        "unicode/umachine.h",
+        "unicode/ptypes.h",
+        "unicode/platform.h",
+        "unicode/uconfig.h",
+        "unicode/uvernum.h",
+        "unicode/urename.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "ICU",
+      "runtime_check": "version 78.1 in fixed local buffers; no user data"
+    },
+    {
+      "batch": "batch-06-results.json",
+      "binding": "Natigen cinterop",
+      "header": "ffi/ffi.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "ffi/ffi.h",
+        "ffi/ffitarget.h",
+        "ffi/ffitarget_arm64.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libffi",
+      "runtime_check": "ffi_prep_cif accepts fixed zero-argument void layout, no function/closure invocation"
     }
   ],
   "summary": {
     "declaration_only": 1,
-    "generated": 17,
-    "generated_runtime_pass": 15,
-    "representative_runtime_pass": 22,
+    "generated": 23,
+    "generated_runtime_pass": 21,
+    "representative_runtime_pass": 28,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 24,
+    "reviewed_scopes": 30,
     "runtime_blocked": 1
   }
 }

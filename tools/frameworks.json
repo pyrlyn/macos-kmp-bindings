@@ -1,23 +1,39 @@
 {
   "lsm": {
     "framework": "LatentSemanticMapping",
-    "header": "LatentSemanticMapping.h"
+    "header": "LatentSemanticMapping.h",
+    "link_symbols": [
+      "LSMMapGetTypeID",
+      "LSMTextGetTypeID"
+    ]
   },
   "pcsc": {
     "framework": "PCSC",
-    "header": "pcsclite.h"
+    "header": "pcsclite.h",
+    "link_symbols": [
+      "pcsc_stringify_error"
+    ]
   },
   "openal": {
     "framework": "OpenAL",
-    "header": "al.h"
+    "header": "al.h",
+    "link_symbols": [
+      "alGetError"
+    ]
   },
   "opencl": {
     "framework": "OpenCL",
-    "header": "cl.h"
+    "header": "cl.h",
+    "link_symbols": [
+      "clGetPlatformIDs"
+    ]
   },
   "discrecording": {
     "framework": "DiscRecording",
-    "header": "DRCoreBurn.h"
+    "header": "DRCoreBurn.h",
+    "link_symbols": [
+      "DRBurnGetTypeID"
+    ]
   },
   "ldap": {
     "framework": "LDAP",
@@ -25,19 +41,31 @@
     "header_root": "sdk_include",
     "linker_opts": [
       "-lldap"
+    ],
+    "link_symbols": [
+      "ldap_err2string"
     ]
   },
   "kerberos": {
     "framework": "Kerberos",
-    "header": "krb5.h"
+    "header": "krb5.h",
+    "link_symbols": [
+      "krb5_string_to_deltat"
+    ]
   },
   "tcl": {
     "framework": "Tcl",
-    "header": "tcl.h"
+    "header": "tcl.h",
+    "link_symbols": [
+      "Tcl_GetVersion"
+    ]
   },
   "directoryservice": {
     "framework": "DirectoryService",
-    "header": "DirServicesUtils.h"
+    "header": "DirServicesUtils.h",
+    "link_symbols": [
+      "dsCopyDirStatusName"
+    ]
   },
   "hitoolbox": {
     "framework": "Carbon/HIToolbox",
@@ -45,21 +73,34 @@
     "linker_opts": [
       "-framework",
       "Carbon"
+    ],
+    "link_symbols": [
+      "GetCurrentEventTime"
     ]
   },
   "coremediaio": {
     "framework": "CoreMediaIO",
-    "header": "CMIOSampleBuffer.h"
+    "header": "CMIOSampleBuffer.h",
+    "link_symbols": [
+      "CMIOSampleBufferCreateNoDataMarker",
+      "CMIOSampleBufferGetSequenceNumber"
+    ]
   },
   "vda": {
     "framework": "VideoDecodeAcceleration",
-    "header": "VDADecoder.h"
+    "header": "VDADecoder.h",
+    "link_symbols": [
+      "kVDADecoderConfiguration_Width"
+    ]
   },
   "netfs": {
     "framework": "NetFS",
     "header": "NetFS.h",
     "compiler_opts": [
       "-fblocks"
+    ],
+    "link_symbols": [
+      "NetFSCopyURLForRemountingVolume"
     ]
   },
   "sqlite": {
@@ -68,6 +109,11 @@
     "header_root": "sdk_include",
     "linker_opts": [
       "-lsqlite3"
+    ],
+    "link_symbols": [
+      "sqlite3_libversion_number",
+      "sqlite3_open",
+      "sqlite3_close"
     ]
   },
   "xslt": {
@@ -79,6 +125,9 @@
     ],
     "linker_opts": [
       "-lxslt"
+    ],
+    "link_symbols": [
+      "xsltLibxsltVersion"
     ]
   },
   "editline": {
@@ -87,6 +136,9 @@
     "header_root": "sdk_include",
     "linker_opts": [
       "-ledit"
+    ],
+    "link_symbols": [
+      "rl_library_version"
     ]
   },
   "menu": {
@@ -95,6 +147,88 @@
     "header_root": "sdk_include",
     "linker_opts": [
       "-lmenu"
+    ],
+    "link_symbols": [
+      "new_item",
+      "item_name",
+      "item_description",
+      "free_item"
+    ]
+  },
+  "applearchive": {
+    "framework": "AppleArchive",
+    "header": "AppleArchive/AppleArchive.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lAppleArchive"
+    ],
+    "link_symbols": [
+      "AAHeaderCreate",
+      "AAHeaderDestroy",
+      "AAHeaderGetFieldCount",
+      "AAHeaderGetPayloadSize"
+    ]
+  },
+  "tidy": {
+    "framework": "libtidy",
+    "header": "tidy/tidy.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-ltidy"
+    ],
+    "link_symbols": [
+      "tidyCreate",
+      "tidyReleaseDate",
+      "tidyRelease"
+    ]
+  },
+  "exslt": {
+    "framework": "libexslt",
+    "header": "libexslt/exslt.h",
+    "header_root": "sdk_include",
+    "sdk_include_dirs": [
+      "libxml2"
+    ],
+    "linker_opts": [
+      "-lexslt"
+    ],
+    "link_symbols": [
+      "exsltLibexsltVersion"
+    ]
+  },
+  "curl": {
+    "framework": "libcurl",
+    "header": "curl/curl.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lcurl"
+    ],
+    "link_symbols": [
+      "curl_version"
+    ]
+  },
+  "icu": {
+    "framework": "ICU",
+    "header": "unicode/uversion.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-licucore"
+    ],
+    "link_symbols": [
+      "u_getVersion",
+      "u_versionToString"
+    ]
+  },
+  "ffi": {
+    "framework": "libffi",
+    "header": "ffi/ffi.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lffi"
+    ],
+    "link_symbols": [
+      "ffi_prep_cif",
+      "ffi_type_void"
     ]
   }
 }
