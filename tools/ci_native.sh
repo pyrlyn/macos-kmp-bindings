@@ -75,8 +75,9 @@ fi
 if [[ -f tools/fat_layout_oracle.c ]]; then
   for arch in arm64 x86_64; do xcrun --sdk macosx clang -arch "$arch" -fsyntax-only tools/fat_layout_oracle.c; done
 fi
+# Spatial ships only inline headers under usr/include (no Spatial.framework), so the oracle links nothing extra.
 if [[ -f tools/spatial_coordinates_oracle.c ]]; then
-  xcrun --sdk macosx clang -arch arm64 tools/spatial_coordinates_oracle.c -framework Spatial -o .build/ci/spatial-oracle
+  xcrun --sdk macosx clang -arch arm64 tools/spatial_coordinates_oracle.c -o .build/ci/spatial-oracle
   .build/ci/spatial-oracle
   xcrun --sdk macosx clang -arch x86_64 -fsyntax-only tools/spatial_coordinates_oracle.c
 fi
