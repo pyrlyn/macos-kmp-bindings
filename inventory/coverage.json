@@ -174,16 +174,70 @@
       "macos_x64": "unsupported-by-2.5.0",
       "name": "AppKit",
       "runtime_check": "in-memory NSColor RGBA and shared platform.darwin.NSObject description; no UI"
+    },
+    {
+      "batch": "batch-05-results.json",
+      "binding": "Natigen cinterop",
+      "header": "sqlite3.h",
+      "header_root": "sdk_include",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "SQLite",
+      "runtime_check": "version 3054000, :memory: open and close; no filesystem or SQL"
+    },
+    {
+      "batch": "batch-05-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxslt/xslt.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxslt/xslt.h",
+        "libxslt/xsltexports.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libxslt",
+      "runtime_check": "library version 10135, no transformation"
+    },
+    {
+      "batch": "batch-05-results.json",
+      "binding": "Natigen cinterop",
+      "header": "editline/readline.h",
+      "header_root": "sdk_include",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libedit",
+      "runtime_check": "read-only version global EditLine wrapper, no terminal/input"
+    },
+    {
+      "batch": "batch-05-results.json",
+      "binding": "Natigen cinterop",
+      "header": "menu.h",
+      "header_root": "sdk_include",
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "libmenu",
+      "runtime_check": "local item allocation, name/description/read/free; no terminal initialization"
+    },
+    {
+      "batch": "batch-05-results.json",
+      "binding": "platform.osx",
+      "header": "expat.h",
+      "header_root": "sdk_include",
+      "macos_arm64": "representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "name": "Expat",
+      "runtime_check": "XML_ExpatVersion=expat_2.7.4, no XML parsing"
     }
   ],
   "summary": {
     "declaration_only": 1,
-    "generated": 13,
-    "generated_runtime_pass": 11,
-    "representative_runtime_pass": 17,
-    "reused_platform": 6,
-    "reused_runtime_pass": 6,
-    "reviewed_scopes": 19,
+    "generated": 17,
+    "generated_runtime_pass": 15,
+    "representative_runtime_pass": 22,
+    "reused_platform": 7,
+    "reused_runtime_pass": 7,
+    "reviewed_scopes": 24,
     "runtime_blocked": 1
   }
 }

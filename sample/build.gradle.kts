@@ -21,5 +21,10 @@ kotlin {
         implementation(project(":netfs"))
         implementation(project(":foundation"))
         implementation(project(":appkit"))
+        implementation(project(":sqlite"))
+        implementation(project(":xslt"))
+        implementation(project(":editline"))
+        implementation(project(":menu"))
+        implementation(project(":expat"))
     }
 }

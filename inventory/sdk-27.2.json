@@ -38551,7 +38551,7 @@
       }
     }
   ],
-  "schema": 3,
+  "schema": 4,
   "scope": "Public framework and usr/include layout candidates; no private frameworks or SDK contents",
   "standalone": {
     "headers": [
@@ -42585,13 +42585,16 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "nameser.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "posix"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "arpa/nameser.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -60243,13 +60246,16 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "curses.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "osx"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "ncurses.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -63531,31 +63537,38 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "pthread/pthread.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "posix"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "pthread.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
+        "alias_of": "pthread/pthread_impl.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "posix"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "pthread_impl.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
+        "alias_of": "pthread/pthread_spis.h",
         "builtin_header_providers": {
           "macos_arm64": [],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "pthread_spis.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -63580,22 +63593,24 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "editline/readline.h",
         "builtin_header_providers": {
           "macos_arm64": [],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "readline/history.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
+        "alias_of": "editline/readline.h",
         "builtin_header_providers": {
           "macos_arm64": [],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "readline/readline.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -64008,13 +64023,16 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "pthread/sched.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "posix"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "sched.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -64155,22 +64173,28 @@
         "status": "candidate-not-validated"
       },
       {
+        "alias_of": "bootstrap.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "osx"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "servers/bootstrap.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
+        "alias_of": "bootstrap.h",
         "builtin_header_providers": {
-          "macos_arm64": [],
+          "macos_arm64": [
+            "osx"
+          ],
           "macos_x64": []
         },
-        "language_hint": "c-candidate",
         "name": "servers/bootstrap_defs.h",
-        "status": "candidate-not-validated"
+        "reason": "standalone header resolves to another SDK header",
+        "status": "alias"
       },
       {
         "builtin_header_providers": {
@@ -68048,10 +68072,11 @@
       "macos_x64": null
     },
     "standalone_builtin_header_rows": {
-      "macos_arm64": 635,
+      "macos_arm64": 642,
       "macos_x64": null
     },
-    "standalone_header_candidates": 1424,
+    "standalone_header_aliases": 10,
+    "standalone_header_candidates": 1414,
     "standalone_module_maps": 61,
     "transitive_framework_rows": {
       "macos_arm64": 29,

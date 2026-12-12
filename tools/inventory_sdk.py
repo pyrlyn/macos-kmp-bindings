@@ -69,7 +69,7 @@ def platform_providers(home):
     return framework_result, standalone_result
 
 
-def header_rows(headers):
+def header_rows(headers, deduplicate_aliases=False):
     result = []
     for path in sorted(headers.rglob("*")):
         if path.suffix not in {".h", ".hh", ".hpp", ".hxx"} or not path.is_file():
@@ -78,6 +78,11 @@ def header_rows(headers):
         if not inside(path, headers) or any(part.startswith("_") or "private" in part.lower() for part in relative.parts):
             result.append({"name": relative.as_posix(), "status": "excluded", "reason": "private-named header or outside public Headers"})
             continue
+        if deduplicate_aliases and path.is_symlink():
+            canonical = path.resolve().relative_to(headers.resolve())
+            if canonical != relative:
+                result.append({"name": relative.as_posix(), "status": "alias", "alias_of": canonical.as_posix(), "reason": "standalone header resolves to another SDK header"})
+                continue
         result.append({"name": relative.as_posix(), "language_hint": language(path), "status": "candidate-not-validated"})
     return result
 
@@ -138,15 +143,15 @@ def inventory(sdk, native_home, natigen):
     providers, standalone_providers = platform_providers(native_home)
     rows = framework_rows(root, libs, providers)
     standalone = sdk / "usr" / "include"
-    standalone_headers = header_rows(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
+    standalone_headers = header_rows(standalone, deduplicate_aliases=True) if standalone.is_dir() and inside(standalone, sdk) else []
     standalone_maps = module_map_names(standalone) if standalone.is_dir() and inside(standalone, sdk) else []
     for header in standalone_headers:
-        header["builtin_header_providers"] = {t: sorted(standalone_providers[t].get(header["name"], set())) for t in TARGETS}
+        header["builtin_header_providers"] = {t: sorted(standalone_providers[t].get(header.get("alias_of", header["name"]), set()) | standalone_providers[t].get(header["name"], set())) for t in TARGETS}
     return {
-        "schema": 3,
+        "schema": 4,
         "scope": "Public framework and usr/include layout candidates; no private frameworks or SDK contents",
         "versions": {"xcode": command("xcodebuild", "-version").splitlines(), "sdk": command("xcrun", "--sdk", "macosx", "--show-sdk-version"), "kotlin_native": KOTLIN_VERSION, "natigen": command(natigen, "--version")},
-        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "framework_aliases": sum(r["status"] == "alias" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "standalone_builtin_header_rows": {t: sum(bool(h["builtin_header_providers"][t]) for h in standalone_headers) if libs[t] is not None else None for t in TARGETS}, "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}, "transitive_framework_rows": {t: sum(r["targets"][t] == "builtin-transitive-header-present" for r in rows) if libs[t] is not None else None for t in TARGETS}},
+        "summary": {"framework_rows": len(rows), "candidate_frameworks": sum(r["status"] == "candidate" for r in rows), "framework_aliases": sum(r["status"] == "alias" for r in rows), "header_candidates": sum(h["status"] == "candidate-not-validated" for r in rows for h in r["headers"]), "standalone_header_aliases": sum(h["status"] == "alias" for h in standalone_headers), "standalone_header_candidates": sum(h["status"] == "candidate-not-validated" for h in standalone_headers), "standalone_module_maps": len(standalone_maps), "standalone_builtin_header_rows": {t: sum(bool(h["builtin_header_providers"][t]) for h in standalone_headers) if libs[t] is not None else None for t in TARGETS}, "platform_libraries": {t: len(libs[t]) if libs[t] is not None else None for t in TARGETS}, "transitive_framework_rows": {t: sum(r["targets"][t] == "builtin-transitive-header-present" for r in rows) if libs[t] is not None else None for t in TARGETS}},
         "frameworks": rows,
         "standalone": {"root": "usr/include", "headers": standalone_headers, "module_maps": standalone_maps, "targets": {t: "unsupported-by-toolchain" if libs[t] is None else "not-tested" for t in TARGETS}},
     }

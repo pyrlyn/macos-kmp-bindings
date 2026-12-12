@@ -5,6 +5,7 @@
   "xcode_build": "27B52",
   "natigen": "0.1.0",
   "default_kotlin_native": "2.5.0",
+  "manifest_snapshot": "Historical schema-3 inventory at 7f70b20273efcc4ad7c95ec94ef6adb1acaa3362, superseded by schema 4",
   "manifest_sha256": "afa89c31d397b84ef479c1e691adedadb7f8fa63442b9b752875c55deb58474f",
   "frameworks": [
     {"name": "Carbon/HIToolbox", "header": "CarbonEventsCore.h", "binding": "Natigen cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "runtime_check": "GetCurrentEventTime monotonic; no user input", "macos_x64": "unsupported-by-2.5.0"},

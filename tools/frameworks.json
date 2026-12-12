@@ -61,5 +61,40 @@
     "compiler_opts": [
       "-fblocks"
     ]
+  },
+  "sqlite": {
+    "framework": "SQLite",
+    "header": "sqlite3.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lsqlite3"
+    ]
+  },
+  "xslt": {
+    "framework": "libxslt",
+    "header": "libxslt/xslt.h",
+    "header_root": "sdk_include",
+    "sdk_include_dirs": [
+      "libxml2"
+    ],
+    "linker_opts": [
+      "-lxslt"
+    ]
+  },
+  "editline": {
+    "framework": "libedit",
+    "header": "editline/readline.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-ledit"
+    ]
+  },
+  "menu": {
+    "framework": "libmenu",
+    "header": "menu.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lmenu"
+    ]
   }
 }

@@ -24,6 +24,12 @@ import dev.pyrlyn.macos.netfs.remountDeclaration
 import dev.pyrlyn.macos.foundation.parseUUID
 import dev.pyrlyn.macos.foundation.objectDescription
 import dev.pyrlyn.macos.appkit.testColor
+import dev.pyrlyn.macos.sqlite.inMemoryOpenClose
+import dev.pyrlyn.macos.sqlite.sqlite3_libversion_number
+import dev.pyrlyn.macos.xslt.libraryVersionNumber
+import dev.pyrlyn.macos.editline.libraryVersion
+import dev.pyrlyn.macos.menu.localItemRoundTrip
+import dev.pyrlyn.macos.expat.expatVersion
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.CoreFoundation.CFTypeID
 
@@ -80,4 +86,15 @@ fun main() {
     check(color.redComponent == 0.25 && color.alphaComponent == 1.0)
     check(objectDescription(uuid).isNotEmpty() && objectDescription(color).isNotEmpty())
     println("PASS: HIToolbox, CoreMediaIO, Foundation and AppKit")
+    val sqliteVersion = sqlite3_libversion_number()
+    check(sqliteVersion >= 3000000 && inMemoryOpenClose())
+    val xsltVersion = libraryVersionNumber()
+    check(xsltVersion > 0)
+    val editVersion = libraryVersion()
+    check(!editVersion.isNullOrEmpty())
+    check(localItemRoundTrip())
+    val xmlVersion = expatVersion()
+    check(!xmlVersion.isNullOrEmpty())
+    println("SQLite version=$sqliteVersion; XSLT version=$xsltVersion; editline=$editVersion; Expat=$xmlVersion")
+    println("PASS: SQLite, libxslt, editline, menu and Expat reuse")
 }
