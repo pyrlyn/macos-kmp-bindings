@@ -216,7 +216,20 @@
     ],
     "link_symbols": [
       "u_getVersion",
-      "u_versionToString"
+      "u_versionToString",
+      "u_toupper",
+      "u_strlen",
+      "u_strToUpper",
+      "uregex_open",
+      "uregex_setText",
+      "uregex_matches",
+      "uregex_close"
+    ],
+    "headers": [
+      "unicode/uversion.h",
+      "unicode/uchar.h",
+      "unicode/ustring.h",
+      "unicode/uregex.h"
     ]
   },
   "ffi": {
@@ -236,7 +249,9 @@
     "header": "apr-1/apu_version.h",
     "headers": [
       "apr-1/apu_version.h",
-      "apr-1/apr_base64.h"
+      "apr-1/apr_base64.h",
+      "apr-1/apr_fnmatch.h",
+      "apr-1/apr_date.h"
     ],
     "header_root": "sdk_include",
     "linker_opts": [
@@ -249,7 +264,9 @@
       "apr_base64_encode_len",
       "apr_base64_encode",
       "apr_base64_decode_len",
-      "apr_base64_decode"
+      "apr_base64_decode",
+      "apr_fnmatch",
+      "apr_date_parse_http"
     ]
   },
   "macho": {
@@ -279,7 +296,13 @@
     "link_mode": "defined-bridge",
     "defined_symbols": [
       "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
-      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0"
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0",
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatMakeWithDegrees_0",
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0"
+    ],
+    "headers": [
+      "Spatial/SPAngle.h",
+      "Spatial/SPAngleFloat.h"
     ]
   },
   "netsnmp": {
@@ -352,6 +375,18 @@
     ],
     "link_symbols": [
       "sasl_version_info"
+    ]
+  },
+  "ldapschema": {
+    "framework": "LDAP schema metadata",
+    "header": "ldap_schema.h",
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lldap"
+    ],
+    "link_symbols": [
+      "ldap_str2attributetype",
+      "ldap_attributetype_free"
     ]
   }
 }

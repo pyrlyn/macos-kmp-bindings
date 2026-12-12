@@ -41,5 +41,6 @@ kotlin {
         implementation(project(":xmltree"))
         implementation(project(":ldaputf8"))
         implementation(project(":saslversion"))
+        implementation(project(":ldapschema"))
     }
 }

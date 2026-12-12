@@ -1,5 +1,11 @@
 package dev.pyrlyn.macos.sample
 
+import dev.pyrlyn.macos.apr.syntheticPatternMatches
+import dev.pyrlyn.macos.apr.syntheticHttpDateMatches
+import dev.pyrlyn.macos.icu.syntheticUppercaseMatches
+import dev.pyrlyn.macos.icu.syntheticRegexMatches
+import dev.pyrlyn.macos.spatial.floatAngleRoundTrip
+import dev.pyrlyn.macos.ldapschema.syntheticAttributeMatches
 import dev.pyrlyn.macos.appleexr.exrTypeSizesMatch
 import dev.pyrlyn.macos.xmltree.syntheticTreeRoundTrip
 import dev.pyrlyn.macos.ldaputf8.syntheticUnicodeRoundTrip
@@ -139,4 +145,11 @@ fun main() {
     check(syntheticUnicodeRoundTrip()) { "LDAP UTF-8 conversion failed" }
     check(versionMetadataMatches()) { "SASL version metadata failed" }
     println("PASS: AppleEXR type sizes, libxml2 synthetic tree, LDAP UTF-8 conversion and SASL version")
+    check(syntheticPatternMatches()) { "syntheticPatternMatches failed" }
+    check(syntheticHttpDateMatches()) { "syntheticHttpDateMatches failed" }
+    check(syntheticUppercaseMatches()) { "syntheticUppercaseMatches failed" }
+    check(syntheticRegexMatches()) { "syntheticRegexMatches failed" }
+    check(floatAngleRoundTrip()) { "floatAngleRoundTrip failed" }
+    check(syntheticAttributeMatches()) { "syntheticAttributeMatches failed" }
+    println("PASS: APR pattern and date, ICU case/UTF16 and regex, Spatial float angle, LDAP schema")
 }
