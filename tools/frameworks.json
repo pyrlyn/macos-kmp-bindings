@@ -256,7 +256,9 @@
       "apr-1/apr_escape.h",
       "apr-1/apr_strmatch.h",
       "apr-1/apr_strings.h",
-      "apr-1/apr_hash.h"
+      "apr-1/apr_hash.h",
+      "apr-1/apr_uuid.h",
+      "apr-1/apr_atomic.h"
     ],
     "header_root": "sdk_include",
     "linker_opts": [
@@ -285,7 +287,15 @@
       "apr_hash_make",
       "apr_hash_set",
       "apr_hash_get",
-      "apr_hash_count"
+      "apr_hash_count",
+      "apr_uuid_parse",
+      "apr_uuid_format",
+      "apr_atomic_init",
+      "apr_atomic_read32",
+      "apr_atomic_set32",
+      "apr_atomic_add32",
+      "apr_atomic_inc32",
+      "apr_atomic_dec32"
     ]
   },
   "macho": {
@@ -394,7 +404,19 @@
       "xmlPatternMatch",
       "xmlFreePattern",
       "xmlNewChild",
-      "xmlUCSIsCatL"
+      "xmlUCSIsCatL",
+      "xmlReaderForMemory",
+      "xmlTextReaderRead",
+      "xmlTextReaderNodeType",
+      "xmlTextReaderConstName",
+      "xmlFreeTextReader",
+      "xmlSaveToBuffer",
+      "xmlSaveDoc",
+      "xmlSaveClose",
+      "htmlReadMemory",
+      "xmlNewProp",
+      "xmlC14NDocDumpMemory",
+      "xmlFree"
     ],
     "headers": [
       "libxml/tree.h",
@@ -403,7 +425,11 @@
       "libxml/chvalid.h",
       "libxml/uri.h",
       "libxml/pattern.h",
-      "libxml/xmlunicode.h"
+      "libxml/xmlunicode.h",
+      "libxml/xmlreader.h",
+      "libxml/xmlsave.h",
+      "libxml/HTMLparser.h",
+      "libxml/c14n.h"
     ]
   },
   "ldaputf8": {

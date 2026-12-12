@@ -797,16 +797,107 @@
       "module": "spatial",
       "name": "Spatial spherical float",
       "runtime_check": "Cartesian point (0,0,2) yields radius 2 and zero angles via actual generated inline bridge"
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_uuid.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_uuid.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR fixed UUID text",
+      "runtime_check": "fixed synthetic UUID parses/formats exactly; malformed text rejected; no generation or identity access"
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "apr-1/apr_atomic.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "apr-1/apr_atomic.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "apr",
+      "name": "APR local atomic value",
+      "runtime_check": "process-local 32-bit value set/read/increment/add/decrement correct with return values; no concurrency/performance claim"
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlreader.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlreader.h",
+        "libxml/relaxng.h",
+        "libxml/xmlschemas.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 memory reader",
+      "runtime_check": "fixed XML memory buffer reads element names in order and EOF; input held alive; no external content",
+      "scope_limit": "Only memory reader operations tested; transitive schema declarations are not tested by this fixture.",
+      "transitive_metadata_only": [
+        "libxml/relaxng.h",
+        "libxml/xmlschemas.h"
+      ]
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/xmlsave.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/xmlsave.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 memory save",
+      "runtime_check": "fixed tree serializes to <sample/> ignoring optional trailing newline; save context released"
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/HTMLparser.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/HTMLparser.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 HTML reader",
+      "runtime_check": "fixed local HTML buffer yields XPath count(/html/body/p)==1, NONET enabled and no external content"
+    },
+    {
+      "batch": "batch-12-results.json",
+      "binding": "Natigen cinterop",
+      "header": "libxml/c14n.h",
+      "header_root": "sdk_include",
+      "included_headers": [
+        "libxml/c14n.h"
+      ],
+      "macos_arm64": "generated-compiled-linked-representative-runtime-pass",
+      "macos_x64": "unsupported-by-2.5.0",
+      "module": "xmltree",
+      "name": "libxml2 canonical XML",
+      "runtime_check": "fixed tree inserted z then a attributes canonicalizes to sorted exact output; output released through xmlFree"
     }
   ],
   "summary": {
     "declaration_only": 2,
-    "generated": 51,
-    "generated_runtime_pass": 48,
-    "representative_runtime_pass": 55,
+    "generated": 57,
+    "generated_runtime_pass": 54,
+    "representative_runtime_pass": 61,
     "reused_platform": 7,
     "reused_runtime_pass": 7,
-    "reviewed_scopes": 58,
+    "reviewed_scopes": 64,
     "runtime_blocked": 1
   }
 }

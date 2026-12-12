@@ -100,3 +100,36 @@ fun syntheticHashMatches(): Boolean = memScoped {
         apr_terminate()
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticUuidRoundTrip(): Boolean = memScoped {
+    val text = "00000000-0000-0000-0000-000000000042"
+    val uuid = alloc<apr_uuid_t>()
+    val out = allocArray<ByteVar>(APR_UUID_FORMATTED_LENGTH + 1)
+    if (apr_uuid_parse(uuid.ptr, text) != APR_SUCCESS) return@memScoped false
+    apr_uuid_format(out, uuid.ptr)
+    out.toKString() == text && apr_uuid_parse(uuid.ptr, "not-a-uuid") != APR_SUCCESS
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticAtomicMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            if (apr_atomic_init(pool.value) != APR_SUCCESS) return@memScoped false
+            val value = alloc<UIntVar>()
+            apr_atomic_set32(value.ptr, 2u)
+            apr_atomic_read32(value.ptr) == 2u &&
+                apr_atomic_inc32(value.ptr) == 2u &&
+                apr_atomic_add32(value.ptr, 4u) == 3u &&
+                apr_atomic_read32(value.ptr) == 7u &&
+                apr_atomic_dec32(value.ptr) != 0 && apr_atomic_read32(value.ptr) == 6u
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}

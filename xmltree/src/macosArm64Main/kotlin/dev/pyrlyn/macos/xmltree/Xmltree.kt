@@ -103,3 +103,98 @@ fun syntheticXmlPatternMatches(): Boolean = memScoped {
 fun syntheticUnicodeCategoryMatches(): Boolean =
     xmlUCSIsCatL('A'.code) == 1 && xmlUCSIsCatL('é'.code) == 1 &&
         xmlUCSIsCatL('4'.code) == 0
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticReaderMatches(): Boolean = memScoped {
+    val source = "<sample><item/></sample>"
+    // The reader may retain the input; keep native storage alive through reader disposal.
+    val input = source.cstr.getPointer(this)
+    val reader = xmlReaderForMemory(input, source.length, null, null, XML_PARSE_NONET.toInt())
+        ?: return@memScoped false
+    try {
+        val names = mutableListOf<String>()
+        var next = xmlTextReaderRead(reader)
+        while (next == 1) {
+            if (xmlTextReaderNodeType(reader) == xmlReaderTypes.XML_READER_TYPE_ELEMENT.value.toInt()) {
+                val name = xmlTextReaderConstName(reader)?.reinterpret<ByteVar>()?.toKString()
+                    ?: return@memScoped false
+                names.add(name)
+            }
+            next = xmlTextReaderRead(reader)
+        }
+        next == 0 && names == listOf("sample", "item")
+    } finally {
+        xmlFreeTextReader(reader)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticSaveMatches(): Boolean = memScoped {
+    val doc = xmlNewDoc(xmlChars("1.0")) ?: return@memScoped false
+    try {
+        val root = xmlNewNode(null, xmlChars("sample")) ?: return@memScoped false
+        xmlDocSetRootElement(doc, root)
+        val buffer = xmlBufferCreate() ?: return@memScoped false
+        try {
+            val context = xmlSaveToBuffer(buffer, "UTF-8", XML_SAVE_NO_DECL.toInt())
+                ?: return@memScoped false
+            val saved = xmlSaveDoc(context, doc)
+            val closed = xmlSaveClose(context)
+            saved >= 0 && closed >= 0 &&
+                xmlBufferContent(buffer)?.reinterpret<ByteVar>()?.toKString()?.trimEnd('\n') == "<sample/>"
+        } finally {
+            xmlBufferFree(buffer)
+        }
+    } finally {
+        xmlFreeDoc(doc)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticHtmlMatches(): Boolean = memScoped {
+    val source = "<html><body><p>hello</p></body></html>"
+    val doc = htmlReadMemory(source, source.length, null, "UTF-8", HTML_PARSE_NONET.toInt())
+        ?: return@memScoped false
+    try {
+        val context = xmlXPathNewContext(doc) ?: return@memScoped false
+        try {
+            val result = xmlXPathEvalExpression(xmlChars("count(/html/body/p)"), context)
+                ?: return@memScoped false
+            try {
+                result.pointed.floatval == 1.0
+            } finally {
+                xmlXPathFreeObject(result)
+            }
+        } finally {
+            xmlXPathFreeContext(context)
+        }
+    } finally {
+        xmlFreeDoc(doc)
+    }
+}
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticCanonicalXmlMatches(): Boolean = memScoped {
+    val release = xmlFree ?: return@memScoped false
+    val doc = xmlNewDoc(xmlChars("1.0")) ?: return@memScoped false
+    try {
+        val root = xmlNewNode(null, xmlChars("sample")) ?: return@memScoped false
+        xmlDocSetRootElement(doc, root)
+        if (xmlNewProp(root, xmlChars("z"), xmlChars("2")) == null ||
+            xmlNewProp(root, xmlChars("a"), xmlChars("1")) == null) return@memScoped false
+        val output = alloc<CPointerVar<UByteVar>>()
+        output.value = null
+        val length = xmlC14NDocDumpMemory(
+            doc, null, xmlC14NMode.XML_C14N_1_0.value.toInt(), null, 0, output.ptr
+        )
+        val text = output.value ?: return@memScoped false
+        try {
+            val expected = "<sample a=\"1\" z=\"2\"></sample>"
+            length == expected.length && text.reinterpret<ByteVar>().toKString() == expected
+        } finally {
+            release(text)
+        }
+    } finally {
+        xmlFreeDoc(doc)
+    }
+}
