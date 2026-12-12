@@ -258,7 +258,7 @@ fun syntheticSchemaTypeMatches(): Boolean = memScoped {
     val type = xmlSchemaGetBuiltInType(xmlSchemaValType.XML_SCHEMAS_INTEGER)
         ?: return@memScoped false
     xmlSchemaValidatePredefinedType(type, xmlChars("42"), null) == 0 &&
-        xmlSchemaValidatePredefinedType(type, xmlChars("not-a-number"), null) != 0
+        xmlSchemaValidatePredefinedType(type, xmlChars("not-a-number"), null) > 0 // -1 is an internal error, not a rejection
 }
 
 @OptIn(ExperimentalForeignApi::class)
