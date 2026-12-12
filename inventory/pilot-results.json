@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "scope": "Representative pilot calls, not full symbol coverage",
+  "sdk": "27.2",
+  "xcode_build": "27B52",
+  "natigen": "0.1.0",
+  "default_kotlin_native": "2.5.0",
+  "manifest_sha256": "aed0c46a1e02d32fa6172e211cfde21ff3eb9d8661c465977eb17c0fe3e2c915",
+  "frameworks": [
+    {"name": "CoreFoundation", "binding": "platform.CoreFoundation", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "CoreGraphics", "binding": "platform.CoreGraphics", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "CoreServices", "binding": "platform.CoreServices", "macos_arm64": "representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"},
+    {"name": "LatentSemanticMapping", "binding": "Natigen-generated cinterop", "macos_arm64": "generated-compiled-linked-representative-runtime-pass", "macos_x64": "unsupported-by-2.5.0"}
+  ],
+  "legacy_x64": {"kotlin_native": "2.4.21", "generation": "pass", "compile_link": "pass", "binary_architecture": "x86_64", "runtime": "not-run", "gradle_publication": "not-supported"},
+  "generated_lsm_dependencies": ["platform.CoreFoundation", "platform.CoreFoundationBase", "platform.darwin", "platform.posix", "stdlib"],
+  "inventory_reproducibility": "two byte-identical runs",
+  "distribution": "Not published; no Apple SDK contents committed"
+}
