@@ -254,7 +254,9 @@
       "apr-1/apr_date.h",
       "apr-1/apr_cstr.h",
       "apr-1/apr_escape.h",
-      "apr-1/apr_strmatch.h"
+      "apr-1/apr_strmatch.h",
+      "apr-1/apr_strings.h",
+      "apr-1/apr_hash.h"
     ],
     "header_root": "sdk_include",
     "linker_opts": [
@@ -277,7 +279,13 @@
       "apr_terminate",
       "apr_pool_create_ex",
       "apr_pool_destroy",
-      "apr_strmatch_precompile"
+      "apr_strmatch_precompile",
+      "apr_strnatcmp",
+      "apr_strnatcasecmp",
+      "apr_hash_make",
+      "apr_hash_set",
+      "apr_hash_get",
+      "apr_hash_count"
     ]
   },
   "macho": {
@@ -309,11 +317,14 @@
       "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
       "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0",
       "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatMakeWithDegrees_0",
-      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0"
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleFloatGetDegrees_0",
+      "knifunptr_dev_pyrlyn_macos_spatial_SPSphericalCoordinates3DFloatMakeWithCartesianPoint_0"
     ],
     "headers": [
       "Spatial/SPAngle.h",
-      "Spatial/SPAngleFloat.h"
+      "Spatial/SPAngleFloat.h",
+      "Spatial/SPSphericalCoordinates3D.h",
+      "Spatial/SPSphericalCoordinates3DFloat.h"
     ]
   },
   "netsnmp": {
@@ -376,13 +387,23 @@
       "xmlTextWriterEndElement",
       "xmlTextWriterFlush",
       "xmlFreeTextWriter",
-      "xmlIsChar"
+      "xmlIsChar",
+      "xmlParseURI",
+      "xmlFreeURI",
+      "xmlPatterncompile",
+      "xmlPatternMatch",
+      "xmlFreePattern",
+      "xmlNewChild",
+      "xmlUCSIsCatL"
     ],
     "headers": [
       "libxml/tree.h",
       "libxml/xpath.h",
       "libxml/xmlwriter.h",
-      "libxml/chvalid.h"
+      "libxml/chvalid.h",
+      "libxml/uri.h",
+      "libxml/pattern.h",
+      "libxml/xmlunicode.h"
     ]
   },
   "ldaputf8": {

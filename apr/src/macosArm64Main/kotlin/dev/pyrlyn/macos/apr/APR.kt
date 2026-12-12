@@ -68,3 +68,35 @@ fun syntheticPrecompiledPatternMatches(): Boolean = memScoped {
         apr_terminate()
     }
 }
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticNaturalSortMatches(): Boolean =
+    apr_strnatcmp("file2", "file10") < 0 &&
+        apr_strnatcmp("file10", "file2") > 0 &&
+        apr_strnatcasecmp("FILE2", "file2") == 0
+
+@OptIn(ExperimentalForeignApi::class)
+fun syntheticHashMatches(): Boolean = memScoped {
+    if (apr_initialize() != APR_SUCCESS) return@memScoped false
+    try {
+        val pool = alloc<CPointerVar<cnames.structs.apr_pool_t>>()
+        if (apr_pool_create_ex(pool.ptr, null, null, null) != APR_SUCCESS) return@memScoped false
+        try {
+            val table = apr_hash_make(pool.value) ?: return@memScoped false
+            // The table retains key/value pointers; both remain alive through pool destruction.
+            val key = "sample".cstr.getPointer(this)
+            val value = "local".cstr.getPointer(this)
+            val absent = "absent".cstr.getPointer(this)
+            apr_hash_set(table, key, 6L, value)
+            if (apr_hash_count(table) != 1u ||
+                apr_hash_get(table, key, 6L)?.reinterpret<ByteVar>()?.toKString() != "local" ||
+                apr_hash_get(table, absent, 6L) != null) return@memScoped false
+            apr_hash_set(table, key, 6L, null)
+            apr_hash_count(table) == 0u && apr_hash_get(table, key, 6L) == null
+        } finally {
+            apr_pool_destroy(pool.value)
+        }
+    } finally {
+        apr_terminate()
+    }
+}
