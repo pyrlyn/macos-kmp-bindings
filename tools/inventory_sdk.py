@@ -74,6 +74,10 @@ def framework_rows(root, builtins):
                 row["targets"] = {target: "excluded" for target in TARGETS}
                 yield row
                 continue
+            if not any(p.is_file() for p in framework.rglob("*")):
+                # Empty installer leftovers (e.g. CLLogEntry.framework/Versions on some Xcode 27B52
+                # installs) differ between hosts and carry no API: omit them so the snapshot is host-independent.
+                continue
             headers = framework / "Headers"
             if headers.is_dir() and inside(headers, root):
                 row["headers"] = header_rows(headers)

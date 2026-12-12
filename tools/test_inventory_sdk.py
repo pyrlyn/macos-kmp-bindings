@@ -17,6 +17,7 @@ class InventoryTests(unittest.TestCase):
             (sdk / 'outside.h').write_text('outside')
             (headers / 'Outside.h').symlink_to(sdk / 'outside.h')
             (root / '_Internal.framework').mkdir()
+            (root / 'Empty.framework' / 'Versions').mkdir(parents=True)
             secret = sdk / 'System' / 'Library' / 'PrivateFrameworks' / 'Secret.framework'
             secret.mkdir(parents=True)
             (root / 'Outside.framework').symlink_to(secret)
@@ -29,6 +30,7 @@ class InventoryTests(unittest.TestCase):
             (modules / 'private.modulemap').write_text('private module secret {}')
             rows = {r['framework']: r for r in framework_rows(root, {'macos_arm64': {'Visible'}, 'macos_x64': None})}
             self.assertNotIn('Secret', rows)
+            self.assertNotIn('Empty', rows)
             self.assertEqual(rows['Outside']['status'], 'excluded')
             self.assertEqual(rows['_Internal']['status'], 'excluded')
             row = rows['Visible']
