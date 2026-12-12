@@ -2,13 +2,13 @@
 """List deterministic, unreviewed C header candidates. Does not generate bindings."""
 import argparse
 import json
-import re
 from pathlib import Path
+from header_identity import sdk_header_identity
 
 
 def candidate_rows(manifest, catalog, coverage, link_matrix=None):
-    framework_headers = {(item['framework'], item['header']) for item in catalog.values() if item.get('header_root') != 'sdk_include'}
-    standalone_headers = {item['header'] for item in catalog.values() if item.get('header_root') == 'sdk_include'}
+    framework_headers = {(item['framework'], header) for item in catalog.values() if item.get('header_root') != 'sdk_include' for header in item.get('headers', [item['header']])}
+    standalone_headers = {header for item in catalog.values() if item.get('header_root') == 'sdk_include' for header in item.get('headers', [item['header']])}
     for scope in coverage['scopes']:
         for header in scope.get('included_headers', []):
             if scope.get('header_root') == 'sdk_include':
@@ -18,11 +18,14 @@ def candidate_rows(manifest, catalog, coverage, link_matrix=None):
     # The measured KLIB inventory prevents re-generating a transitive included header.
     for scope in (link_matrix or {}).get('scopes', []):
         for path in scope.get('included_headers', []):
-            if path.startswith('usr/include/'):
-                standalone_headers.add(path.removeprefix('usr/include/'))
-            elif path.startswith('System/Library/Frameworks/') and '/Headers/' in path:
-                identity = '/'.join(re.findall(r'(?:^|/)([^/]+)\.framework/', path))
-                framework_headers.add((identity, path.rsplit('/Headers/', 1)[1]))
+            identity = sdk_header_identity(path)
+            if identity is None:
+                continue
+            kind, owner, header = identity
+            if kind == 'standalone':
+                standalone_headers.add(header)
+            else:
+                framework_headers.add((owner, header))
     rows = []
     for framework in manifest['frameworks']:
         if framework['status'] != 'candidate' or framework['targets']['macos_arm64'] != 'not-tested':

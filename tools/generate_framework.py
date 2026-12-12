@@ -22,13 +22,13 @@ def generate(module, natigen, target, output, check=False):
         for index, part in enumerate(parts):
             root /= f"{part}.framework"
             root /= "Headers" if index == len(parts) - 1 else "Frameworks"
-    header = root / selected["header"]
-    if not header.is_file() or not root.resolve().is_relative_to(boundary.resolve()) or not boundary.resolve().is_relative_to(sdk.resolve()) or not header.resolve().is_relative_to(root.resolve()):
+    headers = [root / name for name in selected.get("headers", [selected["header"]])]
+    if not root.resolve().is_relative_to(boundary.resolve()) or not boundary.resolve().is_relative_to(sdk.resolve()) or not headers or any(not header.is_file() or not header.resolve().is_relative_to(root.resolve()) for header in headers):
         raise RuntimeError(f"Reviewed public header missing: {module}")
     if subprocess.check_output([natigen, "--version"], text=True).strip() != "natigen 0.1.0":
         raise RuntimeError("Expected Natigen 0.1.0")
     output.parent.mkdir(parents=True, exist_ok=True)
-    args = [natigen, str(header), "--language=c", f"--target={TARGETS[target]}", "--compiler-opt=-isysroot", f"--compiler-opt={sdk}", f"--compiler-opt=-F{frameworks}", f"--package=dev.pyrlyn.macos.{module}"]
+    args = [natigen, *map(str, headers), "--language=c", f"--target={TARGETS[target]}", "--compiler-opt=-isysroot", f"--compiler-opt={sdk}", f"--compiler-opt=-F{frameworks}", f"--package=dev.pyrlyn.macos.{module}"]
     args.extend(f"--compiler-opt={flag}" for flag in selected.get("compiler_opts", []))
     include_root = sdk / "usr" / "include"
     for relative in selected.get("sdk_include_dirs", []):

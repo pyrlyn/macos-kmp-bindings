@@ -230,5 +230,71 @@
       "ffi_prep_cif",
       "ffi_type_void"
     ]
+  },
+  "apr": {
+    "framework": "APR/APR-util",
+    "header": "apr-1/apu_version.h",
+    "headers": [
+      "apr-1/apu_version.h",
+      "apr-1/apr_base64.h"
+    ],
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lapr-1",
+      "-laprutil-1"
+    ],
+    "link_symbols": [
+      "apr_version_string",
+      "apu_version_string",
+      "apr_base64_encode_len",
+      "apr_base64_encode",
+      "apr_base64_decode_len",
+      "apr_base64_decode"
+    ]
+  },
+  "macho": {
+    "framework": "Mach-O utilities",
+    "header": "mach-o/utils.h",
+    "header_root": "sdk_include",
+    "linker_opts": [],
+    "link_symbols": [
+      "macho_cpu_type_for_arch_name"
+    ]
+  },
+  "fat": {
+    "framework": "Mach-O fat layout",
+    "header": "mach-o/fat.h",
+    "header_root": "sdk_include",
+    "linker_opts": [],
+    "link_mode": "layout-only",
+    "defined_symbols": [
+      "kfun:dev.pyrlyn.macos.fat#layoutMatches(){}kotlin.Boolean"
+    ]
+  },
+  "spatial": {
+    "framework": "Spatial",
+    "header": "Spatial/SPAngle.h",
+    "header_root": "sdk_include",
+    "linker_opts": [],
+    "link_mode": "defined-bridge",
+    "defined_symbols": [
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleMakeWithDegrees_0",
+      "knifunptr_dev_pyrlyn_macos_spatial_SPAngleGetDegrees_0"
+    ]
+  },
+  "netsnmp": {
+    "framework": "Net-SNMP version",
+    "header": "net-snmp/version.h",
+    "headers": [
+      "net-snmp/net-snmp-config.h",
+      "net-snmp/version.h"
+    ],
+    "header_root": "sdk_include",
+    "linker_opts": [
+      "-lnetsnmp"
+    ],
+    "link_symbols": [
+      "netsnmp_get_version"
+    ]
   }
 }

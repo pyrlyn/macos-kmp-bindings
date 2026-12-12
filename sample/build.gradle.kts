@@ -32,5 +32,10 @@ kotlin {
         implementation(project(":curl"))
         implementation(project(":icu"))
         implementation(project(":ffi"))
+        implementation(project(":apr"))
+        implementation(project(":macho"))
+        implementation(project(":fat"))
+        implementation(project(":spatial"))
+        implementation(project(":netsnmp"))
     }
 }
